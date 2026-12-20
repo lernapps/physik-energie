@@ -32,7 +32,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Im Bild wandelt die Herdplatte elektrische in thermische Energie um. Danach steht über dem Pfeil zum Topf dasselbe Wort wie danach: **thermisch**. Die Form ändert sich nicht, nur der Körper wechselt. Das nennt man **Übertragung**.
+          Im Bild wandelt die Herdplatte elektrische in thermische Energie um. Über dem Pfeil in den Topf steht dasselbe Wort wie über dem Pfeil, der aus dem Topf kommt: **thermisch**. Die Form ändert sich nicht, nur der Körper wechselt. Das nennt man **Übertragung**.
           Energie kommt auf vier Wegen von einem Körper zum anderen. Bei **Arbeit** wirkt eine Kraft über eine Strecke, zum Beispiel beim Anschieben oder Hämmern. Bei **Wärme** geht thermische Energie von einem heißeren zu einem kälteren Körper. Bei **Strahlung** reist die Energie als Licht oder Wärmestrahlung durch die Luft oder den leeren Raum. Beim **elektrischen Strom** fließt sie durch ein Kabel.
       - type: definition
         term: Energieübertragung
@@ -58,7 +58,7 @@ blocks:
           compare: { choice: ["Arbeit", "Wärme", "Strahlung", "elektrischer Strom"] }
         hint: "Frage dich: Wirkt eine Kraft über eine Strecke? Berühren sich ein heißer und ein kalter Körper? Reist Licht durch die Luft? Fließt Strom durch ein Kabel?"
         steps:
-          - "{{s.text}} Die Energie geht hier durch {{s.weg}} über."
+          - "{{s.text}} Die Energie geht hier auf dem Weg „{{s.weg}}“ über."
       - type: single-choice
         id: billard
         text: Beim Billard stößt eine rollende weiße Kugel eine ruhende rote an. Die rote rollt los, die weiße bleibt stehen. Was geschieht mit der Energie?

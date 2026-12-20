@@ -36,10 +36,10 @@ blocks:
     blocks:
       - type: text
         text: |
-          Bei der Lampe stimmt die Bilanz bei 9 Kästchen Wärme: 1 Kästchen Licht und 9 Kästchen Wärme sind zusammen 10 Kästchen, so viele wie hineingehen. Das gilt für jeden Kasten im Diagramm, in dem sich nichts aufspeichert, zum Beispiel für eine Lampe, die schon eine Weile leuchtet. Dieses Gesetz heißt **Energieerhaltungssatz**.
+          Bei der Lampe stimmt die Bilanz, wenn Licht und Wärme zusammen so breit sind wie der Pfeil, der hineingeht. Das gilt für jeden Kasten im Diagramm, in dem sich nichts aufspeichert, zum Beispiel für eine Lampe, die schon eine Weile leuchtet. Dieses Gesetz heißt **Energieerhaltungssatz**.
       - type: definition
         term: Energieerhaltungssatz
-        explanation: In einem abgeschlossenen System bleibt die Summe aller Energien bei jedem Vorgang gleich. Energie wird nur von einer Form in eine andere umgewandelt oder von einem Körper auf einen anderen übertragen. Sie entsteht nicht neu, und sie verschwindet nicht.
+        explanation: In einem abgeschlossenen System, in das nichts hinzukommt und aus dem nichts herausgeht, bleibt die Summe aller Energien bei jedem Vorgang gleich. Energie wird nur von einer Form in eine andere umgewandelt oder von einem Körper auf einen anderen übertragen. Sie entsteht nicht neu, und sie verschwindet nicht.
       - type: formula
         formula: 'E_{\text{hinein}} = E_{\text{heraus}}'
       - type: text
@@ -80,7 +80,7 @@ blocks:
           frage: In diesem Diagramm fehlt ein Pfeil. Stelle ihn mit dem Regler so ein, wie ihn ein richtiges Energieflussdiagramm zeichnet.
         examples:
           accepted:
-            - { answer: 1, seed: 1 }
+            - { answer: 2, seed: 1 }
             - { answer: 7, seed: 2 }
           rejected:
             - { answer: 0, seed: 1 }

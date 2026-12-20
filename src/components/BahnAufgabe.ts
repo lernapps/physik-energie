@@ -345,11 +345,9 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     case "masse":
       return task.daten["frageArt"] === "tempo"
         ? falsch
-          ? "Der schwerere Wagen ist nicht schneller: Seine größere Masse bringt mehr Lageenergie mit, aber auch mehr Masse, die in Bewegung kommt. Vergleiche, wovon das Tempo unten abhängt."
-          : "Das Tempo unten hängt von der Starthöhe ab. Prüfe, ob die Masse einen Unterschied macht."
-        : falsch
-          ? "Die Bewegungsenergie unten ist so groß wie die Lageenergie oben. Rechne für beide Wagen aus, wovon sie abhängt, und vergleiche."
-          : "Die Bewegungsenergie unten ist so groß wie die Lageenergie oben. Sie hängt von Masse und Höhe ab. Vergleiche beide Wagen mit beiden Größen.";
+          ? "Du hast den schwereren Wagen gewählt. Prüfe oben im Bild, ob die Masse das Tempo unten ändert, und wovon es abhängt."
+          : "Prüfe oben im Bild, wovon das Tempo unten abhängt: von der Höhe, von der Masse oder von beiden."
+        : "Die Bewegungsenergie unten ist so groß wie die Lageenergie oben, und die wächst mit Masse und Höhe im gleichen Verhältnis. Vergleiche, um welchen Faktor sich beide Größen bei den Wagen unterscheiden.";
     case "tempo":
       return falsch
         ? "Du hast die Bewegungsenergie als m · v² gesetzt. Prüfe die Formel für die Bewegungsenergie noch einmal."

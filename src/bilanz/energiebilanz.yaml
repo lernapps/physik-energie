@@ -90,7 +90,7 @@ blocks:
           frage: In diesem Kraftwerks-Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt.
         examples:
           accepted:
-            - { answer: 1, seed: 1 }
+            - { answer: 2, seed: 1 }
           rejected:
             - { answer: 0, seed: 1 }
       - type: single-choice

@@ -52,7 +52,7 @@ blocks:
         given:
           g: { pick: 1, from: { data: umwandlungen } }
         task:
-          text: "In {{g.name}} geht {{g.ein}} hinein. In welche Form wird sie hauptsächlich umgewandelt?"
+          text: "{{g.name}} wandelt Energie um. Hinein geht {{g.ein}}. Welche Form kommt hauptsächlich heraus?"
         answer:
           value: "g.aus"
           compare:
@@ -69,7 +69,7 @@ blocks:
             }
         hint: "Frage dich: Was soll das Gerät nützlich tun? Bewegen, leuchten, heizen, Strom liefern, laden?"
         steps:
-          - "In {{g.name}} wird {{g.ein}} in {{g.aus}} umgewandelt."
+          - "{{g.name}} wandelt {{g.ein}} in {{g.aus}} um."
       - type: vue-component
         id: form-fehlt
         component: EnergieflussAufgabe

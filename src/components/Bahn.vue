@@ -44,6 +44,8 @@ const props = defineProps<{
   titel?: string;
   /** Die größte Anzeige des Tachos in m/s. */
   tachoMax?: number;
+  /** Unter dem Bild die gesamte Energie des Wagens in kJ nennen (Lage plus Bewegung plus Wärme). */
+  energieZeigen?: boolean;
 }>();
 
 const id = useId();
@@ -292,7 +294,7 @@ const regR = (e: Event) => (mu.value = Number((e.target as HTMLInputElement).val
     <figcaption v-if="zg('angaben')" class="angaben">
       Masse {{ zahl(masse, 0) }} kg · Start in {{ zahl(hoehe * faktorH, 0) }} {{ einheitH }} Höhe{{
         mu > 0 ? " · mit Reibung" : " · ohne Reibung"
-      }}
+      }}<template v-if="energieZeigen"> · Energie des Wagens: {{ zahl(fahrt.gesamt / 1000, 1) }} kJ</template>
     </figcaption>
 
     <div v-if="stellbar && stellbar.length > 0" class="regler">

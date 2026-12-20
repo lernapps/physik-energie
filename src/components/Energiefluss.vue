@@ -118,10 +118,9 @@ const satz = computed(() =>
   props.kasten
     .map((k, i) => {
       const h = hinein(fluss.value, i);
-      const s = (nutzW.value[i] as number) + (abwW.value[i] as number);
-      return s === h
-        ? `${k}: hinein ${h}, heraus ${nutzW.value[i]} + ${abwW.value[i]} = ${s}. Es stimmt.`
-        : `${k}: hinein ${h}, heraus ${nutzW.value[i]} + ${abwW.value[i]} = ${s}. Es stimmt nicht.`;
+      const n = nutzW.value[i] as number;
+      const w = abwW.value[i] as number;
+      return `${k}: hinein ${h}, heraus ${n} + ${w} = ${n + w}.`;
     })
     .join(" "),
 );
@@ -144,7 +143,7 @@ const satz = computed(() =>
           :points="`${CX - (eB * C) / 2 - 5},${TOP + GAP - 8} ${CX + (eB * C) / 2 + 5},${TOP + GAP - 8} ${CX},${TOP + GAP}`"
           class="haupt"
         />
-        <template v-for="k in Math.max(0, eB - 1)" :key="`e${k}`">
+        <template v-for="k in schematisch ? 0 : Math.max(0, eB - 1)" :key="`e${k}`">
           <line
             :x1="CX - (eB * C) / 2 + k * C"
             :x2="CX - (eB * C) / 2 + k * C"
@@ -189,7 +188,7 @@ const satz = computed(() =>
             class="haupt"
           />
           <line
-            v-for="k in Math.max(0, (nB[i] as number) - 1)"
+            v-for="k in schematisch ? 0 : Math.max(0, (nB[i] as number) - 1)"
             :key="`n${i}-${k}`"
             :x1="CX - ((nB[i] as number) * C) / 2 + k * C"
             :x2="CX - ((nB[i] as number) * C) / 2 + k * C"
@@ -226,7 +225,7 @@ const satz = computed(() =>
             class="abwaerme"
           />
           <line
-            v-for="k in Math.max(0, (aB[i] as number) - 1)"
+            v-for="k in schematisch ? 0 : Math.max(0, (aB[i] as number) - 1)"
             :key="`a${i}-${k}`"
             :x1="BX + BW"
             :x2="BX + BW + 36"

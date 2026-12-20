@@ -3,7 +3,7 @@
 - { text: "Ein Hammer schlägt auf einen Nagel.", weg: Arbeit }
 - { text: "Du pumpst Luft in einen Fahrradreifen.", weg: Arbeit }
 - { text: "Eine heiße Herdplatte berührt den Topfboden und erhitzt ihn.", weg: Wärme }
-- { text: "Die heiße Heizung erwärmt die Luft im Zimmer.", weg: Wärme }
+- { text: "Ein Löffel steht in heißem Tee, und sein Stiel wird warm.", weg: Wärme }
 - { text: "Die Sonne wärmt dein Gesicht an einem klaren Tag.", weg: Strahlung }
 - { text: "Eine Wärmelampe wärmt deine Hände aus einem Meter Abstand.", weg: Strahlung }
 - { text: "Ein Handy wird über das Ladekabel geladen.", weg: elektrischer Strom }

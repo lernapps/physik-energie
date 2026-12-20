@@ -108,12 +108,12 @@ const KETTEN: readonly Kette[] = [
     zellen: [50, 100, 200],
   },
   {
-    name: "Kernkraftwerk",
-    kasten: ["Reaktor", "Turbine", "Generator"],
-    formen: ["Kern", "thermisch", "Bewegung", "elektrisch"],
+    name: "Holzkraftwerk",
+    kasten: ["Ofen", "Turbine", "Generator"],
+    formen: ["chemisch", "thermisch", "Bewegung", "elektrisch"],
     ein: 16,
-    nutz: [15, 6, 5],
-    abwaerme: [1, 9, 1],
+    nutz: [14, 6, 5],
+    abwaerme: [2, 8, 1],
     einheit: "MJ",
     zellen: [50, 100, 200],
   },
@@ -129,16 +129,7 @@ const KETTEN: readonly Kette[] = [
   },
 ];
 
-const ALLE_FORMEN = [
-  "chemisch",
-  "thermisch",
-  "Bewegung",
-  "elektrisch",
-  "Strahlung",
-  "Lage",
-  "Spannung",
-  "Kern",
-] as const;
+const ALLE_FORMEN = ["chemisch", "thermisch", "Bewegung", "elektrisch", "Strahlung", "Lage"] as const;
 
 const bild = (b: Partial<Bild> & Pick<Bild, "kasten" | "fluss" | "eingangName" | "nutzNamen" | "name">): Bild => ({
   einheit: "kJ",
@@ -365,8 +356,6 @@ const FORMNAME: Record<string, string> = {
   elektrisch: "elektrische Energie",
   Strahlung: "Strahlungsenergie",
   Lage: "Lageenergie",
-  Spannung: "Spannenergie",
-  Kern: "Kernenergie",
 };
 
 function kette(seed: number): Task {
@@ -521,10 +510,14 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   if (check(task, answer)) return undefined;
   const falsch = answer === naiv(task);
   switch (task.art) {
-    case "bilanz":
-      return answer === 0
-        ? "Ohne den Pfeil fehlt Energie: In den Kasten fließt mehr hinein, als herauskommt. Zähle die Kästchen hinein und heraus."
-        : "Zähle die Kästchen, die in den Kasten hineingehen, und die Kästchen aller anderen Pfeile, die herausgehen. Beide Zahlen müssen gleich sein.";
+    case "bilanz": {
+      const soll = task.richtig as number;
+      if (answer === 0)
+        return "Ohne den Pfeil fehlt Energie: In den Kasten fließt mehr hinein, als herauskommt. Zähle die Kästchen hinein und heraus.";
+      return typeof answer === "number" && answer > soll
+        ? "Dein Pfeil ist zu breit: Aus dem Kasten kommt mehr heraus, als hineingeht. Zähle die Kästchen hinein und die aller anderen Pfeile heraus."
+        : "Dein Pfeil ist zu schmal: Aus dem Kasten kommt weniger heraus, als hineingeht. Zähle die Kästchen hinein und die aller anderen Pfeile heraus.";
+    }
     case "fehler": {
       const b = task.bilder[0] as Bild;
       const gewaehlt = b.kasten.indexOf(String(answer));
@@ -543,7 +536,9 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         ? "Du hast die Nutzenergie in Joule verglichen. Der Wirkungsgrad sagt, welcher Anteil der Eingangsenergie nützlich ist, nicht wie viel Joule herauskommen."
         : "Vergleiche bei jedem Gerät den Anteil: Kästchen Nutzpfeil durch Kästchen Eingang. Die Größe der Kästchen spielt dabei keine Rolle.";
     case "kette":
-      return "Die Formen zwischen den Kästen folgen aufeinander: Was ein Kasten abgibt, ist der Eingang des nächsten. Frage dich, was das Gerät in dem Kasten tut.";
+      return falsch
+        ? "Du hast dieselbe Form gewählt wie davor. In einem Kasten wandelt sich die Energie um, ihre Form ändert sich. Frage dich, was das Gerät in dem Kasten tut."
+        : "Die Formen an den Pfeilen folgen aufeinander: Was ein Kasten abgibt, ist der Eingang des nächsten. Frage dich, was das Gerät in dem Kasten tut.";
     default:
       return falsch
         ? "Der Mittelwert der Stufen ist nicht der Gesamtwirkungsgrad. Die Energie durchläuft alle Stufen nacheinander, und jede nutzt nur einen Anteil von dem, was sie bekommt."
