@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energie und Joule
+description: "Energie als Größe mit der Einheit Joule beschreiben und Alltagswerte in J, kJ und Wh einordnen."
+competencies: [energie-und-joule]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Energie mit der Einheit **Joule** angeben und Alltagswerte einordnen. Du kennst die Energieformen von der Seite davor. Auf Verpackungen steht Energie in kJ, auf dem Akku in Wh, beim Strom in kWh. Das sind Einheiten für dieselbe Größe.
+      - type: vue-component
+        id: lampe-joule
+        component: Energiefluss
+        props:
+          name: Eine 60-Watt-Glühlampe in einer Sekunde, mit Zahlen an den Pfeilen
+          einheit: J
+          zelle: 5
+          kasten: [Glühlampe]
+          ein: 12
+          nutz: [1]
+          abwaerme: [11]
+          eingangName: elektrisch
+          nutzNamen: [Licht]
+          zahlen: true
+        nojs: |
+          Ein Energieflussdiagramm einer Glühlampe in einer Sekunde. Hinein gehen 60 Joule elektrische Energie, heraus kommen 5 Joule Licht und 55 Joule Wärme. Jedes Kästchen im Pfeil sind 5 Joule.
+  - type: section
+    id: erklaerung
+    title: Joule, Kilojoule und Wattstunde
+    blocks:
+      - type: text
+        text: |
+          Das Bild zeigt eine Lampe in einer Sekunde. An den Pfeilen steht die Energie in Joule. Die Einheit **Joule** (J) gehört zur Größe Energie. Ein Joule ist ungefähr die Energie, mit der du einen Apfel von 100 g einen Meter hochhebst. Tausend Joule sind ein **Kilojoule** (kJ), eine Million Joule ein **Megajoule** (MJ).
+          Bei Strom und Akkus rechnet man oft in **Wattstunden** (Wh) und **Kilowattstunden** (kWh). Eine Wattstunde sind 3600 J, denn 1 W sind 1 J in jeder Sekunde, und eine Stunde hat 3600 s.
+      - type: table
+        caption: Energien aus dem Alltag, gerundete Richtwerte (Nährwertangaben, Umweltbundesamt)
+        header: [Vorgang oder Stoff, Energie]
+        rows:
+          - ["Einen Apfel (100 g) 1 m hochheben", "1 J"]
+          - ["1 g Zucker (chemische Energie)", "17 kJ"]
+          - ["Handy-Akku, voll geladen (15 Wh)", "54 kJ"]
+          - ["Ein Schokoriegel (50 g)", "1100 kJ"]
+          - ["1 Liter Benzin", "32 MJ"]
+      - type: formula
+        formula: '1\ \text{kWh} = 3{,}6\ \text{MJ} = 3\,600\,000\ \text{J}'
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Joule sagen, wie viel Energie, nicht wie schnell sie umgewandelt wird. Eine Kilowattstunde sind nicht 1000 J, sondern 3,6 Millionen J.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: wh-in-kj
+        given:
+          w: { oneOf: [5, 10, 15, 20, 25, 30, 40] }
+        task:
+          text: "Ein Akku speichert {{w}} Wh. Wie viele kJ sind das?"
+        answer: { value: "w * 3.6", compare: { number: { format: decimal, decimals: 1, unit: "kJ" } } }
+        mistakes:
+          - value: "w * 1000"
+            message: Du hast Wh wie ein Vielfaches von J behandelt. Eine Wattstunde sind 3600 J, nicht 1000 J.
+          - value: "w * 3.6 * 1000"
+            message: Du hast in J gerechnet. Gefragt sind kJ, teile durch 1000.
+          - value: "w"
+            message: Wh und kJ sind verschiedene Einheiten, die Zahl ändert sich beim Umrechnen.
+        hint: "Eine Wattstunde sind 3600 J, also 3,6 kJ."
+        steps:
+          - "1 Wh sind 3600 J, also 3,6 kJ. {{w}} Wh sind {{w}} · 3,6 kJ = {{answer}} kJ."
+      - type: ordering
+        id: groesse-ordnen
+        text: Ordne diese Energien von der kleinsten zur größten.
+        items:
+          - Einen Apfel 1 m hochheben
+          - 1 g Zucker
+          - Ein voller Handy-Akku
+          - Ein Schokoriegel
+          - 1 Liter Benzin
+        explanation: 1 J, dann 17 kJ, dann 54 kJ, dann 1100 kJ und zuletzt 32 MJ. Joule, Kilojoule und Megajoule unterscheiden sich um den Faktor 1000.
+      - type: single-choice
+        id: joule-bedeutung
+        text: Welche Aussage über das Joule stimmt?
+        options:
+          - text: Joule messen, wie viel Energie in einem Vorgang umgewandelt wird.
+            correct: true
+            info: Das Joule ist die Einheit der Energie. Wie schnell die Energie umgewandelt wird, misst das Watt.
+          - text: Joule messen, wie schnell eine Energie umgewandelt wird.
+            correct: false
+            info: Das ist die Leistung, ihre Einheit ist das Watt, also Joule in jeder Sekunde.
+          - text: Joule messen, wie stark eine Kraft an einem Körper zieht.
+            correct: false
+            info: Die Stärke einer Kraft misst man in Newton.
+          - text: Joule messen, wie warm ein Körper ist.
+            correct: false
+            info: Die Temperatur misst man in Grad Celsius. Joule messen thermische Energie, nicht die Temperatur.
+        explanation: Joule ist die Einheit der Energie. Pro Sekunde umgewandelt heißt es Watt.
+      - type: number
+        id: kwh-in-mj
+        text: Eine Kilowattstunde ist wie viele Megajoule?
+        answer: 3.6
+        tolerance: 0.05
+        unit: MJ
+        mistakes:
+          - answer: 1
+            message: Kilo heißt tausend, Mega eine Million. Rechne 1 kWh über die Sekunden einer Stunde nach, nicht über die Vorsilben allein.
+          - answer: 3600
+            message: Das sind die Joule in einer Wattstunde. Eine Kilowattstunde sind tausendmal mehr Joule, und Megajoule sind eine Million Joule.
+        explanation: Eine Kilowattstunde sind 1000 W über 3600 s, also 3 600 000 J, das sind 3,6 MJ.
+      - type: true-false
+        id: viel-joule-schnell
+        text: Ein Vorgang mit mehr Joule läuft schneller ab als einer mit weniger Joule.
+        answer: false
+        explanation: Joule sagen, wie viel Energie umgewandelt wird, nicht, in welcher Zeit. Das Tempo der Umwandlung beschreibt die Leistung in Watt.

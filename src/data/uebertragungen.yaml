@@ -1,0 +1,10 @@
+# Szenen und der Weg, auf dem Energie von einem Körper auf einen anderen übergeht (Seite energieuebertragung)
+- { text: "Du schiebst einen Einkaufswagen an.", weg: Arbeit }
+- { text: "Ein Hammer schlägt auf einen Nagel.", weg: Arbeit }
+- { text: "Du pumpst Luft in einen Fahrradreifen.", weg: Arbeit }
+- { text: "Eine heiße Herdplatte berührt den Topfboden und erhitzt ihn.", weg: Wärme }
+- { text: "Die heiße Heizung erwärmt die Luft im Zimmer.", weg: Wärme }
+- { text: "Die Sonne wärmt dein Gesicht an einem klaren Tag.", weg: Strahlung }
+- { text: "Eine Wärmelampe wärmt deine Hände aus einem Meter Abstand.", weg: Strahlung }
+- { text: "Ein Handy wird über das Ladekabel geladen.", weg: elektrischer Strom }
+- { text: "Die Waschmaschine bekommt ihre Energie aus der Steckdose.", weg: elektrischer Strom }

@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energieumwandlung
+description: "Energieumwandlungen in Geräten und Vorgängen mit einem Energieflussdiagramm beschreiben."
+competencies: [energieumwandlung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du eine Umwandlung als Kette von Kästen und Pfeilen zeichnen und lesen. Du kennst die Energieformen. Ein Kraftwerk „erzeugt Strom“, sagt man. Schau dir an, was in ihm wirklich geschieht.
+      - type: vue-component
+        id: kraftwerk-kette
+        component: Energiefluss
+        props:
+          name: Ein Kohlekraftwerk als Kette von Umwandlungen, die Pfeile tragen die Energieform
+          einheit: J
+          zelle: 1
+          kasten: [Kessel, Turbine, Generator]
+          ein: 6
+          nutz: [6, 6, 6]
+          abwaerme: [0, 0, 0]
+          eingangName: chemisch
+          nutzNamen: [thermisch, Bewegung, elektrisch]
+          schematisch: true
+        nojs: |
+          Ein Kohlekraftwerk als Kette. Von oben geht chemische Energie der Kohle in den Kessel. Aus dem Kessel kommt thermische Energie, sie geht in die Turbine. Aus der Turbine kommt Bewegungsenergie, sie geht in den Generator. Aus dem Generator kommt elektrische Energie.
+  - type: section
+    id: erklaerung
+    title: Kästen und Pfeile
+    blocks:
+      - type: text
+        text: |
+          Im **Energieflussdiagramm** ist ein **Kasten** ein Gerät oder ein Vorgang. Ein **Pfeil** zeigt die Energie, die hineingeht oder herauskommt. Auf dem Pfeil steht, in welcher Form sie vorliegt. In jedem Kasten ändert sich die Form: Der Kessel wandelt chemische in thermische Energie um, die Turbine thermische in Bewegungsenergie, der Generator Bewegungsenergie in elektrische Energie.
+          Hängt man die Kästen hintereinander, entsteht eine **Umwandlungskette**. Man liest sie wie einen Satz von oben nach unten. Kein Kasten macht Energie neu: Er wandelt sie um.
+      - type: definition
+        term: Energieumwandlung
+        explanation: Bei einer Umwandlung wechselt die Energie ihre Form, zum Beispiel von elektrischer Energie zu Bewegungsenergie im Elektromotor.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Das Kraftwerk erzeugt keine Energie. Es wandelt die chemische Energie der Kohle in elektrische Energie um. „Strom erzeugen“ ist eine Kurzform dafür.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: umwandlung-erkennen
+        given:
+          g: { pick: 1, from: { data: umwandlungen } }
+        task:
+          text: "In {{g.name}} geht {{g.ein}} hinein. In welche Form wird sie hauptsächlich umgewandelt?"
+        answer:
+          value: "g.aus"
+          compare:
+            {
+              choice:
+                [
+                  "Bewegungsenergie",
+                  "Lageenergie",
+                  "thermische Energie",
+                  "elektrische Energie",
+                  "Strahlungsenergie",
+                  "chemische Energie",
+                ],
+            }
+        hint: "Frage dich: Was soll das Gerät nützlich tun? Bewegen, leuchten, heizen, Strom liefern, laden?"
+        steps:
+          - "In {{g.name}} wird {{g.ein}} in {{g.aus}} umgewandelt."
+      - type: vue-component
+        id: form-fehlt
+        component: EnergieflussAufgabe
+        props:
+          art: kette
+          frage: In der Kette ist eine Energieform verdeckt. Welche Form passt an die Stelle des Fragezeichens?
+        examples:
+          accepted:
+            - { answer: elektrisch, seed: 1 }
+          rejected:
+            - { answer: thermisch, seed: 1 }
+      - type: matching
+        id: geraet-umwandlung
+        text: Ordne jedem Gerät seine Umwandlung zu.
+        pairs:
+          - left: Elektromotor
+            right: elektrisch zu Bewegung
+          - left: Solarzelle
+            right: Strahlung zu elektrisch
+          - left: Akku beim Laden
+            right: elektrisch zu chemisch
+          - left: Wasserturbine
+            right: Lage zu Bewegung
+        distractors:
+          - chemisch zu Lage
+        explanation: Das Gerät entscheidet, welche Form hineingeht und welche herauskommt. Zwischen den Kästen ändert sich die Form.
+      - type: ordering
+        id: kette-ordnen
+        text: Bringe die Umwandlungen eines Wasserkraftwerks in die richtige Reihenfolge.
+        items:
+          - Lageenergie des Wassers im Stausee
+          - Bewegungsenergie des strömenden Wassers
+          - Bewegungsenergie der Turbine
+          - Elektrische Energie des Generators
+        explanation: Das Wasser fällt vom Stausee, strömt, treibt die Turbine an, und der Generator macht aus der Bewegung elektrische Energie.
+      - type: single-choice
+        id: erzeugen
+        text: Ein Windrad liefert Strom. Welche Aussage beschreibt das Windrad richtig?
+        options:
+          - text: Es wandelt Bewegungsenergie des Windes in elektrische Energie um.
+            correct: true
+            info: Der Wind treibt den Rotor an, der Generator macht aus der Bewegung elektrische Energie.
+          - text: Es erzeugt elektrische Energie aus dem Nichts.
+            correct: false
+            info: Energie entsteht nicht aus dem Nichts. Der Strom kommt aus der Energie des Windes.
+          - text: Es speichert den Wind und gibt ihn später als Strom ab.
+            correct: false
+            info: Ein Windrad speichert nichts. Es wandelt die Energie des Windes sofort um.
+          - text: Es wandelt Strahlungsenergie der Sonne in Strom um.
+            correct: false
+            info: Die Sonne treibt den Wind an, aber das Windrad nimmt Bewegungsenergie auf, nicht Strahlung.
+        explanation: Auch ein Windrad erzeugt keine Energie. Es wandelt die Bewegungsenergie des Windes in elektrische Energie um.

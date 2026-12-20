@@ -205,8 +205,10 @@ export interface FahrtEinstellung {
  */
 export function fahre(e: FahrtEinstellung): Fahrt {
   const { bahn, masse, mu } = e;
-  // auf dem Scheitel der Auffahrt ist die Steigung 0: der Wagen startet 0,3 m weiter (Höhe um weniger als 1 cm tiefer)
-  let x = Math.max(startOrt(bahn, e.hoehe), bahn.xMin + 0.3);
+  // auf dem Scheitel der Auffahrt ist die Steigung 0: der Wagen startet 0,3 m weiter (Höhe um weniger als 1 cm tiefer);
+  // mit Reibung muss die Starthöhe also unter der Höhe der Auffahrt liegen
+  let x = startOrt(bahn, e.hoehe);
+  if (Math.abs(bahn.steigung(x)) < 0.02) x += 0.3;
   const h0 = bahn.hoehe(x);
   let v = 0;
   let t = 0;

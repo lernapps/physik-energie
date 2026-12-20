@@ -80,6 +80,8 @@ const reglerName = computed(() => {
         :eingang-name="b.eingangName"
         :nutz-namen="b.nutzNamen"
         :zahlen="b.zahlen"
+        :kaestchen="true"
+        :schematisch="b.schematisch ?? false"
       />
     </div>
     <label v-if="task.eingabe === 'regler'" class="regler">

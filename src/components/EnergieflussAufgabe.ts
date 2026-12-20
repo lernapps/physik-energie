@@ -26,6 +26,8 @@ export interface Bild {
   regler?: { art: "nutz" | "abwaerme"; i: number };
   zahlen: boolean;
   titel: string;
+  /** Nur Kästen und gleich breite Pfeile: die Breite sagt nichts, die Beschriftung trägt die Aufgabe. */
+  schematisch?: boolean;
 }
 
 export interface Task {
@@ -70,8 +72,9 @@ interface Kette {
   ein: number;
   nutz: number[];
   abwaerme: number[];
-  /** Wirkungsgrade der Stufen in Prozent (für die Aufgabe „gesamt“). */
-  stufen: number[];
+  /** Einheit und mögliche Größen eines Kästchens. */
+  einheit: string;
+  zellen: number[];
 }
 const KETTEN: readonly Kette[] = [
   {
@@ -81,16 +84,18 @@ const KETTEN: readonly Kette[] = [
     ein: 16,
     nutz: [14, 7, 6],
     abwaerme: [2, 7, 1],
-    stufen: [90, 45, 98],
+    einheit: "MJ",
+    zellen: [50, 100, 200],
   },
   {
-    name: "Windkraftanlage",
-    kasten: ["Rotor", "Generator"],
-    formen: ["Bewegung", "Bewegung", "elektrisch"],
+    name: "Gaskraftwerk",
+    kasten: ["Brenner", "Turbine", "Generator"],
+    formen: ["chemisch", "thermisch", "Bewegung", "elektrisch"],
     ein: 16,
-    nutz: [8, 7],
-    abwaerme: [8, 1],
-    stufen: [48, 96],
+    nutz: [15, 9, 8],
+    abwaerme: [1, 6, 1],
+    einheit: "MJ",
+    zellen: [50, 100, 200],
   },
   {
     name: "Wasserkraftwerk",
@@ -99,16 +104,18 @@ const KETTEN: readonly Kette[] = [
     ein: 16,
     nutz: [14, 13],
     abwaerme: [2, 1],
-    stufen: [90, 97],
+    einheit: "MJ",
+    zellen: [50, 100, 200],
   },
   {
     name: "Kernkraftwerk",
     kasten: ["Reaktor", "Turbine", "Generator"],
     formen: ["Kern", "thermisch", "Bewegung", "elektrisch"],
     ein: 16,
-    nutz: [15, 7, 6],
-    abwaerme: [1, 8, 1],
-    stufen: [95, 45, 97],
+    nutz: [15, 6, 5],
+    abwaerme: [1, 9, 1],
+    einheit: "MJ",
+    zellen: [50, 100, 200],
   },
   {
     name: "Elektroauto",
@@ -117,7 +124,8 @@ const KETTEN: readonly Kette[] = [
     ein: 16,
     nutz: [14, 12],
     abwaerme: [2, 2],
-    stufen: [92, 88],
+    einheit: "kJ",
+    zellen: [10, 20, 50],
   },
 ];
 
@@ -133,7 +141,7 @@ const ALLE_FORMEN = [
 ] as const;
 
 const bild = (b: Partial<Bild> & Pick<Bild, "kasten" | "fluss" | "eingangName" | "nutzNamen" | "name">): Bild => ({
-  einheit: "J",
+  einheit: "kJ",
   zelle: 10,
   zahlen: false,
   titel: "",
@@ -149,10 +157,10 @@ function bilanz(seed: number): Task {
   const next = zufall(seed);
   const k = wahl(next, KETTEN);
   const unbekannt = next() < 0.5 ? "ausgang" : "abwaerme";
-  const i = k.kasten.length - 1;
+  const i = Math.floor(next() * k.kasten.length);
   const fluss: Fluss = { ein: k.ein, nutz: [...k.nutz], abwaerme: [...k.abwaerme] };
-  // Zelle: die Einheit der Kästchen wechselt je Seed, das Bild zeigt sie im Maßstab
-  const zelle = wahl(next, [5, 10, 20, 50]);
+  // Zelle: die Größe der Kästchen wechselt je Seed, das Bild zeigt sie im Maßstab
+  const zelle = wahl(next, k.zellen);
   let richtig: number;
   if (unbekannt === "ausgang") {
     richtig = fluss.nutz[i] as number;
@@ -169,6 +177,7 @@ function bilanz(seed: number): Task {
         kasten: k.kasten,
         fluss,
         zelle,
+        einheit: k.einheit,
         eingangName: k.formen[0] as string,
         nutzNamen: k.formen.slice(1),
         regler: { art: unbekannt === "ausgang" ? "nutz" : "abwaerme", i },
@@ -213,7 +222,8 @@ function fehler(seed: number): Task {
         name: `${k.name}: Energieflussdiagramm`,
         kasten: k.kasten,
         fluss,
-        zelle: wahl(next, [5, 10, 20]),
+        zelle: wahl(next, k.zellen),
+        einheit: k.einheit,
         eingangName: k.formen[0] as string,
         nutzNamen: k.formen.slice(1),
       }),
@@ -240,7 +250,7 @@ function wirkungsgrad(seed: number): Task {
         name: `${g.name}: Energieflussdiagramm`,
         kasten: [g.name],
         fluss,
-        zelle: wahl(next, [5, 10, 20, 50]),
+        zelle: wahl(next, [10, 20, 50, 100]),
         eingangName: g.ein,
         nutzNamen: [g.aus],
       }),
@@ -293,12 +303,12 @@ function vergleich(seed: number): Task {
     zG = zS === 10 ? 20 : 10;
   } else if (fall === "trick") {
     // das Gerät mit dem schlechteren Wirkungsgrad nutzt in J mehr: seine Kästchen sind größer
-    zG = wahl(next, [5, 10]);
-    zS = wahl(next, [20, 50]);
+    zG = wahl(next, [10, 20]);
+    zS = wahl(next, [50, 100]);
     while (nutzS * zS <= nutzG * zG && zS < 1000) zS *= 2;
   } else {
-    zS = wahl(next, [5, 10]);
-    zG = wahl(next, [20, 50]);
+    zS = wahl(next, [10, 20]);
+    zG = wahl(next, [50, 100]);
   }
   const mach = (
     name: string,
@@ -375,8 +385,10 @@ function kette(seed: number): Task {
       bild({
         name: `${k.name}: Energieflussdiagramm, eine Energieform ist verdeckt`,
         kasten: k.kasten,
-        fluss: { ein: k.ein, nutz: [...k.nutz], abwaerme: [...k.abwaerme] },
-        zelle: 10,
+        fluss: { ein: k.ein, nutz: [...k.nutz], abwaerme: k.abwaerme.map(() => 0) },
+        schematisch: true,
+        zelle: k.zellen[0] as number,
+        einheit: k.einheit,
         eingangName: namen[0] as string,
         nutzNamen: namen.slice(1),
       }),
@@ -390,30 +402,50 @@ function kette(seed: number): Task {
   };
 }
 
-/** Der Gesamtwirkungsgrad einer Kette aus den Wirkungsgraden ihrer Stufen, die an den Kästen stehen. */
+/** Der Gesamtwirkungsgrad einer Kette aus den Wirkungsgraden ihrer Stufen, die an den Kästen stehen (ohne Breite im Bild). */
 function gesamt(seed: number): Task {
   const next = zufall(seed);
-  const k = wahl(next, KETTEN);
-  const kasten = k.kasten.map((n, i) => `${n} ${k.stufen[i]} %`);
-  const produkt = k.stufen.reduce((p, s) => p * (s / 100), 1) * 100;
+  const stufenZahl = next() < 0.5 ? 2 : 3;
+  // von 16 Kästchen aus mit ganzen Kästchen: jede Stufe nutzt 50 %, 75 % oder 25 % (nur wo es aufgeht)
+  const stufen: number[] = [];
+  let menge = 16;
+  for (let i = 0; i < stufenZahl; i++) {
+    const moegliche = [25, 50, 75].filter((p) => (menge * p) % 100 === 0 && menge * (p / 100) >= 2);
+    const p = moegliche.length > 0 ? wahl(next, moegliche) : 50;
+    stufen.push(p);
+    menge = (menge * p) / 100;
+  }
+  const namen = ["Gerät A", "Gerät B", "Gerät C"];
+  const kasten = stufen.map((p, i) => `${namen[i]} ${p} %`);
+  const gesamtProzent = stufen.reduce((s, p) => s * (p / 100), 1) * 100;
+  const nutz: number[] = [];
+  const abwaerme: number[] = [];
+  let ein = 16;
+  for (const p of stufen) {
+    const aus = (ein * p) / 100;
+    nutz.push(aus);
+    abwaerme.push(ein - aus);
+    ein = aus;
+  }
   return {
     art: "gesamt",
     bilder: [
       bild({
-        name: `${k.name}: Kette mit dem Wirkungsgrad jeder Stufe`,
+        name: `Kette aus ${stufen.length} Geräten, an jedem steht sein Wirkungsgrad`,
         kasten,
-        fluss: { ein: k.ein, nutz: [...k.nutz], abwaerme: [...k.abwaerme] },
-        eingangName: k.formen[0] as string,
-        nutzNamen: k.formen.slice(1),
-        zelle: wahl(next, [10, 20]),
+        fluss: { ein: 16, nutz, abwaerme },
+        eingangName: "Eingang",
+        nutzNamen: stufen.map((_, i) => (i === stufen.length - 1 ? "Ausgang" : "weiter")),
+        zelle: 10,
+        schematisch: true,
       }),
     ],
-    richtig: Math.round(produkt),
+    richtig: Math.round(gesamtProzent),
     eingabe: "zahl",
     optionen: [],
     einheit: "%",
-    daten: { geraet: k.name, stufen: k.stufen.join(" · ") },
-    fall: k.name,
+    daten: { stufen: stufen.join(" · ") },
+    fall: String(stufen.length),
   };
 }
 
@@ -493,10 +525,15 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return answer === 0
         ? "Ohne den Pfeil fehlt Energie: In den Kasten fließt mehr hinein, als herauskommt. Zähle die Kästchen hinein und heraus."
         : "Zähle die Kästchen, die in den Kasten hineingehen, und die Kästchen aller anderen Pfeile, die herausgehen. Beide Zahlen müssen gleich sein.";
-    case "fehler":
+    case "fehler": {
+      const b = task.bilder[0] as Bild;
+      const gewaehlt = b.kasten.indexOf(String(answer));
+      if (gewaehlt >= 0 && b.fluss.nutz[gewaehlt] !== undefined && !falscheKaesten(b.fluss).includes(gewaehlt))
+        return `Im Kasten „${b.kasten[gewaehlt]}“ gehen hinein und heraus gleich viele Kästchen. Dort stimmt die Bilanz. Prüfe die anderen Kästen.`;
       return falsch
         ? "Der Kasten mit dem breitesten Wärmepfeil ist nicht automatisch falsch. Prüfe in jedem Kasten: Kästchen hinein gleich Kästchen heraus?"
         : "Zähle in jedem Kasten die Kästchen hinein und die Kästchen aller Pfeile heraus. Wo die Zahlen verschieden sind, stimmt die Bilanz nicht; stimmen alle, ist kein Kasten falsch.";
+    }
     case "wirkungsgrad":
       return falsch
         ? "Das ist der Anteil der Abwärme, nicht des Nutzens. Der Wirkungsgrad vergleicht den Nutzpfeil mit dem Pfeil, der hineingeht."

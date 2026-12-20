@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du mit einem Satz begründen, warum bei keinem Vorgang Energie verloren geht, und du erkennst ein Diagramm, das nicht stimmt. Du kennst schon Energieformen, Umwandlung und Übertragung.
 
-          Eine Lampe bekommt Energie aus dem Stromnetz. Das Diagramm zeigt sie als Pfeil von oben in den Kasten „Lampe“. Die **Breite** des Pfeils sagt, wie viel Energie fließt: Jedes Kästchen im Pfeil sind 10 Joule. Es kommen 10 Kästchen hinein, ein Kästchen kommt als Licht heraus. Der graue, gestrichelte Pfeil nach rechts ist die Wärme, die die Lampe an die Luft abgibt. Mit dem Regler stellst du seine Breite ein. Der Satz unter dem Bild sagt dir, ob hinein und heraus zusammenpassen. Stelle den Regler so ein, dass die Bilanz stimmt, und merke dir die Breite.
+          Eine Lampe bekommt Energie aus dem Stromnetz. Das Diagramm zeigt sie als Pfeil von oben in den Kasten „Lampe“. Die **Breite** des Pfeils sagt, wie viel Energie fließt: Jedes Kästchen im Pfeil sind 10 Joule (J), die Einheit der Energie. Es kommen 10 Kästchen hinein, ein Kästchen kommt als Licht heraus. Die **Bilanz** eines Kastens vergleicht, was hineingeht, mit allem, was herauskommt. Der graue, gestrichelte Pfeil nach rechts ist die Wärme, die die Lampe an die Luft abgibt. Mit dem Regler stellst du seine Breite ein. Der Satz unter dem Bild sagt dir, ob hinein und heraus zusammenpassen. Stelle den Regler so ein, dass die Bilanz stimmt, und merke dir die Breite.
       - type: vue-component
         id: lampe-ausprobieren
         component: Energiefluss
@@ -36,56 +36,56 @@ blocks:
     blocks:
       - type: text
         text: |
-          Bei der Lampe stimmt die Bilanz bei 9 Kästchen Wärme: 1 Kästchen Licht und 9 Kästchen Wärme sind zusammen 10 Kästchen, so viele wie hineingehen. Das gilt für jeden Kasten im Diagramm. Wie viel Energie in einen Kasten fließt, so viel fließt auch heraus. Dieses Gesetz heißt **Energieerhaltungssatz**.
+          Bei der Lampe stimmt die Bilanz bei 9 Kästchen Wärme: 1 Kästchen Licht und 9 Kästchen Wärme sind zusammen 10 Kästchen, so viele wie hineingehen. Das gilt für jeden Kasten im Diagramm, in dem sich nichts aufspeichert, zum Beispiel für eine Lampe, die schon eine Weile leuchtet. Dieses Gesetz heißt **Energieerhaltungssatz**.
       - type: definition
         term: Energieerhaltungssatz
-        explanation: Die Summe aller Energien bleibt bei jedem Vorgang gleich. Energie wird nur von einer Form in eine andere umgewandelt oder von einem Körper auf einen anderen übertragen. Sie entsteht nicht neu, und sie verschwindet nicht.
+        explanation: In einem abgeschlossenen System bleibt die Summe aller Energien bei jedem Vorgang gleich. Energie wird nur von einer Form in eine andere umgewandelt oder von einem Körper auf einen anderen übertragen. Sie entsteht nicht neu, und sie verschwindet nicht.
       - type: formula
         formula: 'E_{\text{hinein}} = E_{\text{heraus}}'
       - type: text
         text: |
-          „Heraus“ zählt alle Pfeile, die den Kasten verlassen: das Nützliche, die Wärme und auch Schall, denn Schall ist Bewegungsenergie der Luft. Ein Diagramm, bei dem hinein und heraus verschieden breit sind, ist falsch gezeichnet. Auf der Seite „Energieentwertung“ erfährst du, warum bei jeder Umwandlung ein Teil als Wärme in die Umgebung geht.
+          „Heraus“ zählt alle Pfeile, die den Kasten verlassen: das Nützliche und die Wärme. Ein Diagramm, bei dem hinein und heraus verschieden breit sind, ist falsch gezeichnet, solange der Kasten nichts speichert. Speichert er Energie, bekommt er einen eigenen Pfeil dafür. Auf der Seite „Energieentwertung“ erfährst du, warum bei jeder echten Umwandlung ein Teil als Wärme in die Umgebung geht. Bremst ein Wagen durch Reibung, wird seine Bewegungsenergie zu Wärme in Rädern, Boden und Luft.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Sagt jemand, Energie sei „verbraucht“ oder „verloren“, dann meint er: Sie liegt jetzt als Wärme in der Umgebung und lässt sich nicht mehr gut nutzen. Weg ist sie nicht. Zähle also immer alle Pfeile mit.
+              Sagt jemand, Energie sei „verbraucht“ oder „verloren“, dann meint er: Sie liegt jetzt als Wärme in der Umgebung und lässt sich nicht mehr gut nutzen. Weg ist sie nicht. Auch der Stromzähler zählt nur, wie viel Energie ein Gerät aufnimmt, nicht, wie viel verschwindet. Zähle also immer alle Pfeile mit.
   - type: section
     id: uebung
     title: Übung
     blocks:
       - type: single-choice
         id: taschenlampe
-        text: "Ein Diagramm zeigt eine Taschenlampe: 20 Kästchen elektrische Energie gehen hinein, 12 Kästchen kommen als Licht heraus, 5 Kästchen als Wärme. Was sagt das Diagramm über die übrigen Kästchen?"
+        text: "Ein Diagramm zeigt eine LED-Taschenlampe: 20 Kästchen elektrische Energie gehen hinein, 5 Kästchen kommen als Licht heraus, 12 Kästchen als Wärme. Was sagt das Diagramm über die übrigen Kästchen?"
         options:
-          - text: Das Diagramm ist falsch gezeichnet, hinein und heraus müssen gleich breit sein.
-            correct: true
-            info: 12 und 5 sind zusammen 17, hineingehen aber 20. Weil Energie nicht verschwindet, muss ein Pfeil breiter sein oder ein Pfeil fehlen.
           - text: Die Lampe hat 3 Kästchen verbraucht, das Diagramm ist richtig.
             correct: false
             info: Energie wird nicht verbraucht. Sie wird umgewandelt, und die Summe bleibt gleich.
           - text: Die 3 Kästchen sind beim Leuchten verloren gegangen, das ist normal.
             correct: false
             info: Bei einem Vorgang geht keine Energie verloren. Auch die Wärme zählt als Pfeil und steht im Diagramm.
+          - text: Das Diagramm ist falsch gezeichnet, hinein und heraus müssen gleich breit sein.
+            correct: true
+            info: 5 und 12 sind zusammen 17, hineingehen aber 20. Weil Energie nicht verschwindet, muss ein Pfeil breiter sein oder ein Pfeil fehlen.
           - text: Die 3 Kästchen bleiben in der Lampe gespeichert und kommen später heraus.
             correct: false
-            info: Würde die Lampe Energie speichern, müsste das ein eigener Pfeil sein, und die Lampe würde dabei nicht gleich viel abgeben.
-        explanation: Im Energieflussdiagramm ist in jedem Kasten hinein gleich heraus. Stimmt das nicht, ist das Diagramm falsch gezeichnet.
+            info: Eine Lampe, die schon eine Weile leuchtet, speichert nichts mehr. Dann muss alles, was hineingeht, auch herauskommen.
+        explanation: Im Energieflussdiagramm ist in jedem Kasten hinein gleich heraus, solange der Kasten nichts speichert. Stimmt das nicht, ist das Diagramm falsch gezeichnet.
       - type: vue-component
         id: pfeil-ergaenzen
         component: EnergieflussAufgabe
         props:
           art: bilanz
-          frage: Ein Pfeil fehlt. Stelle ihn mit dem Regler so ein, dass in jedem Kasten hinein gleich heraus ist.
+          frage: In diesem Diagramm fehlt ein Pfeil. Stelle ihn mit dem Regler so ein, wie ihn ein richtiges Energieflussdiagramm zeichnet.
         examples:
           accepted:
             - { answer: 1, seed: 1 }
-            - { answer: 6, seed: 2 }
+            - { answer: 7, seed: 2 }
           rejected:
             - { answer: 0, seed: 1 }
             - { answer: 7, seed: 1 }
-            - { answer: 5, seed: 2 }
+            - { answer: 6, seed: 2 }
       - type: generated
         id: waerme-bilanz
         given:
@@ -93,9 +93,9 @@ blocks:
           E: { int: [400, 2000], step: 50 }
           a: { int: [100, 1000], step: 10 }
           s: { int: [10, 200], step: 10 }
-        where: ["a + s < E", "a >= E * 0.25", "a <= E * 0.6", "s >= E * 0.03", "s <= E * 0.1", "E != 2 * (a + s)"]
+        where: ["a + s < E", "a >= E * 0.4", "a <= E * 0.65", "s >= E * 0.03", "s <= E * 0.1", "E != 2 * (a + s)"]
         task:
-          text: "{{g.name}} nimmt {{E}} J {{g.eingang}} auf. Es gibt {{a}} J {{g.erster}} und {{s}} J {{g.zweiter}} ab. Mehr Energie nimmt es nicht auf und gibt es nicht ab, außer als Wärme an die Umgebung. Wie viel Energie ist das, in J?"
+          text: "{{g.name}} nimmt {{E}} kJ {{g.eingang}} auf. Es gibt {{a}} kJ {{g.erster}} und {{s}} kJ {{g.zweiter}} ab. Wie viel Energie gibt es außerdem als Wärme an die Umgebung ab, in kJ? (Die Werte sind gerundete Beispielwerte.)"
         answer: { value: "E - a - s", compare: { number: { decimals: 0 } } }
         mistakes:
           - value: "E - a"
@@ -113,7 +113,7 @@ blocks:
         component: EnergieflussAufgabe
         props:
           art: fehler
-          frage: Prüfe jeden Kasten dieses Kraftwerks. In welchem Kasten stimmt die Bilanz nicht?
+          frage: Prüfe jeden Kasten dieses Kraftwerks. In welchem Kasten ist das Diagramm falsch gezeichnet?
         examples:
           accepted:
             - { answer: Generator, seed: 1 }
@@ -121,8 +121,37 @@ blocks:
           rejected:
             - { answer: keiner, seed: 1 }
             - { answer: Generator, seed: 4 }
-      - type: true-false
+      - type: single-choice
         id: bremsen
-        text: "Ein Wagen rollt aus und bleibt durch die Reibung stehen. Seine Bewegungsenergie ist dann verschwunden."
-        answer: false
-        explanation: Die Reibung wandelt die Bewegungsenergie in thermische Energie um. Räder, Boden und Luft werden ein wenig wärmer. Die Summe der Energien bleibt gleich.
+        text: Ein Wagen rollt aus und bleibt durch die Reibung stehen. Was ist mit seiner Bewegungsenergie geschehen?
+        options:
+          - text: Sie ist beim Bremsen verbraucht worden und damit weg.
+            correct: false
+            info: Verbraucht heißt hier nur, dass sie nicht mehr nützlich ist. Weg ist sie nicht.
+          - text: Sie wurde in Kraft umgewandelt, die den Wagen bremst.
+            correct: false
+            info: Eine Kraft ist keine Energie. Die Reibungskraft wandelt Energie um, sie ist nicht selbst die Energie.
+          - text: Sie wurde zu Wärme in Rädern, Boden und Luft.
+            correct: true
+            info: Die Reibung wandelt die Bewegungsenergie in thermische Energie um. Räder, Boden und Luft werden ein wenig wärmer.
+          - text: Sie ist in Lageenergie des stehenden Wagens übergegangen.
+            correct: false
+            info: Der Wagen steht auf gleicher Höhe, seine Lageenergie hat sich nicht geändert.
+        explanation: Die Summe der Energien bleibt gleich. Die Bewegungsenergie des Wagens ist nicht verschwunden, sondern als thermische Energie in der Umgebung.
+      - type: single-choice
+        id: ladegeraet
+        text: Ein Handy-Akku speichert beim Laden 10 Kästchen Energie. Das Ladegerät wird dabei warm und gibt 2 Kästchen Wärme an die Luft ab. Wie viele Kästchen nimmt das Ladegerät aus der Steckdose auf?
+        options:
+          - text: 8 Kästchen, denn 2 Kästchen verbraucht das Ladegerät.
+            correct: false
+            info: Das Ladegerät verbraucht keine Energie. Die 2 Kästchen gehen als Wärme heraus und müssen zusätzlich hineinfließen.
+          - text: 10 Kästchen, denn so viele landen im Akku.
+            correct: false
+            info: Dann wäre die Wärme aus dem Nichts gekommen. Alles, was herauskommt, muss auch hineinkommen.
+          - text: 12 Kästchen, denn 10 für den Akku und 2 für die Wärme.
+            correct: true
+            info: Hinein gleich heraus. Der Akku speichert 10 Kästchen, die Wärme nimmt 2 mit, zusammen 12.
+          - text: 2 Kästchen, denn die Wärme zeigt, wie viel das Ladegerät aufnimmt.
+            correct: false
+            info: Die Wärme ist nur ein Teil dessen, was herauskommt. Der Akku nimmt auch Energie auf.
+        explanation: Hier speichert der Akku Energie. Für ihn gibt es einen eigenen Pfeil. In das Ladegerät muss so viel hineinfließen, wie in den Akku und als Wärme herausgeht.

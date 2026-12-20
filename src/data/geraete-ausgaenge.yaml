@@ -1,21 +1,17 @@
-# Geräte mit zwei Ausgängen außer der Wärme (für die Bilanz auf der Seite energieerhaltung)
-- name: Ein Staubsauger
+# Geräte mit zwei nützlichen Ausgängen außer der Wärme (für die Bilanz auf der Seite energieerhaltung); gerundete Beispielwerte
+- name: Eine Pumpe
   eingang: elektrische Energie
-  erster: Bewegungsenergie der Luft
-  zweiter: Schall
-- name: Ein Fernseher
+  erster: Lageenergie des Wassers
+  zweiter: Bewegungsenergie des Wassers
+- name: Ein Aufzug
   eingang: elektrische Energie
-  erster: Licht
-  zweiter: Schall
-- name: Ein Mixer
+  erster: Lageenergie der Kabine
+  zweiter: Bewegungsenergie der Kabine
+- name: Ein Baukran
   eingang: elektrische Energie
-  erster: Bewegungsenergie der Speisen
-  zweiter: Schall
-- name: Ein Ventilator
+  erster: Lageenergie der Last
+  zweiter: Bewegungsenergie der Last
+- name: Eine Seilbahn
   eingang: elektrische Energie
-  erster: Bewegungsenergie der Luft
-  zweiter: Schall
-- name: Eine Spielzeugeisenbahn
-  eingang: elektrische Energie
-  erster: Bewegungsenergie
-  zweiter: Licht
+  erster: Lageenergie der Gondel
+  zweiter: Bewegungsenergie der Gondel

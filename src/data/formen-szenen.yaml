@@ -1,0 +1,17 @@
+# Alltagsszenen und die Energieform, in der ihre Energie hauptsächlich steckt (Seite energieformen)
+- { text: "Ein Zug rollt mit hoher Geschwindigkeit über die Strecke.", form: Bewegungsenergie }
+- { text: "Ein Pfeil fliegt durch die Luft.", form: Bewegungsenergie }
+- { text: "Der Wind weht mit Sturmstärke über das Feld.", form: Bewegungsenergie }
+- { text: "Das Wasser im Stausee liegt hoch hinter der Staumauer.", form: Lageenergie }
+- { text: "Ein Dachziegel liegt oben auf dem Dach.", form: Lageenergie }
+- { text: "Ein Ball ruht oben auf dem Zehnmeterturm.", form: Lageenergie }
+- { text: "Eine Herdplatte glüht rot.", form: thermische Energie }
+- { text: "Ein Topf voll kochendem Wasser steht auf dem Tisch.", form: thermische Energie }
+- { text: "Ein Stein liegt lange in der Mittagssonne und ist heiß.", form: thermische Energie }
+- { text: "Strom fließt durch das Kabel zur Waschmaschine.", form: elektrische Energie }
+- { text: "Ein Blitz fährt durch die Wolken.", form: elektrische Energie }
+- { text: "Das Sonnenlicht erreicht die Erde.", form: Strahlungsenergie }
+- { text: "Eine Taschenlampe leuchtet in den Raum.", form: Strahlungsenergie }
+- { text: "Ein Stück Kohle liegt im Keller.", form: chemische Energie }
+- { text: "Benzin ist im Tank eines parkenden Autos.", form: chemische Energie }
+- { text: "Ein Schokoriegel liegt im Rucksack.", form: chemische Energie }
