@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energie für alle
+summary: Du vergleichst Energiequellen, Speicher und Kraftwerke und bewertest eine Versorgung nach offenen Kriterien.
+pages: [energiequellen, energiespeicherung, kraftwerksarten, nachhaltige-energieversorgung]

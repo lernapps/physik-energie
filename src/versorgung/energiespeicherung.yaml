@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energiespeicherung
+description: "Erklären, wie Energie gespeichert werden kann, und Speicher wie Pumpspeicher oder Akku vergleichen."
+competencies: [energiespeicherung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie ein Speicher Energie aufbewahrt, und zwei Speicher vergleichen. Du kennst Energieformen und Umwandlungen.
+
+          Die Gemeinde hat Windräder und Solaranlagen. Mit dem Regler stellst du einen Speicher ein. Am Tag liefern die Anlagen mehr, als gebraucht wird: Das Überschüssige lädt den Speicher. Abends fehlt Strom: Der Speicher gibt ab. Die gepunkteten Säulen zeigen, was der Speicher liefert, die gestrichelten, was zugekauft werden muss. Sage vorher: Wie groß muss der Speicher sein, damit die gestrichelten Säulen verschwinden?
+      - type: vue-component
+        id: speicher-ausprobieren
+        component: GemeindeMix
+        props:
+          name: Ein Tag der Gemeinde mit Wind, Sonne und einem einstellbaren Speicher
+          tag: 6
+          wind: 0
+          solar: 20
+          speicher: 0
+          stellbar: true
+          festWindSolar: true
+        nojs: |
+          Ein Balkenbild mit 24 Stunden. Die Gemeinde hat Solaranlagen mit 20 MW Leistung und keine Windräder. Am Mittag liefern die Anlagen mehr, als gebraucht wird, abends und nachts fehlt der Strom. Ohne Speicher muss die Gemeinde das Fehlende zukaufen. Mit einem Speicher von etwa 40 MWh wird der Überschuss vom Mittag gespeichert und abends abgegeben, und der Zukauf wird viel kleiner. Ein Regler stellt den Speicher ein.
+  - type: section
+    id: erklaerung
+    title: Wie ein Speicher arbeitet
+    blocks:
+      - type: text
+        text: |
+          Ein **Speicher** nimmt Energie auf, wenn zu viel da ist, und gibt sie ab, wenn sie fehlt. Dazu wandelt er sie in eine Form um, die sich aufbewahren lässt. Beim **Pumpspeicher** pumpt Strom Wasser den Berg hinauf: Es wird zu Lageenergie. Zum Entladen fließt das Wasser durch eine Turbine zurück. Ein **Akku** wandelt elektrische in chemische Energie um und zurück. Ein **Warmwasserspeicher** hält thermische Energie.
+          Bei jedem Umwandeln entsteht Abwärme. Darum kommt aus dem Speicher weniger heraus, als hineinging: Ein Pumpspeicher gibt etwa vier Fünftel zurück, ein Akku etwa neun Zehntel. Der Rest ist nicht verloren, sondern entwertet. Zwei Umwandlungen hintereinander multiplizieren ihre Wirkungsgrade.
+      - type: table
+        caption: Speicher im Vergleich, gerundet (Fraunhofer ISE, Umweltbundesamt)
+        header: [Speicher, Gespeicherte Form, Rückgabe]
+        rows:
+          - ["Pumpspeicher", "Lageenergie", "etwa 80 %"]
+          - ["Lithium-Akku", "chemische Energie", "etwa 90 %"]
+          - ["Wasserstoff aus Strom", "chemische Energie", "etwa 35 %"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein Speicher erzeugt keine Energie, er verschiebt sie in die Zeit, in der sie gebraucht wird. Dabei gibt er weniger ab, als er aufnahm.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: speicher-groesse
+        component: MixAufgabe
+        props:
+          art: speicher
+          frage: Wind und Sonne sind vorgegeben. Stelle den Speicher so ein, dass die Gemeinde an diesem Tag nichts zukaufen muss.
+        examples:
+          accepted:
+            - { answer: 20, seed: 1 }
+          rejected:
+            - { answer: 0, seed: 1 }
+      - type: generated
+        id: speicher-kreis
+        given:
+          E: { oneOf: [100, 200, 400, 500] }
+          laden: { oneOf: [80, 90, 95] }
+          entladen: { oneOf: [70, 80, 90] }
+        where: ["decimals(E * laden * entladen / 10000) <= 1"]
+        task:
+          text: "Ein Speicher nimmt {{E}} kWh auf. Beim Laden kommen {{laden}} % davon im Speicher an, beim Entladen kommen {{entladen}} % des Gespeicherten heraus. Wie viel Energie gibt er insgesamt ab, in kWh?"
+        answer:
+          { value: "E * laden * entladen / 10000", compare: { number: { format: decimal, decimals: 1, unit: "kWh" } } }
+        mistakes:
+          - value: "E * (laden + entladen) / 200"
+            message: Die beiden Wirkungsgrade wirken nacheinander. Du darfst sie nicht mitteln, sondern musst sie multiplizieren.
+          - value: "E * entladen / 100"
+            message: Du hast das Laden vergessen. Auch dabei geht ein Teil als Abwärme verloren.
+        hint: "Erst das Laden, dann vom Gespeicherten das Entladen."
+        steps:
+          - "Nach dem Laden sind {{E}} · {{laden}} : 100 kWh im Speicher. Davon kommen {{entladen}} % heraus: {{answer}} kWh."
+      - type: matching
+        id: speicher-form
+        text: Ordne jedem Speicher die Energieform zu, in der er die Energie aufbewahrt.
+        pairs:
+          - left: Pumpspeicher mit gefülltem Becken
+            right: Lageenergie
+          - left: Akku eines Elektroautos
+            right: chemische Energie
+          - left: Warmwasserspeicher
+            right: thermische Energie
+          - left: Schwungrad
+            right: Bewegungsenergie
+        explanation: Jeder Speicher wandelt die Energie in eine Form um, die sich halten lässt. Beim Entladen wird sie zurückgewandelt.
+      - type: single-choice
+        id: speicher-rest
+        text: Ein Pumpspeicher nimmt 100 kWh Strom auf und gibt 80 kWh wieder ab. Was ist mit den übrigen 20 kWh geschehen?
+        options:
+          - text: Sie sind als Wärme in Pumpen, Turbinen und Wasser gelandet.
+            correct: true
+            info: Beim Pumpen und beim Turbinenlauf wird ein Teil der Energie zu Wärme. Die Summe bleibt gleich, der Teil ist entwertet.
+          - text: Sie sind verschwunden, weil jeder Speicher Energie verbraucht.
+            correct: false
+            info: Energie wird nicht verbraucht. Sie ist in der Umgebung als Wärme.
+          - text: Sie bleiben im Becken und stehen beim nächsten Mal zusätzlich bereit.
+            correct: false
+            info: Das Becken speichert Lageenergie des Wassers, nicht die Wärme der Verluste.
+          - text: Sie wurden zu Strom, der nicht gemessen wurde.
+            correct: false
+            info: Dann wäre er im Netz zu finden. Er steckt als Wärme in der Anlage und der Umgebung.
+        explanation: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber nicht mehr nutzbar.

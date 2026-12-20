@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energiequellen
+description: "Regenerative und erschöpfbare Energiequellen unterscheiden und Beispiele nennen."
+competencies: [energiequellen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du regenerative und erschöpfbare Energiequellen unterscheiden und weißt, was „regenerativ“ nicht heißt. Du kennst die Energieformen.
+
+          Eine Gemeinde bekommt Strom aus Wind und Sonne. Das Bild zeigt einen gewürfelten Tag: Die Säulen sind die Leistung von Windrädern und Solaranlagen, die Linie ist der Bedarf der Gemeinde. Stelle die Regler ein und sieh nach, wann Wind und Sonne den Bedarf decken und wann nicht. „Anderen Tag würfeln“ zeigt andere Wetterlagen. Sage vorher: Reicht Sonne allein in der Nacht?
+      - type: vue-component
+        id: wind-sonne-tag
+        component: GemeindeMix
+        props:
+          name: Ein Tag der Gemeinde mit Wind und Sonne als Quellen, ohne Speicher
+          tag: 2
+          wind: 2
+          solar: 10
+          speicher: 0
+          stellbar: true
+          tagWechseln: true
+        nojs: |
+          Ein Balkenbild mit 24 Stunden. Die Säulen zeigen, wie viel Strom Windräder und Solaranlagen liefern, eine Linie zeigt den Bedarf der Gemeinde. Nachts liefert die Sonne nichts, bei Windstille liefert auch der Wind wenig. Ein Regler stellt die Zahl der Windräder und die Größe der Solaranlage ein. Ein Knopf würfelt einen anderen Tag.
+  - type: section
+    id: erklaerung
+    title: Regenerativ und erschöpfbar
+    blocks:
+      - type: text
+        text: |
+          **Regenerative** (erneuerbare) Energiequellen werden von der Natur dauernd neu geliefert oder wachsen in Menschenzeit nach: Sonne, Wind, Wasserkraft, Biomasse wie Holz und Wärme aus der Erde. **Erschöpfbare** Quellen lagern in der Erde und sind einmal verbraucht, auch wenn sie in Millionen Jahren entstanden sind: Kohle, Erdöl, Erdgas und Uran.
+          Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der Wind weht nicht immer. Wann sie liefern, bestimmt das Wetter, nicht der Bedarf. Das nennt man **Verfügbarkeit**. Darum braucht man Speicher oder andere Kraftwerke, die einspringen. Ein Akku oder ein Pumpspeicher ist keine Quelle, sondern ein Speicher: Er gibt nur Energie wieder ab, die vorher hineinkam.
+      - type: table
+        caption: Energiequellen, gerundet und beispielhaft (Umweltbundesamt)
+        header: [Quelle, Art, Wann verfügbar]
+        rows:
+          - ["Sonne", "regenerativ", "am Tag, bei Wolken wenig"]
+          - ["Wind", "regenerativ", "wenn er weht"]
+          - ["Wasserkraft", "regenerativ", "fast immer, mit Jahreszeiten"]
+          - ["Kohle, Erdgas, Uran", "erschöpfbar", "jederzeit, solange der Vorrat reicht"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Regenerativ heißt: Die Quelle wird neu geliefert. Es heißt nicht, dass sie immer verfügbar ist, und nicht, dass jede Anlage ohne CO2 entsteht.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: quelle-einordnen
+        given:
+          q: { pick: 1, from: { data: energiequellen } }
+        task:
+          text: "Wie ordnest du {{q.name}} ein?"
+        answer:
+          value: "q.art"
+          compare: { choice: ["regenerativ", "erschöpfbar", "Speicher"] }
+        hint: "Wird die Energie dauernd neu geliefert, lagert sie als Vorrat, oder wurde sie vorher selbst hineingesteckt?"
+        steps:
+          - "{{q.name}} gehört zu den Quellen der Art „{{q.art}}“."
+      - type: single-choice
+        id: regenerativ-immer
+        text: Eine Gemeinde baut nur Solaranlagen, denn Sonne ist regenerativ. Welche Aussage über ihre Versorgung stimmt?
+        options:
+          - text: Nachts liefert die Anlage nichts, die Gemeinde braucht Speicher oder anderen Strom.
+            correct: true
+            info: Regenerativ heißt nicht immer verfügbar. Die Sonne liefert nur am Tag, und an bedeckten Tagen wenig.
+          - text: Regenerativ heißt immer verfügbar, die Versorgung ist rund um die Uhr gesichert.
+            correct: false
+            info: Erneuerbare Quellen liefern, wann das Wetter es erlaubt, nicht wann Strom gebraucht wird.
+          - text: Solaranlagen sind ein Speicher und geben nachts die Energie des Tages ab.
+            correct: false
+            info: Eine Solarzelle wandelt Strahlung sofort in Strom um. Speichern kann sie nichts.
+          - text: Nachts reicht es, mehr Solaranlagen zu bauen.
+            correct: false
+            info: Auch viele Anlagen liefern bei Dunkelheit nichts. Sie machen nur den Tag ergiebiger.
+        explanation: Wie viel eine regenerative Quelle liefert, hängt vom Wetter ab. Den Bedarf in der Nacht deckt sie nur mit Speicher oder anderen Quellen.
+      - type: multiple-choice
+        id: regenerativ-auswahl
+        text: Welche dieser Energiequellen sind regenerativ?
+        options:
+          - text: Wasserkraft eines Flusses
+            correct: true
+            info: Der Wasserkreislauf wird von der Sonne angetrieben und liefert dauernd neues Wasser.
+          - text: Biomasse aus nachwachsendem Holz
+            correct: true
+            info: Das Holz wächst nach, solange man nicht mehr schlägt, als nachwächst.
+          - text: Erdgas aus einer Bohrung
+            correct: false
+            info: Erdgas ist ein Vorrat in der Erde. Wenn er leer ist, ist er in Menschenzeit nicht wieder da.
+          - text: Uran für ein Kernkraftwerk
+            correct: false
+            info: Uran ist ein Vorrat in der Erde und damit erschöpfbar, auch wenn es kein CO2 im Betrieb gibt.
+        explanation: Regenerativ sind Quellen, die in Menschenzeit neu geliefert werden. Vorräte in der Erde sind erschöpfbar.
+      - type: true-false
+        id: uran-regenerativ
+        text: Weil ein Kernkraftwerk im Betrieb kein CO2 ausstößt, ist Uran eine regenerative Energiequelle.
+        answer: false
+        explanation: Regenerativ heißt, dass die Quelle neu geliefert wird. Uran lagert als Vorrat in der Erde. Wie man Kernkraft beurteilt, ist eine andere Frage.

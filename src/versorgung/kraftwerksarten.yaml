@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Kraftwerksarten
+description: "Die Energieumwandlungskette verschiedener Kraftwerksarten beschreiben und sie vergleichen."
+competencies: [kraftwerksarten]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du die Kette eines Kraftwerks zeichnen und Kraftwerke vergleichen. Du kennst Umwandlungsketten und Wirkungsgrade.
+
+          Die Kette eines Gaskraftwerks zeigt das Bild. Die Breite der Pfeile zeigt die Energie, jedes Kästchen ist 50 MJ. Welche Stufe gibt am meisten als Wärme ab?
+      - type: vue-component
+        id: gaskraftwerk
+        component: Energiefluss
+        props:
+          name: Ein Gaskraftwerk als Kette mit Brenner, Turbine und Generator, mit Energie in MJ
+          einheit: MJ
+          zelle: 50
+          kasten: [Brenner, Turbine, Generator]
+          ein: 16
+          nutz: [15, 9, 8]
+          abwaerme: [1, 6, 1]
+          eingangName: chemisch
+          nutzNamen: [thermisch, Bewegung, elektrisch]
+          zahlen: true
+        nojs: |
+          Ein Gaskraftwerk als Kette. Im Brenner werden 800 MJ chemische Energie des Gases eingesetzt. Der Brenner gibt 750 MJ thermische Energie ab und 50 MJ Wärme an die Umgebung. Die Turbine gibt 450 MJ Bewegungsenergie ab und 300 MJ Wärme. Der Generator gibt 400 MJ elektrische Energie ab und 50 MJ Wärme. Der Wirkungsgrad der ganzen Kette ist 400 durch 800, also 50 Prozent.
+  - type: section
+    id: erklaerung
+    title: Eine Kette, viele Quellen
+    blocks:
+      - type: text
+        text: |
+          Jedes Kraftwerk wandelt in einer Kette Energie in elektrische Energie um. Was vorne hineingeht, unterscheidet die Arten: Bei **Kohle- und Gaskraftwerken** ist es chemische Energie, bei **Kernkraftwerken** Kernenergie, bei **Wasserkraftwerken** Lageenergie des Wassers, bei **Windkraftanlagen** Bewegungsenergie des Windes, bei **Solarzellen** Strahlungsenergie. Der Generator am Ende wandelt die Bewegung in Strom um. Wie er arbeitet, erklärt eine andere App.
+          Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasser und Wind brauchen keine Wärmestufe, darum kommt von ihrer Energie mehr als Strom an. Windräder können höchstens knapp 60 % der Windenergie entnehmen.
+      - type: table
+        caption: Wirkungsgrade der ganzen Kette, gerundet (Umweltbundesamt, Fraunhofer ISE)
+        header: [Kraftwerk, Wirkungsgrad]
+        rows:
+          - ["Kohle", "etwa 40 %"]
+          - ["Gas (Gas und Dampf)", "etwa 55 %"]
+          - ["Kernkraft", "etwa 35 %"]
+          - ["Wasserkraft", "etwa 85 %"]
+          - ["Windkraft", "etwa 45 %"]
+          - ["Solarzelle", "etwa 20 %"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Der Wirkungsgrad sagt nichts über Kosten, CO2 oder Sicherheit. Er sagt nur, wie viel von der eingesetzten Energie als Strom ankommt. Die Bewertung folgt auf der letzten Seite.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: kette-form
+        component: EnergieflussAufgabe
+        props:
+          art: kette
+          frage: In der Kette eines Kraftwerks ist eine Energieform verdeckt. Welche Form passt an die Stelle des Fragezeichens?
+        examples:
+          accepted:
+            - { answer: elektrisch, seed: 1 }
+          rejected:
+            - { answer: thermisch, seed: 1 }
+      - type: matching
+        id: kraftwerk-quelle
+        text: Ordne jedem Kraftwerk die Energieform zu, die vorne hineingeht.
+        pairs:
+          - left: Kohlekraftwerk
+            right: chemische Energie
+          - left: Wasserkraftwerk
+            right: Lageenergie des Wassers
+          - left: Windkraftanlage
+            right: Bewegungsenergie der Luft
+          - left: Solarzelle
+            right: Strahlungsenergie
+        explanation: Jede Kette beginnt mit der Energie der Quelle und endet mit elektrischer Energie.
+      - type: ordering
+        id: kernkraft-kette
+        text: Ordne die Kette eines Kernkraftwerks von vorn nach hinten.
+        items:
+          - Kernenergie im Reaktor
+          - Thermische Energie des Dampfes
+          - Bewegungsenergie der Turbine
+          - Elektrische Energie des Generators
+        explanation: Im Reaktor entsteht Wärme, sie erzeugt Dampf, der Dampf treibt die Turbine an, und der Generator macht Strom. Wie man Kernenergie beurteilt, ist hier nicht das Thema.
+      - type: single-choice
+        id: wasser-gas
+        text: Warum hat ein Wasserkraftwerk einen höheren Wirkungsgrad als ein Kohlekraftwerk?
+        options:
+          - text: Es hat keine Stufe, in der Wärme in Bewegung umgewandelt werden muss.
+            correct: true
+            info: Die Wärmestufe verliert viel, weil nur ein Teil der Wärme in Bewegung gewandelt werden kann. Wasser treibt die Turbine direkt an.
+          - text: Wasser enthält mehr Energie als Kohle.
+            correct: false
+            info: Es geht nicht um den Energiegehalt der Quelle, sondern darum, wie viel davon als Strom ankommt.
+          - text: Es erzeugt Energie, statt sie umzuwandeln.
+            correct: false
+            info: Kein Kraftwerk erzeugt Energie. Auch das Wasserkraftwerk wandelt um.
+          - text: Es hat keinen Generator, der Strom macht.
+            correct: false
+            info: Auch hier wandelt ein Generator Bewegung in Strom um.
+        explanation: Wasserkraft braucht keine Wärmestufe mit ihrer großen Abwärme, darum kommt mehr Energie als Strom an.
