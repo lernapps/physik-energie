@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energieerhaltung
+description: "Mit dem Energieerhaltungssatz erklären, dass Energie nicht verloren geht: am Energieflussdiagramm einer Lampe."
+competencies: [energieerhaltung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du mit einem Satz begründen, warum bei keinem Vorgang Energie verloren geht, und du erkennst ein Diagramm, das nicht stimmt. Du kennst schon Energieformen, Umwandlung und Übertragung.
+
+          Eine Lampe bekommt Energie aus dem Stromnetz. Das Diagramm zeigt sie als Pfeil von oben in den Kasten „Lampe“. Die **Breite** des Pfeils sagt, wie viel Energie fließt: Jedes Kästchen im Pfeil sind 10 Joule. Es kommen 10 Kästchen hinein, ein Kästchen kommt als Licht heraus. Der graue, gestrichelte Pfeil nach rechts ist die Wärme, die die Lampe an die Luft abgibt. Mit dem Regler stellst du seine Breite ein. Der Satz unter dem Bild sagt dir, ob hinein und heraus zusammenpassen. Stelle den Regler so ein, dass die Bilanz stimmt, und merke dir die Breite.
+      - type: vue-component
+        id: lampe-ausprobieren
+        component: Energiefluss
+        props:
+          name: Eine Lampe, die Energie aus dem Stromnetz in Licht und Wärme wandelt
+          einheit: J
+          zelle: 10
+          kasten: [Lampe]
+          ein: 10
+          nutz: [1]
+          abwaerme: [3]
+          eingangName: elektrisch
+          nutzNamen: [Licht]
+          stellbar: abwaerme
+          maximum: 12
+          bilanzZeigen: true
+        nojs: |
+          Ein Energieflussdiagramm einer Lampe. Von oben fließen 10 Kästchen elektrische Energie hinein, ein Kästchen ist 10 Joule, also 100 Joule. Ein Kästchen kommt als Licht heraus, das sind 10 Joule. Die Wärme zeigt ein grauer, gestrichelter Pfeil nach rechts. Ein Regler stellt seine Breite ein. Stimmt die Bilanz, dann kommen 9 Kästchen Wärme heraus, also 90 Joule: 1 + 9 = 10.
+  - type: section
+    id: erklaerung
+    title: Hinein gleich heraus
+    blocks:
+      - type: text
+        text: |
+          Bei der Lampe stimmt die Bilanz bei 9 Kästchen Wärme: 1 Kästchen Licht und 9 Kästchen Wärme sind zusammen 10 Kästchen, so viele wie hineingehen. Das gilt für jeden Kasten im Diagramm. Wie viel Energie in einen Kasten fließt, so viel fließt auch heraus. Dieses Gesetz heißt **Energieerhaltungssatz**.
+      - type: definition
+        term: Energieerhaltungssatz
+        explanation: Die Summe aller Energien bleibt bei jedem Vorgang gleich. Energie wird nur von einer Form in eine andere umgewandelt oder von einem Körper auf einen anderen übertragen. Sie entsteht nicht neu, und sie verschwindet nicht.
+      - type: formula
+        formula: 'E_{\text{hinein}} = E_{\text{heraus}}'
+      - type: text
+        text: |
+          „Heraus“ zählt alle Pfeile, die den Kasten verlassen: das Nützliche, die Wärme und auch Schall, denn Schall ist Bewegungsenergie der Luft. Ein Diagramm, bei dem hinein und heraus verschieden breit sind, ist falsch gezeichnet. Auf der Seite „Energieentwertung“ erfährst du, warum bei jeder Umwandlung ein Teil als Wärme in die Umgebung geht.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Sagt jemand, Energie sei „verbraucht“ oder „verloren“, dann meint er: Sie liegt jetzt als Wärme in der Umgebung und lässt sich nicht mehr gut nutzen. Weg ist sie nicht. Zähle also immer alle Pfeile mit.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: single-choice
+        id: taschenlampe
+        text: "Ein Diagramm zeigt eine Taschenlampe: 20 Kästchen elektrische Energie gehen hinein, 12 Kästchen kommen als Licht heraus, 5 Kästchen als Wärme. Was sagt das Diagramm über die übrigen Kästchen?"
+        options:
+          - text: Das Diagramm ist falsch gezeichnet, hinein und heraus müssen gleich breit sein.
+            correct: true
+            info: 12 und 5 sind zusammen 17, hineingehen aber 20. Weil Energie nicht verschwindet, muss ein Pfeil breiter sein oder ein Pfeil fehlen.
+          - text: Die Lampe hat 3 Kästchen verbraucht, das Diagramm ist richtig.
+            correct: false
+            info: Energie wird nicht verbraucht. Sie wird umgewandelt, und die Summe bleibt gleich.
+          - text: Die 3 Kästchen sind beim Leuchten verloren gegangen, das ist normal.
+            correct: false
+            info: Bei einem Vorgang geht keine Energie verloren. Auch die Wärme zählt als Pfeil und steht im Diagramm.
+          - text: Die 3 Kästchen bleiben in der Lampe gespeichert und kommen später heraus.
+            correct: false
+            info: Würde die Lampe Energie speichern, müsste das ein eigener Pfeil sein, und die Lampe würde dabei nicht gleich viel abgeben.
+        explanation: Im Energieflussdiagramm ist in jedem Kasten hinein gleich heraus. Stimmt das nicht, ist das Diagramm falsch gezeichnet.
+      - type: vue-component
+        id: pfeil-ergaenzen
+        component: EnergieflussAufgabe
+        props:
+          art: bilanz
+          frage: Ein Pfeil fehlt. Stelle ihn mit dem Regler so ein, dass in jedem Kasten hinein gleich heraus ist.
+        examples:
+          accepted:
+            - { answer: 1, seed: 1 }
+            - { answer: 6, seed: 2 }
+          rejected:
+            - { answer: 0, seed: 1 }
+            - { answer: 7, seed: 1 }
+            - { answer: 5, seed: 2 }
+      - type: generated
+        id: waerme-bilanz
+        given:
+          g: { pick: 1, from: { data: geraete-ausgaenge } }
+          E: { int: [400, 2000], step: 50 }
+          a: { int: [100, 1000], step: 10 }
+          s: { int: [10, 200], step: 10 }
+        where: ["a + s < E", "a >= E * 0.25", "a <= E * 0.6", "s >= E * 0.03", "s <= E * 0.1", "E != 2 * (a + s)"]
+        task:
+          text: "{{g.name}} nimmt {{E}} J {{g.eingang}} auf. Es gibt {{a}} J {{g.erster}} und {{s}} J {{g.zweiter}} ab. Mehr Energie nimmt es nicht auf und gibt es nicht ab, außer als Wärme an die Umgebung. Wie viel Energie ist das, in J?"
+        answer: { value: "E - a - s", compare: { number: { decimals: 0 } } }
+        mistakes:
+          - value: "E - a"
+            message: Du hast nur den ersten Ausgang abgezogen. Zähle alle Pfeile, die herausgehen, auch den zweiten, bevor du den Rest der Wärme zuordnest.
+          - value: "E - s"
+            message: Du hast nur den zweiten Ausgang abgezogen. Alle Pfeile, die herausgehen, zusammen ergeben die Energie, die hineingeht.
+          - value: "a + s"
+            message: Das ist die Energie, die als Nützliches herauskommt. Gefragt ist der Rest, der als Wärme herausgeht.
+        hint: "Hinein = heraus. Welche Pfeile gehen alle heraus?"
+        steps:
+          - "Die Energie, die hineingeht, muss auch herauskommen: {{E}} J $=$ {{a}} J $+$ {{s}} J $+$ Wärme."
+          - "Die Wärme ist also {{answer}} J."
+      - type: vue-component
+        id: fehler-suchen
+        component: EnergieflussAufgabe
+        props:
+          art: fehler
+          frage: Prüfe jeden Kasten dieses Kraftwerks. In welchem Kasten stimmt die Bilanz nicht?
+        examples:
+          accepted:
+            - { answer: Generator, seed: 1 }
+            - { answer: keiner, seed: 4 }
+          rejected:
+            - { answer: keiner, seed: 1 }
+            - { answer: Generator, seed: 4 }
+      - type: true-false
+        id: bremsen
+        text: "Ein Wagen rollt aus und bleibt durch die Reibung stehen. Seine Bewegungsenergie ist dann verschwunden."
+        answer: false
+        explanation: Die Reibung wandelt die Bewegungsenergie in thermische Energie um. Räder, Boden und Luft werden ein wenig wärmer. Die Summe der Energien bleibt gleich.

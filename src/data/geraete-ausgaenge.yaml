@@ -1,0 +1,21 @@
+# Geräte mit zwei Ausgängen außer der Wärme (für die Bilanz auf der Seite energieerhaltung)
+- name: Ein Staubsauger
+  eingang: elektrische Energie
+  erster: Bewegungsenergie der Luft
+  zweiter: Schall
+- name: Ein Fernseher
+  eingang: elektrische Energie
+  erster: Licht
+  zweiter: Schall
+- name: Ein Mixer
+  eingang: elektrische Energie
+  erster: Bewegungsenergie der Speisen
+  zweiter: Schall
+- name: Ein Ventilator
+  eingang: elektrische Energie
+  erster: Bewegungsenergie der Luft
+  zweiter: Schall
+- name: Eine Spielzeugeisenbahn
+  eingang: elektrische Energie
+  erster: Bewegungsenergie
+  zweiter: Licht
