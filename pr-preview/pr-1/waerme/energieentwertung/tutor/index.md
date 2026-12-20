@@ -45,13 +45,13 @@ Erklären, warum bei Energieumwandlungen ein Teil der Energie als nicht nutzbare
 
 Nach dieser Seite kannst du erklären, warum man nie alle Energie nutzen kann, obwohl keine verloren geht. Du kennst die Energieerhaltung und die thermische Energie.
 
-Ein Pendel schwingt. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher: Was passiert mit dem Balken, und wie hoch kommt das Pendel nach einigen Schwüngen? Probiere erst ohne, dann mit Reibung.
+Ein Pendel schwingt. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein: Je größer sie ist, desto mehr Wärme entsteht je Schwung. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher: Was passiert mit dem Balken, und wie hoch kommt das Pendel nach einigen Schwüngen? Probiere erst ohne, dann mit Reibung.
 
 Interaktiv: Ein Pendel schwingt aus 50 cm Höhe. Ohne Reibung schwingt es immer wieder gleich hoch, und der Energiebalken wechselt nur zwischen Lage und Bewegung. Mit Reibung wird der Ausschlag bei jedem Schwung kleiner, und im Balken wächst das Stück Wärme, bis das Pendel steht. Dann ist die ganze Energie Wärme.
 
 ### Warum Energie entwertet wird
 
-Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
+Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Am höchsten Punkt hat es nur Lageenergie, und die ist zur Höhe proportional: Wird bei einem halben Schwung ein Fünftel der Energie zu Wärme, ist das Pendel auf der anderen Seite ein Fünftel weniger hoch. Ein halber Schwung ist der Weg von einer Seite zur anderen. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
 Diese Wärme steckt aber in unzähligen Teilchen der Umgebung, jedes nur ein bisschen schneller. Sie wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen.
 Im Alltag sagt man dazu „Verlust“, zum Beispiel Wärmeverlust. Gemeint ist nicht, dass Energie verloren geht. Gemeint ist, dass nützliche Energie zu Wärme in der Umgebung wird. Darum ist in jedem Diagramm ein grauer Pfeil für die Abwärme.
 
@@ -115,7 +115,7 @@ Nr. | angaben | frage | Lösung | F4
 
 - Aufgabe: Was ist mit dem Wort gemeint? Ordne zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: „Energie geht verloren“, sagt die Alltagssprache – Nützliche Energie wird zu Wärme in der Umgebung; „Energie ist erhalten“, sagt die Physik – Die Summe aller Energien bleibt gleich; „Energie wird entwertet“ – Sie lässt sich nicht mehr für den Zweck nutzen
+- Lösung: „Energie geht verloren“, sagt der Alltag – Nützliche Energie wird Wärme; „Energie ist erhalten“, sagt die Physik – Die Summe bleibt gleich; „Energie wird entwertet“ – Sie ist nicht mehr nutzbar
 - Erklärung: Alltagssprache und Physik meinen dasselbe von zwei Seiten. Die Summe bleibt, aber der nützliche Teil schrumpft.
 - Link: [../?via=tutor#wort-verlust](../?via=tutor#wort-verlust)
 

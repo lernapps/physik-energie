@@ -45,7 +45,7 @@ Die Lageenergie eines Körpers aus Masse und Höhe berechnen: E = m · g · h.
 
 Nach dieser Seite kannst du die Lageenergie eines Körpers ausrechnen. Du weißt, dass sie von Masse und Höhe abhängt, und du kannst die Gewichtskraft berechnen.
 
-Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Sage vorher: Was ändert sich am Balken, wenn du die Höhe verdoppelst? Der Balken zeigt nur Anteile. Die Rechnung steht gleich darunter.
+Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Der Balken zeigt nur Anteile und bleibt immer voll Lageenergie, solange der Wagen oben steht. Schätze zuerst, wie viele Joule der Wagen bei 400 kg und 10 m hat, und rechne es dann unten nach.
 
 Interaktiv: Ein Wagen von 400 kg steht in 10 m Höhe auf einer Bahn. Seine Lageenergie ist 400 kg mal 10 N/kg mal 10 m, also 40 000 J oder 40 kJ. Bei doppelter Höhe, 20 m, wären es 80 kJ, bei doppelter Masse ebenfalls.
 
@@ -228,7 +228,7 @@ Nr. | m | E | Lösung | F1 | F2
   - ✓ A hat doppelt so viel wie B. – A hat 200 · 20 = 4000, B hat 400 · 5 = 2000 (jeweils mal g). Masse mal Höhe entscheidet.
   - ✗ B hat mehr, denn B ist doppelt so schwer. – B ist schwerer, liegt aber nur ein Viertel so hoch. Beides zählt.
   - ✗ Beide haben gleich viel, denn die Summe aus Masse und Höhe ist ähnlich. – Masse und Höhe werden multipliziert, nicht addiert.
-  - ✗ A hat mehr, aber nur etwas mehr, denn B ist schwerer. – Die Rechnung gibt A genau doppelt so viel wie B.
+  - ✗ A hat mehr, aber nur etwas mehr, denn B ist schwerer. – Vergleiche die Produkte aus Masse und Höhe noch einmal genau.
 - Lösung: A hat doppelt so viel wie B.
 - Erklärung: Es zählt das Produkt aus Masse und Höhe. A hat 4000, B hat 2000 (mal g).
 - Link: [../?via=tutor#lageenergie-vergleich](../?via=tutor#lageenergie-vergleich)

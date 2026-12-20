@@ -159,7 +159,7 @@ Nr. | m | h | v | Lösung | F1 | F2 | F3
 ### Aufgabe bilanz-pfeil
 
 - Was zu tun ist: Ein Energieflussdiagramm mit einem fehlenden Pfeil. Das Kind stellt mit einem Regler die Breite (Kästchen) so ein, dass in jedem Kasten hinein gleich heraus ist. Oder: Ein Energieflussdiagramm einer Kette. Das Kind wählt den Kasten, in dem die Bilanz nicht stimmt, oder „in keinem“. Oder: Ein Gerät mit Energieflussdiagramm. Das Kind gibt den Wirkungsgrad in Prozent an (Kästchen zählen). Oder: Zwei Geräte mit Energieflussdiagramm und verschieden großen Kästchen. Das Kind wählt das Gerät mit dem besseren Wirkungsgrad oder „gleich“. Oder: Ein Energieflussdiagramm einer Umwandlungskette, eine Energieform ist verdeckt. Das Kind wählt die Form. Oder: Eine Kette mit dem Wirkungsgrad jeder Stufe am Kasten. Das Kind gibt den Gesamtwirkungsgrad in Prozent an.
-- Aufgabe: „In diesem Kraftwerks-Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt. {bild}“
+- Aufgabe: „In diesem Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt. {bild}“
 - Antwortformat: Ein Regler, eine Auswahl oder eine Zahl; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was aus den Kästchen des Bildes folgt: hinein gleich heraus, Wirkungsgrad als Anteil, Gesamtwirkungsgrad als Produkt.
 - Typische Fehler (die Meldung der App passt zu einem davon):

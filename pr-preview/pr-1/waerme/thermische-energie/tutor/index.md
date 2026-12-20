@@ -45,7 +45,7 @@ Thermische Energie und Temperatur unterscheiden: im Teilchenfenster.
 
 Nach dieser Seite kannst du sagen, was an einem Körper die Temperatur und was die thermische Energie bestimmt. Du kannst Temperaturen messen.
 
-Im Teilchenfenster siehst du, woraus ein Körper besteht: aus Teilchen, die ständig herumfliegen. Der Strich hinter jedem Teilchen zeigt sein Tempo. Das Bild übertreibt den Unterschied, damit man ihn sieht. Zwei Körper A und B liegen nebeneinander. Mit den Reglern änderst du die Temperatur von A und die Zahl der Teilchen von B. „Fenster zusammenschieben“ lässt beide sich berühren: Die Thermometer zeigen dann den Ausgleich in Echtzeit, eine Sekunde im Bild ist eine Sekunde auf der Uhr. Sage vorher: Welche Temperatur haben beide am Ende, wenn B viel mehr Teilchen hat als A?
+Im Teilchenfenster siehst du, woraus ein Körper besteht: aus Teilchen, die ständig herumfliegen. Der Strich hinter jedem Teilchen zeigt sein Tempo. Das Bild übertreibt den Unterschied, damit man ihn sieht. Zwei Körper A und B liegen nebeneinander, B hat 20 °C. Mit den Reglern änderst du die Temperatur von A und die Zahl der Teilchen von B. Unter dem Bild steht die Modellzeit in Sekunden seit dem Zusammenschieben. „Fenster zusammenschieben“ lässt beide sich berühren: Die Thermometer zeigen dann den Ausgleich in Echtzeit, eine Sekunde im Bild ist eine Sekunde auf der Uhr. Sage vorher: Welche Temperatur haben beide am Ende, wenn B viel mehr Teilchen hat als A?
 
 Interaktiv: Zwei Körper A und B aus Teilchen, jeder mit einem Thermometer. A hat 12 Teilchen bei 80 Grad, B hat 24 Teilchen bei 20 Grad. Berühren sich beide, gleichen sich die Temperaturen an. Am Ende haben beide 40 Grad, denn B hat doppelt so viele Teilchen wie A und zählt doppelt so stark.
 
@@ -53,7 +53,11 @@ Interaktiv: Zwei Körper A und B aus Teilchen, jeder mit einem Thermometer. A ha
 
 Ein heißer Körper hat schnelle Teilchen. Die **Temperatur** sagt, wie schnell die Teilchen im Mittel sind. Die **thermische Energie** ist die Bewegungsenergie aller Teilchen zusammen. Sie hängt also von der Temperatur **und** von der Zahl der Teilchen ab.
 Darum hat ein Schwimmbad mit 25 °C viel mehr thermische Energie als eine Tasse Tee mit 80 °C, obwohl der Tee heißer ist: Im Becken sind unvorstellbar viel mehr Teilchen.
-Berühren sich zwei Körper, gibt der heißere Energie an den kälteren ab, bis beide dieselbe Temperatur haben. Wer mehr Teilchen hat, bestimmt die gemeinsame Temperatur stärker.
+Berühren sich zwei Körper, gibt der heißere Energie an den kälteren ab, bis beide dieselbe Temperatur haben. Wer mehr Teilchen hat, bestimmt die gemeinsame Temperatur stärker. Für gleichen Stoff rechnest du die Endtemperatur so:
+
+$T_{\text{Ende}} = \frac{n_A \cdot T_A + n_B \cdot T_B}{n_A + n_B}$
+
+Dabei sind $n_A$ und $n_B$ die Zahlen der Teilchen. Haben beide gleich viele, ist das der Mittelwert.
 
 - **Thermische Energie**: Die Summe der Bewegungsenergien aller Teilchen eines Körpers. Sie wächst mit der Temperatur und mit der Zahl der Teilchen.
 

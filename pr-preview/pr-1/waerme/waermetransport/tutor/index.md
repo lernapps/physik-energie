@@ -51,18 +51,18 @@ Interaktiv: Zwei Körper A und B aus Teilchen, jeder mit einem Thermometer. A ha
 
 ### Drei Wege der Wärme
 
-Bei der **Wärmeleitung** geht die Energie von Teilchen zu Teilchen weiter, die Stoffe bleiben an ihrem Platz. Metalle leiten gut, Luft und Holz schlecht. Bei der **Wärmemitführung** (Konvektion) bewegt sich der warme Stoff selbst: Warme Luft oder warmes Wasser steigt auf, kalter Stoff sinkt ab, und die Energie reist mit. Bei der **Wärmestrahlung** reist die Energie als Strahlung, ohne dass ein Stoff dazwischen sein muss. So kommt die Wärme der Sonne zur Erde.
+Bei der **Wärmeleitung** geht die Energie von Teilchen zu Teilchen weiter, die Stoffe bleiben an ihrem Platz. Metalle leiten gut, Luft und Holz schlecht. Bei der **Wärmemitführung** bewegt sich der warme Stoff selbst: Warme Luft oder warmes Wasser steigt auf, kalter Stoff sinkt ab, und die Energie reist mit. Bei der **Wärmestrahlung** reist die Energie als Strahlung, ohne dass ein Stoff dazwischen sein muss. So kommt die Wärme der Sonne zur Erde.
 Meist wirken mehrere Wege zusammen: Ein Ofen wärmt die Luft durch Mitführung und deine Hände durch Strahlung. Wie die Strahlung genau von der Temperatur abhängt, lernst du nicht hier.
 
 Die drei Wege im Vergleich:
-- Weg | Was bewegt sich | Braucht einen Stoff
-- Wärmeleitung | Energie von Teilchen zu Teilchen | ja, fest oder flüssig
-- Wärmemitführung | der warme Stoff selbst | ja, Gas oder Flüssigkeit
-- Wärmestrahlung | Energie als Strahlung | nein
+- Weg | Was bewegt sich
+- Wärmeleitung | Energie von Teilchen zu Teilchen
+- Wärmemitführung | der warme Stoff selbst
+- Wärmestrahlung | Energie als Strahlung, ohne Stoff
 
 **Merke: Merke**
 
-Frage dich: Bewegt sich der warme Stoff selbst? Dann ist es Mitführung. Berühren sich zwei Körper und nichts strömt? Dann ist es Leitung. Spürst du die Wärme durch kühle Luft oder leeren Raum? Dann ist es Strahlung.
+Frage dich: Bewegt sich der warme Stoff selbst? Dann ist es Mitführung. Berühren sich zwei Körper, und der Stoff bleibt, wo er ist? Dann ist es Leitung. Spürst du die Wärme durch kühle Luft oder leeren Raum? Dann ist es Strahlung.
 
 ### Übung
 
@@ -102,7 +102,7 @@ Nr. | s.text | s.weg | Zur Wahl | Lösung
 
 ### Aufgabe thermoskanne
 
-- Aufgabe: Eine Thermoskanne hat zwischen zwei Glaswänden fast leeren Raum, und die Wände sind innen verspiegelt. Welche Wege der Wärme bremst der leere Raum?
+- Aufgabe: Eine Thermoskanne hat zwischen zwei Glaswänden fast leeren Raum, und die Wände haben innen eine Spiegelschicht. Welche Wege der Wärme bremst der leere Raum?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Die Wärmeleitung und die Wärmemitführung, weil kein Stoff da ist. – Ohne Stoff gibt es keine Teilchen, die Energie weitergeben oder mitführen können. Die Strahlung bremst die Spiegelschicht.
@@ -117,7 +117,7 @@ Nr. | s.text | s.weg | Zur Wahl | Lösung
 
 - Aufgabe: Ordne jeder Beobachtung den Weg der Wärme zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Ein Metalllöffel in heißer Suppe wird am Griff warm – Wärmeleitung; Warme Luft steigt über dem Heizkörper auf – Wärmemitführung; Die Sonne wärmt dich an einem kalten, klaren Tag – Wärmestrahlung
+- Lösung: Löffel in heißer Suppe – Wärmeleitung; Warme Luft über der Heizung – Wärmemitführung; Sonne an kaltem, klarem Tag – Wärmestrahlung
 - Erklärung: Das Unterscheidungsmerkmal ist, ob die Energie von Teilchen zu Teilchen wandert, mit dem Stoff reist oder ohne Stoff als Strahlung kommt.
 - Link: [../?via=tutor#weg-zuordnen](../?via=tutor#weg-zuordnen)
 

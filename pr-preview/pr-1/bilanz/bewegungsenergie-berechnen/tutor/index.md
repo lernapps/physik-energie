@@ -56,7 +56,7 @@ Ohne Reibung wird unten die ganze Lageenergie zu Bewegungsenergie. Daraus folgt 
 $E_{\text{Bew}} = \frac{1}{2} \cdot m \cdot v^2$
 
 $m$ in kg, $v$ in m/s, das Ergebnis in J. Das Tempo steht im **Quadrat**: Wer doppelt so schnell fährt, hat viermal so viel Bewegungsenergie. Darum ist ein schneller Aufprall so viel gefährlicher. Beispiel: Ein Auto von 1000 kg fährt 20 m/s (72 km/h). $E = \frac{1}{2} \cdot 1000 \cdot 20^2\ \text{J} = 200\,000\ \text{J} = 200\ \text{kJ}$.
-Setzt du $\frac{1}{2} m v^2 = m g h$, kürzt sich die Masse: $v = \sqrt{2 \cdot g \cdot h}$. Aus 5 m Höhe rollt der Wagen unten mit $\sqrt{2 \cdot 10 \cdot 5} = 10\ \text{m/s}$.
+Setzt du $\frac{1}{2} m v^2 = m g h$, kürzt sich die Masse: $v = \sqrt{2 \cdot g \cdot h}$. Aus 5 m Höhe rollt der Wagen unten mit $\sqrt{2 \cdot 10 \cdot 5} = \sqrt{100} = 10\ \text{m/s}$. Die Wurzel $\sqrt{100}$ ist die Zahl, die mit sich selbst malgenommen 100 ergibt, die Taste dafür hast du am Taschenrechner.
 
 **Merke: Merke**
 
@@ -169,28 +169,29 @@ Nr. | angaben | frage | Lösung | F2
 - Typische Fehler und was die App sagt:
   - F1: „Du hast km/h nicht in m/s umgerechnet. Teile das Tempo durch 3,6, bevor du einsetzt.“
   - F2: „Der Faktor ½ fehlt. Die Bewegungsenergie ist ein halbes m mal v im Quadrat.“
-  - F3: „Das Tempo steht im Quadrat. Rechne v mal v, nicht nur v.“
+  - F3: „Das Ergebnis ist in J. Gefragt sind kJ, teile durch 1000.“
+  - F4: „Das Tempo steht im Quadrat. Rechne v mal v, nicht nur v.“
 - Link zu Nummer n: `../?bewegungsenergie-auto=n&via=tutor#bewegungsenergie-auto`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | m | vk | Lösung | F1 | F2 | F3
-1 | 1200 | 36 | 60 kJ | 777,6 | 120 | 6
-2 | 1500 | 72 | 300 kJ | 3888 | 600 | 15
-3 | 800 | 36 | 40 kJ | 518,4 | 80 | 4
-4 | 800 | 72 | 160 kJ | 2073,6 | 320 | 8
-5 | 1000 | 144 | 800 kJ | 10 368 | 1600 | 20
-6 | 1500 | 108 | 675 kJ | 8748 | 1350 | 22,5
-7 | 800 | 144 | 640 kJ | 8294,4 | 1280 | 16
-8 | 1000 | 72 | 200 kJ | 2592 | 400 | 10
-9 | 1200 | 144 | 960 kJ | 12 441,6 | 1920 | 24
-10 | 1200 | 72 | 240 kJ | 3110,4 | 480 | 12
-11 | 1500 | 36 | 75 kJ | 972 | 150 | 7,5
-12 | 1000 | 108 | 450 kJ | 5832 | 900 | 15
-13 | 1000 | 36 | 50 kJ | 648 | 100 | 5
-14 | 1500 | 144 | 1200 kJ | 15 552 | 2400 | 30
-15 | 1200 | 108 | 540 kJ | 6998,4 | 1080 | 18
-16 | 800 | 108 | 360 kJ | 4665,6 | 720 | 12
+Nr. | m | vk | Lösung | F1 | F2 | F3 | F4
+1 | 1200 | 36 | 60 kJ | 777,6 | 120 | 60 000 | 6
+2 | 1500 | 72 | 300 kJ | 3888 | 600 | 300 000 | 15
+3 | 800 | 36 | 40 kJ | 518,4 | 80 | 40 000 | 4
+4 | 800 | 72 | 160 kJ | 2073,6 | 320 | 160 000 | 8
+5 | 1000 | 144 | 800 kJ | 10 368 | 1600 | 800 000 | 20
+6 | 1500 | 108 | 675 kJ | 8748 | 1350 | 675 000 | 22,5
+7 | 800 | 144 | 640 kJ | 8294,4 | 1280 | 640 000 | 16
+8 | 1000 | 72 | 200 kJ | 2592 | 400 | 200 000 | 10
+9 | 1200 | 144 | 960 kJ | 12 441,6 | 1920 | 960 000 | 24
+10 | 1200 | 72 | 240 kJ | 3110,4 | 480 | 240 000 | 12
+11 | 1500 | 36 | 75 kJ | 972 | 150 | 75 000 | 7,5
+12 | 1000 | 108 | 450 kJ | 5832 | 900 | 450 000 | 15
+13 | 1000 | 36 | 50 kJ | 648 | 100 | 50 000 | 5
+14 | 1500 | 144 | 1200 kJ | 15 552 | 2400 | 1 200 000 | 30
+15 | 1200 | 108 | 540 kJ | 6998,4 | 1080 | 540 000 | 18
+16 | 800 | 108 | 360 kJ | 4665,6 | 720 | 360 000 | 12
 ```
 
 ### Aufgabe bewegungsenergie-vergleich
