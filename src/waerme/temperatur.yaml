@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Temperatur messen
+description: "Temperaturen mit einem Thermometer messen und in Grad Celsius angeben."
+competencies: [temperatur]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du ein Thermometer ablesen und ein passendes auswählen. Du kennst warm und kalt aus dem Alltag.
+
+          Versuch: Halte die linke Hand in kaltes, die rechte in warmes Wasser. Nach einer Minute hältst du beide in lauwarmes Wasser. Die linke Hand meldet „warm“, die rechte „kalt“. Das Wasser ist aber für beide gleich warm. Deine Haut misst keine Temperatur, sie spürt nur einen Unterschied. Darum braucht man ein Thermometer.
+      - type: vue-component
+        id: thermometer-ansehen
+        component: Teilchenfenster
+        props:
+          name: Ein Thermometer mit einer Skala von minus 20 bis 50 Grad Celsius, die Säule lässt sich mit dem Regler verschieben
+          modus: thermometer
+          nA: 12
+          tA: 22
+          bereichMin: -20
+          bereichMax: 50
+          stellbar: [tA]
+        nojs: |
+          Ein Thermometer mit einer Skala von minus 20 bis 50 Grad Celsius. Die Säule steht bei 22 Grad. Lange Striche mit Zahlen stehen bei minus 20, 0, 20 und 40, kurze Striche dazwischen alle 5 Grad. Ein Regler verschiebt die Säule.
+  - type: section
+    id: erklaerung
+    title: Ablesen und richtig messen
+    blocks:
+      - type: text
+        text: |
+          Die Säule im Thermometer steigt, wenn es wärmer wird, und sinkt, wenn es kälter wird. Du liest an der Skala die **Temperatur** in **Grad Celsius** (°C) ab. Die langen Striche tragen Zahlen. Zwischen ihnen liegen kurze Striche: Zähle sie von der letzten Zahl aus. Unter 0 °C sind die Zahlen negativ. Bei 0 °C gefriert Wasser, bei 100 °C kocht es.
+          Jedes Thermometer hat einen **Messbereich**. Misst du etwas, das heißer oder kälter ist, geht es kaputt oder zeigt Unsinn. Ein Fieberthermometer misst nur von etwa 35 bis 42 °C, ein Backofenthermometer von 0 bis 300 °C. Beim Messen wartest du, bis die Säule stillsteht, und hältst das Thermometer in den Stoff, nicht in die Sonne und nicht an die Wand.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Die Haut täuscht sich, das Thermometer misst. Wähle ein Thermometer, dessen Messbereich die erwartete Temperatur enthält, und lies die Skala vom nächsten Zahlenstrich aus ab.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: thermometer-lesen
+        component: TeilchenAufgabe
+        props:
+          art: ablesen
+          frage: Lies die Temperatur am Thermometer ab. Die Zahlen stehen an den langen Strichen der Skala.
+        examples:
+          accepted:
+            - { answer: 33, seed: 1 }
+          rejected:
+            - { answer: 90, seed: 1 }
+      - type: single-choice
+        id: messbereich
+        text: Du willst die Temperatur von Eiswasser messen, das knapp über 0 °C hat. Welches Thermometer wählst du?
+        options:
+          - text: Eines mit dem Messbereich von minus 20 bis 50 °C.
+            correct: true
+            info: Der erwartete Wert, etwa 0 °C, liegt gut im Bereich. Die Striche sind fein genug zum Ablesen.
+          - text: Ein Fieberthermometer mit dem Messbereich von 35 bis 42 °C.
+            correct: false
+            info: 0 °C liegt weit unter dem Bereich. Das Thermometer zeigt Unsinn.
+          - text: Ein Backofenthermometer mit dem Messbereich von 0 bis 300 °C.
+            correct: false
+            info: Der Wert liegt am untersten Rand, und die Striche sind zu grob, um eine Temperatur knapp über 0 °C abzulesen.
+          - text: Es ist egal, jedes Thermometer misst jede Temperatur richtig.
+            correct: false
+            info: Außerhalb des Messbereichs misst ein Thermometer falsch oder geht kaputt.
+        explanation: Der Messbereich muss die erwartete Temperatur enthalten, und die Skala sollte fein genug sein.
+      - type: generated
+        id: temperatur-unterschied
+        given:
+          e: { pick: 1, from: { data: temperaturen } }
+        task:
+          text: "Morgens zeigt das Thermometer {{e.ort}} {{e.morgens}} °C, mittags {{e.mittags}} °C. Um wie viel Grad ist es mittags wärmer?"
+        answer: { value: "e.mittags - e.morgens", compare: { number: { decimals: 0, unit: "Grad" } } }
+        mistakes:
+          - value: "e.mittags + e.morgens"
+            message: Bei Temperaturen unter null liegt die Säule unter dem Nullstrich. Zähle den Weg von der kälteren zur wärmeren Temperatur über den Nullstrich hinweg.
+        hint: "Zeichne die Skala: Wie viele Striche liegen zwischen morgens und mittags?"
+        steps:
+          - "Von {{e.morgens}} °C bis {{e.mittags}} °C steigt die Säule um {{answer}} Grad."
+      - type: multiple-choice
+        id: richtig-messen
+        text: Wie misst du die Temperatur der Luft draußen richtig?
+        options:
+          - text: Das Thermometer im Schatten aufhängen und warten, bis die Säule stillsteht.
+            correct: true
+            info: Im Schatten wärmt die Sonne das Thermometer nicht zusätzlich, und nach dem Warten zeigt es die Temperatur der Luft.
+          - text: Das Thermometer in die Sonne halten, damit es schnell ausschlägt.
+            correct: false
+            info: In der Sonne wird das Thermometer selbst wärmer als die Luft.
+          - text: Das Thermometer in der Hand halten und sofort ablesen.
+            correct: false
+            info: Deine Hand ist warm und wärmt das Thermometer. Die Säule hat auch noch nicht ihren Wert erreicht.
+          - text: Etwas Abstand zu Wänden und Boden halten.
+            correct: true
+            info: Eine sonnige Wand oder der warme Boden strahlen Wärme ab und verfälschen den Wert.
+        explanation: Das Thermometer soll die Temperatur der Luft zeigen, nicht die der Sonne, der Wand oder der Hand.
+      - type: true-false
+        id: hand-misst
+        text: Mit der Hand misst du die Temperatur von Wasser so zuverlässig wie mit einem Thermometer.
+        answer: false
+        explanation: Die Haut spürt einen Unterschied zur Temperatur, an die sie sich gerade gewöhnt hat. Nur ein Thermometer misst die Temperatur.

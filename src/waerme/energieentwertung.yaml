@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energieentwertung
+description: "Erklären, warum bei Energieumwandlungen ein Teil der Energie als nicht nutzbare Wärme entwertet wird."
+competencies: [energieentwertung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, warum man nie alle Energie nutzen kann, obwohl keine verloren geht. Du kennst die Energieerhaltung und die thermische Energie.
+
+          Ein Pendel schwingt. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher: Was passiert mit dem Balken, und wie hoch kommt das Pendel nach einigen Schwüngen? Probiere erst ohne, dann mit Reibung.
+      - type: vue-component
+        id: pendel-ausprobieren
+        component: Bahn
+        props:
+          name: Ein Pendel schwingt, mit Energiebalken aus Lage, Bewegung und Wärme
+          form: pendel
+          hoehe: 0.5
+          masse: 1
+          reibung: 0.01
+          stellbar: [reibung]
+          zeigen: [balken]
+          dauer: 10
+          hoeheMax: 1
+        nojs: |
+          Ein Pendel schwingt aus 50 cm Höhe. Ohne Reibung schwingt es immer wieder gleich hoch, und der Energiebalken wechselt nur zwischen Lage und Bewegung. Mit Reibung wird der Ausschlag bei jedem Schwung kleiner, und im Balken wächst das Stück Wärme, bis das Pendel steht. Dann ist die ganze Energie Wärme.
+  - type: section
+    id: erklaerung
+    title: Warum Energie entwertet wird
+    blocks:
+      - type: text
+        text: |
+          Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
+          Diese Wärme steckt aber in unzähligen Teilchen der Umgebung, jedes nur ein bisschen schneller. Sie wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen.
+          Im Alltag sagt man dazu „Verlust“, zum Beispiel Wärmeverlust. Gemeint ist nicht, dass Energie verloren geht. Gemeint ist, dass nützliche Energie zu Wärme in der Umgebung wird. Darum ist in jedem Diagramm ein grauer Pfeil für die Abwärme.
+      - type: definition
+        term: Energieentwertung
+        explanation: Bei jeder echten Umwandlung wird ein Teil der Energie zu thermischer Energie in der Umgebung. Sie ist nicht verloren, aber sie lässt sich nicht mehr nutzen.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Energie geht nicht verloren, sie wird entwertet. Wärme, die sich in der Umgebung verteilt hat, kehrt nicht von selbst als nützliche Energie zurück.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: pendel-hoehe
+        component: BahnAufgabe
+        props:
+          art: pendel
+          frage: Ein Pendel mit Reibung wird losgelassen. Die Zeichnung zeigt die Starthöhe und den Anteil, der bei jedem halben Schwung zu Wärme wird.
+        examples:
+          accepted:
+            - { answer: 37.5, seed: 1 }
+          rejected:
+            - { answer: 50, seed: 1 }
+      - type: single-choice
+        id: waerme-zurueck
+        text: Ein Wagen hat durch Reibung gebremst, und seine Bremsen sind warm. Kann diese Wärme den Wagen von selbst wieder anfahren lassen?
+        options:
+          - text: Nein, die Wärme hat sich verteilt und lässt sich nicht von selbst wieder bündeln.
+            correct: true
+            info: Die Energie ist erhalten, aber auf viele Teilchen verteilt. Von selbst wird sie nicht wieder zur Bewegung des Wagens.
+          - text: Ja, denn Energie geht nicht verloren und muss zurück in den Wagen.
+            correct: false
+            info: Energie geht nicht verloren, aber sie fließt von selbst nur vom Heißen zum Kalten und verteilt sich weiter.
+          - text: Ja, aber nur, wenn die Bremsen sehr heiß sind.
+            correct: false
+            info: Auch sehr heiße Bremsen geben ihre Wärme an die Umgebung ab, ohne den Wagen anzutreiben.
+          - text: Nein, denn die Wärme ist beim Bremsen verbraucht worden.
+            correct: false
+            info: Sie ist nicht verbraucht, sondern in der Umgebung. Der Fehler liegt im Wort „verbraucht“.
+        explanation: "Energie bleibt erhalten, wird aber entwertet: Verteilte Wärme lässt sich nicht von selbst wieder nutzen."
+      - type: matching
+        id: wort-verlust
+        text: Was ist mit dem Wort gemeint? Ordne zu.
+        pairs:
+          - left: „Energie geht verloren“, sagt die Alltagssprache
+            right: Nützliche Energie wird zu Wärme in der Umgebung
+          - left: „Energie ist erhalten“, sagt die Physik
+            right: Die Summe aller Energien bleibt gleich
+          - left: „Energie wird entwertet“
+            right: Sie lässt sich nicht mehr für den Zweck nutzen
+        distractors:
+          - Die Energie ist aus der Welt verschwunden
+        explanation: Alltagssprache und Physik meinen dasselbe von zwei Seiten. Die Summe bleibt, aber der nützliche Teil schrumpft.
+      - type: true-false
+        id: entwertung-verlust
+        text: Wenn Energie entwertet wird, ist ein Teil der Energie aus der Welt verschwunden.
+        answer: false
+        explanation: Entwertet heißt, die Energie ist als Wärme in der Umgebung, nicht mehr nutzbar. Verschwunden ist sie nicht.

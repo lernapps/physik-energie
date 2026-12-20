@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wärmetransport
+description: "Wärmeleitung, Wärmemitführung und Wärmestrahlung unterscheiden und Alltagsbeispiele zuordnen."
+competencies: [waermetransport]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du drei Wege der Wärme unterscheiden und Beispiele zuordnen. Du weißt, dass thermische Energie vom heißeren zum kälteren Körper fließt.
+
+          Im Bild berühren sich ein heißer und ein kalter Körper. Schiebe die Fenster zusammen und sieh zu: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben, wo sie sind. Das ist nur einer von drei Wegen.
+      - type: vue-component
+        id: leitung-sehen
+        component: Teilchenfenster
+        props:
+          name: Zwei Körper berühren sich und gleichen ihre Temperatur aus, die Wärme wird weitergeleitet
+          modus: kontakt
+          nA: 12
+          tA: 80
+          nB: 12
+          tB: 20
+        nojs: |
+          Zwei Körper A und B aus Teilchen, jeder mit einem Thermometer. A hat 12 Teilchen bei 80 Grad, B hat 12 Teilchen bei 20 Grad. Berühren sich beide, stoßen die schnellen Teilchen von A die langsamen von B an. Die Energie geht von A nach B, und beide haben am Ende 50 Grad. Die Teilchen selbst bleiben im eigenen Körper.
+  - type: section
+    id: erklaerung
+    title: Drei Wege der Wärme
+    blocks:
+      - type: text
+        text: |
+          Bei der **Wärmeleitung** geht die Energie von Teilchen zu Teilchen weiter, die Stoffe bleiben an ihrem Platz. Metalle leiten gut, Luft und Holz schlecht. Bei der **Wärmemitführung** (Konvektion) bewegt sich der warme Stoff selbst: Warme Luft oder warmes Wasser steigt auf, kalter Stoff sinkt ab, und die Energie reist mit. Bei der **Wärmestrahlung** reist die Energie als Strahlung, ohne dass ein Stoff dazwischen sein muss. So kommt die Wärme der Sonne zur Erde.
+          Meist wirken mehrere Wege zusammen: Ein Ofen wärmt die Luft durch Mitführung und deine Hände durch Strahlung. Wie die Strahlung genau von der Temperatur abhängt, lernst du nicht hier.
+      - type: table
+        caption: Die drei Wege im Vergleich
+        header: [Weg, Was bewegt sich, Braucht einen Stoff]
+        rows:
+          - ["Wärmeleitung", "Energie von Teilchen zu Teilchen", "ja, fest oder flüssig"]
+          - ["Wärmemitführung", "der warme Stoff selbst", "ja, Gas oder Flüssigkeit"]
+          - ["Wärmestrahlung", "Energie als Strahlung", "nein"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Frage dich: Bewegt sich der warme Stoff selbst? Dann ist es Mitführung. Berühren sich zwei Körper und nichts strömt? Dann ist es Leitung. Spürst du die Wärme durch kühle Luft oder leeren Raum? Dann ist es Strahlung.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: weg-der-waerme
+        given:
+          s: { pick: 1, from: { data: waermewege } }
+        task:
+          text: "{{s.text}} Welcher Weg der Wärme ist hier hauptsächlich beteiligt?"
+        answer:
+          value: "s.weg"
+          compare: { choice: ["Wärmeleitung", "Wärmemitführung", "Wärmestrahlung"] }
+        hint: "Berühren sich Körper, strömt ein warmer Stoff, oder ist etwas dazwischen, das kühl bleibt?"
+        steps:
+          - "{{s.text}} Hier wirkt die {{s.weg}}."
+      - type: single-choice
+        id: thermoskanne
+        text: Eine Thermoskanne hat zwischen zwei Glaswänden fast leeren Raum, und die Wände sind innen verspiegelt. Welche Wege der Wärme bremst der leere Raum?
+        options:
+          - text: Die Wärmeleitung und die Wärmemitführung, weil kein Stoff da ist.
+            correct: true
+            info: Ohne Stoff gibt es keine Teilchen, die Energie weitergeben oder mitführen können. Die Strahlung bremst die Spiegelschicht.
+          - text: Die Wärmestrahlung, weil im leeren Raum kein Licht ist.
+            correct: false
+            info: Strahlung braucht keinen Stoff. Die Sonne wärmt die Erde durch den leeren Weltraum. Darum verspiegelt man die Wände.
+          - text: Alle drei Wege, denn leer heißt kalt.
+            correct: false
+            info: Strahlung geht auch durch leeren Raum. Leer heißt nicht kalt.
+          - text: Keinen, denn die Wärme kann überall hin.
+            correct: false
+            info: Genau das verhindert der leere Raum zum Teil. Darum bleibt der Tee lange heiß.
+        explanation: Leerer Raum bremst Leitung und Mitführung. Die verspiegelten Wände bremsen die Strahlung.
+      - type: matching
+        id: weg-zuordnen
+        text: Ordne jeder Beobachtung den Weg der Wärme zu.
+        pairs:
+          - left: Ein Metalllöffel in heißer Suppe wird am Griff warm
+            right: Wärmeleitung
+          - left: Warme Luft steigt über dem Heizkörper auf
+            right: Wärmemitführung
+          - left: Die Sonne wärmt dich an einem kalten, klaren Tag
+            right: Wärmestrahlung
+        distractors:
+          - Wärmepumpe
+        explanation: Das Unterscheidungsmerkmal ist, ob die Energie von Teilchen zu Teilchen wandert, mit dem Stoff reist oder ohne Stoff als Strahlung kommt.
+      - type: true-false
+        id: leerer-raum
+        text: Im luftleeren Weltraum kann Wärme gar nicht von einem Körper zum anderen kommen.
+        answer: false
+        explanation: Durch Strahlung kann Energie auch durch den leeren Raum kommen. So erreicht uns die Wärme der Sonne.

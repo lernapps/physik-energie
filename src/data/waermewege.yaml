@@ -1,0 +1,19 @@
+# Szenen und der Weg der Wärme (Seite waermetransport): Wärmeleitung, Wärmemitführung, Wärmestrahlung
+- { text: "Der Löffel steht in der heißen Suppe, und sein Griff wird warm.", weg: Wärmeleitung }
+- { text: "Du fasst eine heiße Herdplatte an und verbrennst dir die Finger.", weg: Wärmeleitung }
+- {
+    text: "Ein Metallstab wird an einem Ende erhitzt, nach einer Weile wird auch das andere Ende warm.",
+    weg: Wärmeleitung,
+  }
+- { text: "Die Luft über der Heizung steigt auf und wärmt nach und nach das ganze Zimmer.", weg: Wärmemitführung }
+- { text: "Im Kochtopf steigt das heiße Wasser auf, und kälteres Wasser sinkt ab.", weg: Wärmemitführung }
+- { text: "Die warme Luft im Heißluftballon steigt nach oben.", weg: Wärmemitführung }
+- { text: "Der Föhn bläst warme Luft auf deine nassen Haare.", weg: Wärmemitführung }
+- { text: "Warmes Wasser fließt durch die Heizungsrohre ins Wohnzimmer.", weg: Wärmemitführung }
+- { text: "Die Sonne wärmt die Erde durch den leeren Weltraum.", weg: Wärmestrahlung }
+- {
+    text: "Du spürst die Wärme eines Lagerfeuers im Gesicht, obwohl die Luft dazwischen kühl bleibt.",
+    weg: Wärmestrahlung,
+  }
+- { text: "Eine Infrarotlampe wärmt deinen Rücken aus einem Meter Abstand.", weg: Wärmestrahlung }
+- { text: "Die Glut im Kamin wärmt deine Hände, die du ihr zuhältst.", weg: Wärmestrahlung }

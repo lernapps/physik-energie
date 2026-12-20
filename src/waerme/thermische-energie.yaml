@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Thermische Energie und Temperatur
+description: "Thermische Energie und Temperatur unterscheiden: im Teilchenfenster."
+competencies: [thermische-energie]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du sagen, was an einem Körper die Temperatur und was die thermische Energie bestimmt. Du kannst Temperaturen messen.
+
+          Im Teilchenfenster siehst du, woraus ein Körper besteht: aus Teilchen, die ständig herumfliegen. Der Strich hinter jedem Teilchen zeigt sein Tempo. Das Bild übertreibt den Unterschied, damit man ihn sieht. Zwei Körper A und B liegen nebeneinander. Mit den Reglern änderst du die Temperatur von A und die Zahl der Teilchen von B. „Fenster zusammenschieben“ lässt beide sich berühren: Die Thermometer zeigen dann den Ausgleich in Echtzeit, eine Sekunde im Bild ist eine Sekunde auf der Uhr. Sage vorher: Welche Temperatur haben beide am Ende, wenn B viel mehr Teilchen hat als A?
+      - type: vue-component
+        id: fenster-ausprobieren
+        component: Teilchenfenster
+        props:
+          name: Zwei Körper aus Teilchen mit Thermometern, die sich berühren können
+          modus: kontakt
+          nA: 12
+          tA: 80
+          nB: 24
+          tB: 20
+          stellbar: [tA, nB]
+        nojs: |
+          Zwei Körper A und B aus Teilchen, jeder mit einem Thermometer. A hat 12 Teilchen bei 80 Grad, B hat 24 Teilchen bei 20 Grad. Berühren sich beide, gleichen sich die Temperaturen an. Am Ende haben beide 40 Grad, denn B hat doppelt so viele Teilchen wie A und zählt doppelt so stark.
+  - type: section
+    id: erklaerung
+    title: Zwei Größen für Wärme
+    blocks:
+      - type: text
+        text: |
+          Ein heißer Körper hat schnelle Teilchen. Die **Temperatur** sagt, wie schnell die Teilchen im Mittel sind. Die **thermische Energie** ist die Bewegungsenergie aller Teilchen zusammen. Sie hängt also von der Temperatur **und** von der Zahl der Teilchen ab.
+          Darum hat ein Schwimmbad mit 25 °C viel mehr thermische Energie als eine Tasse Tee mit 80 °C, obwohl der Tee heißer ist: Im Becken sind unvorstellbar viel mehr Teilchen.
+          Berühren sich zwei Körper, gibt der heißere Energie an den kälteren ab, bis beide dieselbe Temperatur haben. Wer mehr Teilchen hat, bestimmt die gemeinsame Temperatur stärker.
+      - type: definition
+        term: Thermische Energie
+        explanation: Die Summe der Bewegungsenergien aller Teilchen eines Körpers. Sie wächst mit der Temperatur und mit der Zahl der Teilchen.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Temperatur: wie schnell die Teilchen im Mittel sind. Thermische Energie: wie viel Bewegungsenergie alle Teilchen zusammen haben. Heißer heißt nicht „mehr Energie“.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: temperatur-oder-energie
+        component: TeilchenAufgabe
+        props:
+          art: vergleich
+          frage: Zwei Körper A und B bestehen aus demselben Stoff. Die Zahl ihrer Teilchen steht unter den Fenstern, die Temperatur lesen die Thermometer an.
+        examples:
+          accepted:
+            - { answer: B, seed: 1 }
+          rejected:
+            - { answer: A, seed: 1 }
+      - type: vue-component
+        id: endtemperatur
+        component: TeilchenAufgabe
+        props:
+          art: ausgleich
+          frage: Zwei Körper aus demselben Stoff haben die Temperaturen unter den Fenstern. Die Zahl ihrer Teilchen steht unter den Fenstern.
+        examples:
+          accepted:
+            - { answer: 31.4, seed: 1 }
+          rejected:
+            - { answer: 43.4, seed: 1 }
+      - type: single-choice
+        id: schwimmbad-tee
+        text: Ein Schwimmbecken hat 25 °C, eine Tasse Tee hat 80 °C. Welche Aussage stimmt?
+        options:
+          - text: Das Becken hat mehr thermische Energie, der Tee hat die höhere Temperatur.
+            correct: true
+            info: Die Temperatur sagt, wie schnell die Teilchen sind. Im Becken sind so viele Teilchen, dass ihre Bewegungsenergie zusammen viel größer ist.
+          - text: Der Tee hat mehr thermische Energie, weil er heißer ist.
+            correct: false
+            info: Heißer heißt, die Teilchen sind schneller. Die thermische Energie hängt auch von der Zahl der Teilchen ab.
+          - text: Beide haben gleich viel thermische Energie, nur die Temperatur ist verschieden.
+            correct: false
+            info: Dann müssten Tee und Becken gleich viele Teilchen haben. Das Becken hat unvergleichlich mehr.
+          - text: Das Becken hat keine thermische Energie, weil es kalt ist.
+            correct: false
+            info: Auch ein Körper bei 25 °C hat schnelle Teilchen und damit thermische Energie.
+        explanation: Temperatur und thermische Energie sind verschiedene Größen. Die thermische Energie wächst mit der Zahl der Teilchen.
+      - type: multiple-choice
+        id: temperatur-aussagen
+        text: Welche Aussagen gehören zur Temperatur, nicht zur thermischen Energie?
+        options:
+          - text: Man liest sie an einem Thermometer ab.
+            correct: true
+            info: Das Thermometer zeigt, wie schnell die Teilchen im Mittel sind. Das ist die Temperatur.
+          - text: Sie ist nach dem Ausgleich bei beiden Körpern gleich.
+            correct: true
+            info: Beim Ausgleich stellt sich dieselbe Temperatur ein, die Energien bleiben verschieden.
+          - text: Sie verdoppelt sich, wenn man doppelt so viele Teilchen mit gleichem Tempo hat.
+            correct: false
+            info: Das gilt für die thermische Energie. Die Temperatur bleibt bei gleichem Tempo gleich.
+          - text: Sie wird in Joule angegeben.
+            correct: false
+            info: Joule ist die Einheit der Energie. Die Temperatur misst man in Grad Celsius.
+        explanation: Die Temperatur ist ein Mittelwert und wird in Grad Celsius abgelesen. Die thermische Energie ist eine Summe und wird in Joule angegeben.
+      - type: true-false
+        id: ausgleich-gleich
+        text: Berühren sich zwei Körper, dann haben beide am Ende dieselbe thermische Energie.
+        answer: false
+        explanation: Am Ende haben beide dieselbe Temperatur. Wer mehr Teilchen hat, hat dann auch mehr thermische Energie.
