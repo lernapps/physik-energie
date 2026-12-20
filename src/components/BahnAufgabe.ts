@@ -348,18 +348,24 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
           ? "Du hast den schwereren Wagen gewählt. Prüfe oben im Bild, ob die Masse das Tempo unten ändert, und wovon es abhängt."
           : "Prüfe oben im Bild, wovon das Tempo unten abhängt: von der Höhe, von der Masse oder von beiden."
         : "Die Bewegungsenergie unten ist so groß wie die Lageenergie oben, und die wächst mit Masse und Höhe im gleichen Verhältnis. Vergleiche, um welchen Faktor sich beide Größen bei den Wagen unterscheiden.";
-    case "tempo":
+    case "tempo": {
+      const h = Number(task.daten["h"]);
+      if (typeof answer === "number" && Math.abs(answer - 2 * G * h) <= 1)
+        return "Das ist v im Quadrat. Ziehe noch die Wurzel, um v zu bekommen.";
       return falsch
         ? "Du hast die Bewegungsenergie als m · v² gesetzt. Prüfe die Formel für die Bewegungsenergie noch einmal."
         : "Setze die Lageenergie oben gleich der Bewegungsenergie unten (ohne Reibung) und löse nach v auf. Die Masse kürzt sich.";
+    }
     case "waerme":
       return falsch
         ? "Ohne Wärme wäre die Bewegungsenergie unten so groß wie die Lageenergie oben. Vergleiche beide Werte: Das Tempo am Zeiger gehört zu einer kleineren Bewegungsenergie."
         : "Rechne die Lageenergie oben und die Bewegungsenergie unten aus. Was von der Lageenergie nicht als Bewegungsenergie ankommt, ist Wärme geworden.";
     default:
+      if (typeof answer === "number" && answer === Number(task.daten["verlust"]))
+        return "Das ist der Anteil, der zu Wärme wird, in Prozent. Gesucht ist die Höhe in cm.";
       return falsch
-        ? "Ohne Reibung käme das Pendel gleich hoch. Hier werden bei jedem Schwung Prozent der Energie zu Wärme. Am Umkehrpunkt ist nur Lageenergie, und sie ist zur Höhe proportional."
-        : "Am Umkehrpunkt hat das Pendel nur Lageenergie. Sie ist proportional zur Höhe. Nach dem Schwung ist ein Teil der Energie Wärme geworden.";
+        ? "Ohne Reibung käme das Pendel gleich hoch. Hier wird bei jedem halben Schwung ein Teil der Energie zu Wärme, die Zeichnung nennt den Anteil. Am höchsten Punkt ist nur Lageenergie, und sie ist zur Höhe proportional."
+        : "Am höchsten Punkt hat das Pendel nur Lageenergie. Sie ist proportional zur Höhe. Nach dem halben Schwung ist ein Teil der Energie Wärme geworden.";
   }
 }
 

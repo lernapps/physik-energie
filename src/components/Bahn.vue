@@ -238,7 +238,7 @@ const regR = (e: Event) => (mu.value = Number((e.target as HTMLInputElement).val
         <line :x1="X0 - 12" :x2="X0 - 4" :y1="py(m / faktorH)" :y2="py(m / faktorH)" class="skala" />
         <text :x="X0 - 15" :y="py(m / faktorH) + 4" text-anchor="end" class="beschr">{{ m }}</text>
       </g>
-      <text :x="X0 - 8" :y="py((marken[marken.length - 1] ?? 0) / faktorH) - 8" text-anchor="middle" class="beschr">
+      <text :x="X0 - 8" :y="py((marken[marken.length - 1] ?? 0) / faktorH) - 16" text-anchor="middle" class="beschr">
         {{ einheitH }}
       </text>
 

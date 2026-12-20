@@ -32,7 +32,7 @@ blocks:
       - type: text
         text: |
           Die Säule im Thermometer steigt, wenn es wärmer wird, und sinkt, wenn es kälter wird. Du liest an der Skala die **Temperatur** in **Grad Celsius** (°C) ab. Die langen Striche tragen Zahlen. Zwischen ihnen liegen kurze Striche: Zähle sie von der letzten Zahl aus. Unter 0 °C sind die Zahlen negativ. Bei 0 °C gefriert Wasser, bei 100 °C kocht es.
-          Jedes Thermometer hat einen **Messbereich**. Misst du etwas, das heißer oder kälter ist, geht es kaputt oder zeigt Unsinn. Ein Fieberthermometer misst nur von etwa 35 bis 42 °C, ein Backofenthermometer von 0 bis 300 °C. Beim Messen wartest du, bis die Säule stillsteht, und hältst das Thermometer in den Stoff, nicht in die Sonne und nicht an die Wand.
+          Jedes Thermometer hat einen **Messbereich**. Misst du etwas, das heißer oder kälter ist, geht es kaputt oder zeigt Unsinn. Je kleiner der Bereich, desto feiner sind die Striche, und desto genauer liest du ab. Ein Fieberthermometer misst nur von etwa 35 bis 42 °C, ein Backofenthermometer von 0 bis 300 °C. Beim Messen wartest du, bis die Säule stillsteht, und hältst das Thermometer in den Stoff, nicht in die Sonne und nicht an die Wand.
       - type: note
         title: Merke
         blocks:

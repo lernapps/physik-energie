@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du die Lageenergie eines Körpers ausrechnen. Du weißt, dass sie von Masse und Höhe abhängt, und du kannst die Gewichtskraft berechnen.
 
-          Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Sage vorher: Was ändert sich am Balken, wenn du die Höhe verdoppelst? Der Balken zeigt nur Anteile. Die Rechnung steht gleich darunter.
+          Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Der Balken zeigt nur Anteile und bleibt immer voll Lageenergie, solange der Wagen oben steht. Schätze zuerst, wie viele Joule der Wagen bei 400 kg und 10 m hat, und rechne es dann unten nach.
       - type: vue-component
         id: wagen-oben
         component: Bahn
@@ -115,7 +115,7 @@ blocks:
             info: Masse und Höhe werden multipliziert, nicht addiert.
           - text: A hat mehr, aber nur etwas mehr, denn B ist schwerer.
             correct: false
-            info: Die Rechnung gibt A genau doppelt so viel wie B.
+            info: Vergleiche die Produkte aus Masse und Höhe noch einmal genau.
         explanation: Es zählt das Produkt aus Masse und Höhe. A hat 4000, B hat 2000 (mal g).
       - type: true-false
         id: lageenergie-doppelt

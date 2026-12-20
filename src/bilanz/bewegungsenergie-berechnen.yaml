@@ -39,7 +39,7 @@ blocks:
       - type: text
         text: |
           $m$ in kg, $v$ in m/s, das Ergebnis in J. Das Tempo steht im **Quadrat**: Wer doppelt so schnell fährt, hat viermal so viel Bewegungsenergie. Darum ist ein schneller Aufprall so viel gefährlicher. Beispiel: Ein Auto von 1000 kg fährt 20 m/s (72 km/h). $E = \frac{1}{2} \cdot 1000 \cdot 20^2\ \text{J} = 200\,000\ \text{J} = 200\ \text{kJ}$.
-          Setzt du $\frac{1}{2} m v^2 = m g h$, kürzt sich die Masse: $v = \sqrt{2 \cdot g \cdot h}$. Aus 5 m Höhe rollt der Wagen unten mit $\sqrt{2 \cdot 10 \cdot 5} = 10\ \text{m/s}$.
+          Setzt du $\frac{1}{2} m v^2 = m g h$, kürzt sich die Masse: $v = \sqrt{2 \cdot g \cdot h}$. Aus 5 m Höhe rollt der Wagen unten mit $\sqrt{2 \cdot 10 \cdot 5} = \sqrt{100} = 10\ \text{m/s}$. Die Wurzel $\sqrt{100}$ ist die Zahl, die mit sich selbst malgenommen 100 ergibt, die Taste dafür hast du am Taschenrechner.
       - type: note
         title: Merke
         blocks:
@@ -78,6 +78,8 @@ blocks:
             message: Du hast km/h nicht in m/s umgerechnet. Teile das Tempo durch 3,6, bevor du einsetzt.
           - value: "m * (vk / 3.6) * (vk / 3.6) / 1000"
             message: Der Faktor ½ fehlt. Die Bewegungsenergie ist ein halbes m mal v im Quadrat.
+          - value: "m * (vk / 3.6) * (vk / 3.6) / 2"
+            message: Das Ergebnis ist in J. Gefragt sind kJ, teile durch 1000.
           - value: "m * (vk / 3.6) / 2000"
             message: Das Tempo steht im Quadrat. Rechne v mal v, nicht nur v.
         hint: "Erst das Tempo in m/s, dann E = ½ · m · v², dann durch 1000 für kJ."

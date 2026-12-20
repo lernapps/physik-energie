@@ -237,10 +237,14 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     case "ablesen":
       return "Lies die Säule an der Skala ab. Zwischen zwei beschrifteten Strichen liegen kleine Striche: Zähle sie ab, und achte darauf, wo die Skala beginnt.";
     case "vergleich":
-      return task.daten["frageArt"] === "energie"
-        ? falsch
-          ? "Du hast den heißeren Körper gewählt. Die Temperatur sagt, wie schnell die Teilchen sind. Die thermische Energie hängt auch davon ab, wie viele Teilchen es sind."
-          : "Die thermische Energie ist die Energie aller Teilchen zusammen. Vergleiche, wie viele Teilchen es sind und wie schnell sie sind."
+      if (task.daten["frageArt"] === "energie")
+        return answer === "gleich"
+          ? "Auch wenn die Temperaturen gleich sind: Die thermische Energie hängt auch davon ab, wie viele Teilchen es sind. Zähle sie."
+          : falsch
+            ? "Du hast den heißeren Körper gewählt. Die Temperatur sagt, wie schnell die Teilchen sind. Die thermische Energie hängt auch davon ab, wie viele Teilchen es sind."
+            : "Die thermische Energie ist die Energie aller Teilchen zusammen. Vergleiche, wie viele Teilchen es sind und wie schnell sie sind.";
+      return task.richtig === "gleich"
+        ? "Lies beide Thermometer ab. Die Zahl der Teilchen ändert die Temperatur nicht."
         : "Die Temperatur sagt, wie schnell die Teilchen im Mittel sind, nicht wie viele es sind. Lies sie an den Thermometern ab.";
     default:
       return falsch

@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, warum man nie alle Energie nutzen kann, obwohl keine verloren geht. Du kennst die Energieerhaltung und die thermische Energie.
 
-          Ein Pendel schwingt. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher: Was passiert mit dem Balken, und wie hoch kommt das Pendel nach einigen Schwüngen? Probiere erst ohne, dann mit Reibung.
+          Ein Pendel schwingt. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein: Je größer sie ist, desto mehr Wärme entsteht je Schwung. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher: Was passiert mit dem Balken, und wie hoch kommt das Pendel nach einigen Schwüngen? Probiere erst ohne, dann mit Reibung.
       - type: vue-component
         id: pendel-ausprobieren
         component: Bahn
@@ -33,7 +33,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
+          Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Am höchsten Punkt hat es nur Lageenergie, und die ist zur Höhe proportional: Wird bei einem halben Schwung ein Fünftel der Energie zu Wärme, ist das Pendel auf der anderen Seite ein Fünftel weniger hoch. Ein halber Schwung ist der Weg von einer Seite zur anderen. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
           Diese Wärme steckt aber in unzähligen Teilchen der Umgebung, jedes nur ein bisschen schneller. Sie wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen.
           Im Alltag sagt man dazu „Verlust“, zum Beispiel Wärmeverlust. Gemeint ist nicht, dass Energie verloren geht. Gemeint ist, dass nützliche Energie zu Wärme in der Umgebung wird. Darum ist in jedem Diagramm ein grauer Pfeil für die Abwärme.
       - type: definition
@@ -81,14 +81,14 @@ blocks:
         id: wort-verlust
         text: Was ist mit dem Wort gemeint? Ordne zu.
         pairs:
-          - left: „Energie geht verloren“, sagt die Alltagssprache
-            right: Nützliche Energie wird zu Wärme in der Umgebung
+          - left: „Energie geht verloren“, sagt der Alltag
+            right: Nützliche Energie wird Wärme
           - left: „Energie ist erhalten“, sagt die Physik
-            right: Die Summe aller Energien bleibt gleich
+            right: Die Summe bleibt gleich
           - left: „Energie wird entwertet“
-            right: Sie lässt sich nicht mehr für den Zweck nutzen
+            right: Sie ist nicht mehr nutzbar
         distractors:
-          - Die Energie ist aus der Welt verschwunden
+          - Sie ist verschwunden
         explanation: Alltagssprache und Physik meinen dasselbe von zwei Seiten. Die Summe bleibt, aber der nützliche Teil schrumpft.
       - type: true-false
         id: entwertung-verlust

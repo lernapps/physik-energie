@@ -87,7 +87,7 @@ blocks:
         component: EnergieflussAufgabe
         props:
           art: bilanz
-          frage: In diesem Kraftwerks-Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt.
+          frage: In diesem Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt.
         examples:
           accepted:
             - { answer: 2, seed: 1 }

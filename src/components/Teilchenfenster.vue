@@ -220,7 +220,7 @@ const regNB = (e: Event) => (nB.value = wert(e));
     </svg>
     <div v-if="stellbar && stellbar.length > 0" class="regler">
       <label v-if="st('tA')">
-        <span>Temperatur A: {{ zahl(tA, 0) }} °C</span>
+        <span>{{ modus === "thermometer" ? "Temperatur" : "Temperatur A" }}: {{ zahl(tA, 0) }} °C</span>
         <input type="range" :min="lo" :max="hi" step="5" :value="tA" @input="regTA" />
       </label>
       <label v-if="st('tB')">
