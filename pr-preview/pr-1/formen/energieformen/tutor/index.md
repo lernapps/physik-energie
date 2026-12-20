@@ -45,11 +45,11 @@ Bewegungs-, Lage-, thermische, elektrische, Strahlungs- und chemische Energie un
 
 Nach dieser Seite kannst du sagen, in welcher Form die Energie in einer Szene steckt, und Beispiele nennen. Du kennst Energie aus dem Alltag: Ein Auto „braucht“ Benzin, eine Lampe „braucht“ Strom.
 
-Bild: Sechs Kästen mit je einer Energieform und zwei Beispielen. Bewegungsenergie, Lageenergie, thermische Energie, elektrische Energie, Strahlungsenergie, chemische Energie. Bildunterschrift: Die sechs Kästen sind die Energieformen dieser App. Lies zu jeder, woran man sie erkennt. Später sind sie die Kästen deiner Diagramme.
+Bild: Sechs Kästen mit je einer Energieform und zwei Beispielen. Bewegungsenergie, Lageenergie, thermische Energie, elektrische Energie, Strahlungsenergie, chemische Energie. Bildunterschrift: Die sechs Karten nennen die Energieformen dieser App und für jede ein Merkmal. Später stehen die Formen als Wörter an den Pfeilen deiner Diagramme.
 
 ### Woran man die Formen erkennt
 
-Ein Körper hat **Bewegungsenergie**, wenn er sich bewegt. Er hat **Lageenergie**, wenn er höher liegt als sein Boden und fallen könnte, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**: Seine Teilchen bewegen sich schnell. Strom im Kabel ist **elektrische Energie**, Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe reagieren.
+Jede Karte hat ein Merkmal: Bewegt sich ein Körper, hat er **Bewegungsenergie**. Liegt er hoch und könnte fallen, hat er **Lageenergie**, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**, denn seine winzigen Teilchen sausen schnell umher. Strom ist **elektrische Energie**, Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe verbrennen oder reagieren.
 
 - **Energieform**: Die Art, in der Energie in einem Körper oder Vorgang steckt, zum Beispiel als Bewegung, als Höhe oder als Wärme. Dieselbe Energie kann die Form wechseln.
 

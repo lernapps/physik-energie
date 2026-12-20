@@ -43,14 +43,14 @@ Energie als Größe mit der Einheit Joule beschreiben und Alltagswerte in J, kJ 
 
 ### Einstieg
 
-Nach dieser Seite kannst du Energie mit der Einheit **Joule** angeben und Alltagswerte einordnen. Du kennst die Energieformen von der Seite davor. Auf Verpackungen steht Energie in kJ, auf dem Akku in Wh, beim Strom in kWh. Das sind Einheiten für dieselbe Größe.
+Nach dieser Seite kannst du Energie mit der Einheit **Joule** angeben und Alltagswerte einordnen. Du kennst die Energieformen von der Seite davor. Auf Verpackungen steht Energie in kJ, auf dem Akku in Wh, beim Strom in kWh: Einheiten für dieselbe Größe.
 
 Interaktiv: Ein Energieflussdiagramm einer Glühlampe in einer Sekunde. Hinein gehen 60 Joule elektrische Energie, heraus kommen 5 Joule Licht und 55 Joule Wärme. Jedes Kästchen im Pfeil sind 5 Joule.
 
 ### Joule, Kilojoule und Wattstunde
 
-Das Bild zeigt eine Lampe in einer Sekunde. An den Pfeilen steht die Energie in Joule. Die Einheit **Joule** (J) gehört zur Größe Energie. Ein Joule ist ungefähr die Energie, mit der du einen Apfel von 100 g einen Meter hochhebst. Tausend Joule sind ein **Kilojoule** (kJ), eine Million Joule ein **Megajoule** (MJ).
-Bei Strom und Akkus rechnet man oft in **Wattstunden** (Wh) und **Kilowattstunden** (kWh). Eine Wattstunde sind 3600 J, denn 1 W sind 1 J in jeder Sekunde, und eine Stunde hat 3600 s.
+Das Bild zeigt eine Lampe in einer Sekunde. Die Breite eines Pfeils zeigt die Energie: Jeder Streifen im Pfeil ist ein Kästchen, unter dem Bild steht, wie viel das ist. Der graue, gestrichelte Pfeil nach rechts ist die Wärme, die die Lampe abgibt. An den Pfeilen steht die Energie in Joule. Die Einheit **Joule** (J) gehört zur Größe Energie. Ein Joule ist ungefähr die Energie, mit der du einen Apfel von 100 g einen Meter hochhebst. Tausend Joule sind ein **Kilojoule** (kJ), eine Million Joule ein **Megajoule** (MJ).
+Bei Strom und Akkus rechnet man oft in **Wattstunden** (Wh) und **Kilowattstunden** (kWh). Ein Gerät mit 1 Watt wandelt in jeder Sekunde 1 J um. In einer Stunde mit 3600 s sind das 3600 J. Eine Wattstunde ist also 3600 J.
 
 Energien aus dem Alltag, gerundete Richtwerte (Nährwertangaben, Umweltbundesamt):
 - Vorgang oder Stoff | Energie
@@ -88,27 +88,28 @@ Joule sagen, wie viel Energie, nicht wie schnell sie umgewandelt wird. Eine Kilo
 - Typische Fehler und was die App sagt:
   - F1: „Du hast Wh wie ein Vielfaches von J behandelt. Eine Wattstunde sind 3600 J, nicht 1000 J.“
   - F2: „Du hast in J gerechnet. Gefragt sind kJ, teile durch 1000.“
-  - F3: „Wh und kJ sind verschiedene Einheiten, die Zahl ändert sich beim Umrechnen.“
+  - F3: „Du hast eine Stunde mit 60 s gerechnet. Eine Stunde hat 3600 s.“
+  - F4: „Wh und kJ sind verschiedene Einheiten, die Zahl ändert sich beim Umrechnen.“
 - Link zu Nummer n: `../?wh-in-kj=n&via=tutor#wh-in-kj`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | w | Lösung | F1 | F2 | F3
-1 | 10 | 36 kJ | 10 000 | 36 000 | 10
-2 | 15 | 54 kJ | 15 000 | 54 000 | 15
-3 | 5 | 18 kJ | 5000 | 18 000 | 5
-4 | 30 | 108 kJ | 30 000 | 108 000 | 30
-5 | 20 | 72 kJ | 20 000 | 72 000 | 20
-6 | 25 | 90 kJ | 25 000 | 90 000 | 25
-7 | 40 | 144 kJ | 40 000 | 144 000 | 40
+Nr. | w | Lösung | F1 | F2 | F3 | F4
+1 | 10 | 36 kJ | 10 000 | 36 000 | 600 | 10
+2 | 15 | 54 kJ | 15 000 | 54 000 | 900 | 15
+3 | 5 | 18 kJ | 5000 | 18 000 | 300 | 5
+4 | 30 | 108 kJ | 30 000 | 108 000 | 1800 | 30
+5 | 20 | 72 kJ | 20 000 | 72 000 | 1200 | 20
+6 | 25 | 90 kJ | 25 000 | 90 000 | 1500 | 25
+7 | 40 | 144 kJ | 40 000 | 144 000 | 2400 | 40
 ```
 
 ### Aufgabe groesse-ordnen
 
-- Aufgabe: Ordne diese Energien von der kleinsten zur größten.
+- Aufgabe: Ordne diese Energien von der kleinsten zur größten. Sie stehen in verschiedenen Einheiten.
 - Antwortformat: die Einträge in die richtige Reihenfolge bringen (die App zeigt sie gemischt)
-- Lösung: 1. Einen Apfel 1 m hochheben, 2. 1 g Zucker, 3. Ein voller Handy-Akku, 4. Ein Schokoriegel, 5. 1 Liter Benzin
-- Erklärung: 1 J, dann 17 kJ, dann 54 kJ, dann 1100 kJ und zuletzt 32 MJ. Joule, Kilojoule und Megajoule unterscheiden sich um den Faktor 1000.
+- Lösung: 1. 0,002 MJ, 2. 2500 J, 3. 3 kJ, 4. 1 Wh, 5. 0,0015 kWh
+- Erklärung: In Joule sind das 2000 J, 2500 J, 3000 J, 3600 J und 5400 J. Erst umrechnen, dann vergleichen.
 - Link: [../?via=tutor#groesse-ordnen](../?via=tutor#groesse-ordnen)
 
 ### Aufgabe joule-bedeutung
@@ -133,6 +134,8 @@ Nr. | w | Lösung | F1 | F2 | F3
 - Typische Fehler und was die App sagt:
   - 1: Kilo heißt tausend, Mega eine Million. Rechne 1 kWh über die Sekunden einer Stunde nach, nicht über die Vorsilben allein.
   - 3600: Das sind die Joule in einer Wattstunde. Eine Kilowattstunde sind tausendmal mehr Joule, und Megajoule sind eine Million Joule.
+  - 60: Eine Stunde hat 3600 s, nicht 60 s. Rechne 1000 W mal 3600 s.
+  - 1000: Kilo heißt tausend, aber eine Kilowattstunde sind 1000 W über 3600 s. Rechne in Joule und dann in Megajoule.
 - Link: [../?via=tutor#kwh-in-mj](../?via=tutor#kwh-in-mj)
 
 ### Aufgabe viel-joule-schnell

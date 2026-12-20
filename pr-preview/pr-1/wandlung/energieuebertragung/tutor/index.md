@@ -49,7 +49,7 @@ Interaktiv: Ein Diagramm mit zwei Kästen. In die Herdplatte geht elektrische En
 
 ### Vier Wege der Übertragung
 
-Im Bild wandelt die Herdplatte elektrische in thermische Energie um. Danach steht über dem Pfeil zum Topf dasselbe Wort wie danach: **thermisch**. Die Form ändert sich nicht, nur der Körper wechselt. Das nennt man **Übertragung**.
+Im Bild wandelt die Herdplatte elektrische in thermische Energie um. Über dem Pfeil in den Topf steht dasselbe Wort wie über dem Pfeil, der aus dem Topf kommt: **thermisch**. Die Form ändert sich nicht, nur der Körper wechselt. Das nennt man **Übertragung**.
 Energie kommt auf vier Wegen von einem Körper zum anderen. Bei **Arbeit** wirkt eine Kraft über eine Strecke, zum Beispiel beim Anschieben oder Hämmern. Bei **Wärme** geht thermische Energie von einem heißeren zu einem kälteren Körper. Bei **Strahlung** reist die Energie als Licht oder Wärmestrahlung durch die Luft oder den leeren Raum. Beim **elektrischen Strom** fließt sie durch ein Kabel.
 
 - **Energieübertragung**: Bei einer Übertragung geht Energie von einem Körper auf einen anderen über. Das geschieht durch Arbeit, Wärme, Strahlung oder elektrischen Strom.
@@ -74,13 +74,13 @@ Umwandlung: Die Form wechselt im Kasten. Übertragung: Die Energie wechselt den 
 - Antwortformat: eine Antwort wählen
 - Tipp der App: „Frage dich: Wirkt eine Kraft über eine Strecke? Berühren sich ein heißer und ein kalter Körper? Reist Licht durch die Luft? Fließt Strom durch ein Kabel?“
 - Lösungsweg:
-  - {s.text} Die Energie geht hier durch {s.weg} über.
+  - {s.text} Die Energie geht hier auf dem Weg „{s.weg}“ über.
 - Link zu Nummer n: `../?weg-erkennen=n&via=tutor#weg-erkennen`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | s.text | s.weg | Zur Wahl | Lösung
-1 | Die heiße Heizung erwärmt die Luft im Zimmer. | Wärme | Arbeit; Wärme; Strahlung; elektrischer Strom | Wärme
+1 | Ein Löffel steht in heißem Tee, und sein Stiel wird warm. | Wärme | Arbeit; Wärme; Strahlung; elektrischer Strom | Wärme
 2 | Eine Wärmelampe wärmt deine Hände aus einem Meter Abstand. | Strahlung | Arbeit; Wärme; Strahlung; elektrischer Strom | Strahlung
 3 | Die Waschmaschine bekommt ihre Energie aus der Steckdose. | elektrischer Strom | Arbeit; Wärme; Strahlung; elektrischer Strom | elektrischer Strom
 4 | Ein Handy wird über das Ladekabel geladen. | elektrischer Strom | Arbeit; Wärme; Strahlung; elektrischer Strom | elektrischer Strom

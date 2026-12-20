@@ -45,15 +45,15 @@ Erklären, wovon Lageenergie und Bewegungsenergie abhängen: an einem Wagen auf 
 
 Nach dieser Seite kannst du erklären, wovon Lageenergie und Bewegungsenergie abhängen. Du kennst die Energieformen und das Joule.
 
-Ein Wagen steht auf einer Bahn oben und rollt ohne Reibung ins Tal. Du siehst drei Dinge. An der Skala links liest du die Höhe ab. Der Balken unten zeigt die Energie des Wagens: die Lageenergie, die Bewegungsenergie und, falls Reibung da ist, die Wärme. Der Balken bleibt immer gleich lang. Der Tacho zeigt das Tempo mit einem Zeiger. Mit den Reglern änderst du die Starthöhe und die Masse. „Los“ lässt den Wagen in Echtzeit fahren und das Ende bleibt stehen. Sage vorher: Was ändert sich unten am Tacho, wenn du die Masse verdoppelst? Probiere es dann aus.
+Ein Wagen steht auf einer Bahn oben und rollt ohne Reibung ins Tal. Du siehst drei Dinge. An der Skala links liest du die Höhe ab. Der Balken unten zeigt, wie sich die Energie des Wagens aufteilt: in Lageenergie und Bewegungsenergie. Er zeigt nur Anteile, darum bleibt er immer gleich lang. Wie viel Energie der Wagen insgesamt hat, steht unter dem Bild in kJ. Der Tacho zeigt das Tempo in m/s mit einem Zeiger. Mit den Reglern änderst du die Starthöhe und die Masse. „Los“ lässt den Wagen in Echtzeit fahren und das Ende bleibt stehen. Sage vorher: Was ändert sich unten am Tacho, wenn du die Masse verdoppelst, und was an der Energie unter dem Bild? Probiere es dann aus.
 
 Interaktiv: Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho 14 m/s. Aus 20 m Höhe wären es 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe.
 
 ### Wovon die beiden Energien abhängen
 
-Oben hat der Wagen **Lageenergie**. Sie ist größer, wenn der Wagen **höher** startet und wenn er **schwerer** ist. Beim Rollen wird sie zu **Bewegungsenergie**. Der Balken zeigt es: Das Stück Lage schrumpft, das Stück Bewegung wächst. Zusammen bleiben sie gleich lang.
+Oben hat der Wagen **Lageenergie**. Sie ist größer, wenn der Wagen **höher** startet und wenn er **schwerer** ist, und zwar im gleichen Verhältnis: Doppelte Masse heißt doppelte Energie, doppelte Höhe ebenfalls. Beim Rollen wird sie zu **Bewegungsenergie**. Der Balken zeigt es: Das Stück Lage schrumpft, das Stück Bewegung wächst. Zusammen bleiben sie gleich lang.
 Bewegungsenergie hängt von der **Masse** und vom **Tempo** ab. Wer schneller ist, hat viel mehr Bewegungsenergie, nicht nur ein bisschen mehr.
-Das Tempo unten hängt hier **nur von der Starthöhe** ab, nicht von der Masse. Ein schwerer Wagen hat zwar mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen. Beides hebt sich auf.
+Du hast es am Tacho gesehen: Das Tempo unten hängt hier **nur von der Starthöhe** ab, nicht von der Masse. Ein schwerer Wagen hat zwar mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen. Beides hebt sich auf.
 
 **Merke: Merke**
 
