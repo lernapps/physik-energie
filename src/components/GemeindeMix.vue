@@ -117,7 +117,7 @@ const z = (v: number, n = 0) => zahl(v, n);
       Tag {{ nummer }}: Wind {{ tagDaten.wind }}, Sonne {{ tagDaten.sonne }}, mittlerer Bedarf
       {{ tagDaten.bedarfMittel }} MW
     </figcaption>
-    <svg viewBox="0 0 320 200" role="img" :aria-label="beschreibung" class="bild" preserveAspectRatio="xMidYMin meet">
+    <svg viewBox="0 0 320 232" role="img" :aria-label="beschreibung" class="bild" preserveAspectRatio="xMidYMin meet">
       <defs>
         <pattern id="mix-schraeg" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="6" height="6" class="flaeche" />
@@ -133,7 +133,7 @@ const z = (v: number, n = 0) => zahl(v, n);
         <line :x1="X0 - 3" :x2="X0" :y1="py(m)" :y2="py(m)" class="achse" />
         <text :x="X0 - 6" :y="py(m) + 4" text-anchor="end" class="beschr">{{ m }}</text>
       </g>
-      <text :x="X0 - 6" y="10" text-anchor="end" class="beschr">MW</text>
+      <text :x="X0 + 4" y="10" class="beschr">MW</text>
       <g v-for="h in [0, 6, 12, 18, 24]" :key="h">
         <line :x1="X0 + h * bw" :x2="X0 + h * bw" :y1="YB" :y2="YB + 4" class="achse" />
         <text :x="X0 + h * bw" :y="YB + 17" text-anchor="middle" class="beschr">{{ h }}</text>
@@ -146,17 +146,17 @@ const z = (v: number, n = 0) => zahl(v, n);
         <rect :x="b.x" :y="b.kauf.y" :width="bw - 2" :height="b.kauf.h" class="kauf" />
       </g>
       <polyline :points="bedarfLinie" class="bedarf" />
-      <g transform="translate(36 184)">
+      <g transform="translate(36 190)">
         <rect width="9" height="9" fill="url(#mix-schraeg)" class="bw" />
         <text x="13" y="9" class="beschr">Wind</text>
-        <rect x="52" width="9" height="9" class="sonne" />
-        <text x="65" y="9" class="beschr">Sonne</text>
-        <rect v-if="!verdeckt" x="108" width="9" height="9" fill="url(#mix-punkte)" class="bw" />
-        <text v-if="!verdeckt" x="121" y="9" class="beschr">Speicher</text>
-        <rect v-if="!verdeckt" x="178" width="9" height="9" class="kauf" />
-        <text v-if="!verdeckt" x="191" y="9" class="beschr">Zukauf</text>
-        <line x1="236" x2="250" y1="5" y2="5" class="bedarf" />
-        <text x="254" y="9" class="beschr">Bedarf</text>
+        <rect x="62" width="9" height="9" class="sonne" />
+        <text x="75" y="9" class="beschr">Sonne</text>
+        <rect v-if="!verdeckt" x="132" width="9" height="9" fill="url(#mix-punkte)" class="bw" />
+        <text v-if="!verdeckt" x="145" y="9" class="beschr">Speicher</text>
+        <rect v-if="!verdeckt" x="16" y="18" width="9" height="9" class="kauf" />
+        <text v-if="!verdeckt" x="29" y="27" class="beschr">Zukauf aus dem Netz</text>
+        <line x1="150" x2="164" y1="23" y2="23" class="bedarf" />
+        <text x="168" y="27" class="beschr">Bedarf</text>
       </g>
     </svg>
     <p v-if="ziele" class="ziele">{{ ziele }}</p>

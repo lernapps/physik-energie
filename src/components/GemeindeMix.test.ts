@@ -14,13 +14,14 @@ test("das Bild zeigt Skala in MW, Uhrzeit, Legende mit Wind, Sonne, Speicher, Zu
   const html = await render(grund);
   expect(html).toContain("Uhrzeit");
   expect(html).toContain(">MW<");
-  for (const wort of ["Wind", "Sonne", "Speicher", "Zukauf", "Bedarf"]) expect(html).toContain(`>${wort}<`);
+  for (const wort of ["Wind", "Sonne", "Speicher", "Zukauf aus dem Netz", "Bedarf"])
+    expect(html).toContain(`>${wort}<`);
 });
 
 test("verdeckt blendet Speicher und Zukauf aus der Legende aus", async () => {
   const html = await render({ ...grund, verdeckt: true });
   expect(html).not.toContain(">Speicher<");
-  expect(html).not.toContain(">Zukauf<");
+  expect(html).not.toContain(">Zukauf aus dem Netz<");
   expect(html).toContain(">Bedarf<");
 });
 

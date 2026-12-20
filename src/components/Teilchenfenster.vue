@@ -159,6 +159,7 @@ const regNB = (e: Event) => (nB.value = wert(e));
       role="img"
       :aria-label="beschreibung"
       class="bild"
+      :style="modus === 'thermometer' ? 'max-width: 11rem' : undefined"
       preserveAspectRatio="xMidYMin meet"
     >
       <!-- Thermometer: Säule und Skala, keine Zahl für die Temperatur -->
