@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wirkungsgrad
+description: "Den Wirkungsgrad eines Geräts berechnen und bewerten, an Lampen, Motoren und Kraftwerken."
+competencies: [wirkungsgrad]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du den Wirkungsgrad eines Geräts bestimmen und zwei Geräte vergleichen. Du kennst die Energieentwertung und das Rechnen mit Leistung.
+
+          Zwei Lampen leuchten gleich hell. Die Glühlampe braucht 60 W, die LED-Lampe 9 W. Das Diagramm zeigt für jede, wie viel von der aufgenommenen Leistung als Licht herauskommt. Wer nutzt die Energie besser?
+      - type: vue-component
+        id: zwei-lampen
+        component: Energiefluss
+        props:
+          name: Eine Glühlampe mit 60 Watt, deren Pfeile die Leistung in Watt zeigen
+          einheit: W
+          zelle: 5
+          kasten: [Glühlampe]
+          ein: 12
+          nutz: [1]
+          abwaerme: [11]
+          eingangName: elektrisch
+          nutzNamen: [Licht]
+          zahlen: true
+        nojs: |
+          Eine Glühlampe nimmt 60 Watt auf und gibt 5 Watt als Licht und 55 Watt als Wärme ab. Eine LED-Lampe gleicher Helligkeit nimmt etwa 9 Watt auf und gibt 5 Watt als Licht und 4 Watt als Wärme ab.
+  - type: section
+    id: erklaerung
+    title: Nutzen durch Aufwand
+    blocks:
+      - type: text
+        text: |
+          Der **Wirkungsgrad** $\eta$ (sprich „eta“) sagt, welcher Anteil der aufgenommenen Energie nützlich herauskommt. Du teilst den Nutzpfeil durch den Pfeil, der hineingeht. Das gilt für Energie in J und für Leistung in W, solange beide dieselbe Einheit haben.
+      - type: formula
+        formula: '\eta = \frac{E_{\text{nutz}}}{E_{\text{zu}}} = \frac{P_{\text{nutz}}}{P_{\text{zu}}}'
+      - type: text
+        text: |
+          Bei der Glühlampe sind das $\frac{5}{60} \approx 8\,\%$, bei der LED $\frac{5}{9} \approx 56\,\%$. Beide geben gleich viel Licht, die LED braucht viel weniger Strom.
+          Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Wirkungsgrad: Nutzen durch Aufwand, ohne Einheit, höchstens 1. Er sagt nichts darüber, wie viel Energie ein Gerät insgesamt braucht, nur wie gut es sie nutzt. Zahlen sind gerundete Richtwerte (Umweltbundesamt, Fraunhofer ISE).
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: besseres-geraet
+        component: EnergieflussAufgabe
+        props:
+          art: vergleich
+          frage: Zwei Geräte haben die Diagramme unter dieser Frage. Beachte, wie groß ein Kästchen jeweils ist. Welches Gerät nutzt die aufgenommene Energie besser?
+        examples:
+          accepted:
+            - { answer: A, seed: 1 }
+          rejected:
+            - { answer: B, seed: 1 }
+      - type: vue-component
+        id: kette-gesamt
+        component: EnergieflussAufgabe
+        props:
+          art: gesamt
+          frage: Die Energie läuft durch die Geräte nacheinander. An jedem Kasten steht sein Wirkungsgrad. Wie groß ist der Wirkungsgrad der ganzen Kette, in Prozent?
+        examples:
+          accepted:
+            - { answer: 9, seed: 1 }
+          rejected:
+            - { answer: 50, seed: 1 }
+      - type: generated
+        id: aufnahme-aus-nutz
+        given:
+          P: { oneOf: [3, 6, 9, 12] }
+          eta: { oneOf: [20, 25, 40, 50, 60] }
+        where: ["decimals(P * 100 / eta) <= 1"]
+        task:
+          text: "Ein Motor gibt {{P}} kW Nutzleistung ab und hat einen Wirkungsgrad von {{eta}} %. Wie viel Leistung nimmt er auf, in kW?"
+        answer: { value: "P * 100 / eta", compare: { number: { format: decimal, decimals: 1, unit: "kW" } } }
+        mistakes:
+          - value: "P * eta / 100"
+            message: Der Motor nimmt mehr auf, als er abgibt. Du hast den Wirkungsgrad mit dem Nutzen multipliziert statt geteilt.
+          - value: "P + P * eta / 100"
+            message: Der Wirkungsgrad ist ein Anteil der aufgenommenen Leistung. Löse η = Nutz durch Aufnahme nach der Aufnahme auf.
+        hint: "η = P_nutz : P_zu, also P_zu = P_nutz : η mit η als Bruch."
+        steps:
+          - "$\\eta = \\frac{{{eta}}}{100}$, also $P_{\\text{zu}} = \\frac{P_{\\text{nutz}}}{\\eta} = \\frac{{{P}}\\ \\text{kW}}{{{eta}} : 100} = {{answer}}\\ \\text{kW}$"
+      - type: single-choice
+        id: werbung-120
+        text: Ein Hersteller wirbt für seinen Heizlüfter mit einem Wirkungsgrad von 120 %. Was ist davon zu halten?
+        options:
+          - text: Das kann nicht stimmen, denn der Nutzen ist höchstens so groß wie das, was hineingeht.
+            correct: true
+            info: Bei einem Gerät, das nur Strom aufnimmt, darf der Nutzen nicht größer als der Aufwand sein. Mehr als 100 % würde Energie aus dem Nichts machen.
+          - text: Das kann stimmen, wenn das Gerät sehr gut gebaut ist.
+            correct: false
+            info: Auch das beste Gerät kann nicht mehr Energie abgeben, als es aufnimmt.
+          - text: Das kann stimmen, denn 100 % ist nur ein Richtwert.
+            correct: false
+            info: 100 % ist eine Grenze, kein Richtwert. Darüber wäre die Energieerhaltung verletzt.
+          - text: Das stimmt immer bei Heizgeräten, weil Wärme mehr wert ist als Strom.
+            correct: false
+            info: Ein Heizlüfter wandelt Strom in Wärme um, und mehr als die aufgenommene Energie kommt nicht heraus.
+        explanation: Der Wirkungsgrad ist höchstens 1. Eine Wärmepumpe liefert mehr Wärme als Strom, weil sie Umgebungswärme mitnutzt. Zählt man diese Wärme zum Aufwand, ist der Wirkungsgrad auch dort höchstens 1.
+      - type: true-false
+        id: wirkungsgrad-joule
+        text: Das Gerät mit dem größeren Nutzpfeil in Joule hat immer den besseren Wirkungsgrad.
+        answer: false
+        explanation: Der Wirkungsgrad vergleicht den Nutzen mit dem Aufwand. Ein großes Gerät kann viel Nutzen haben und doch viel Energie verschwenden.

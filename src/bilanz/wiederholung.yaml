@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Wiederholung für die Energierechnung: Gewichtskraft und Geschwindigkeit berechnen."
+recap: [physik/gewichtskraft-berechnen, physik/geschwindigkeit-berechnen]
+blocks:
+  - type: section
+    id: wiederholung
+    title: Kannst du das schon?
+    blocks:
+      - type: text
+        text: |
+          Für die Energierechnung brauchst du zwei Dinge aus der Mechanik. Prüfe, ob du sie noch kannst.
+
+          **Ich kann die Gewichtskraft aus der Masse berechnen.** Die Gewichtskraft ist die Masse mal der Ortsfaktor: $F = m \cdot g$. Auf der Erde rechnet diese App mit $g = 10\ \text{N/kg}$. Ein Körper von 200 kg wird mit 2000 N angezogen.
+
+          **Ich kann Geschwindigkeit, Strecke oder Zeit aus den anderen beiden Größen berechnen und Einheiten umrechnen.** Es gilt $v = \frac{s}{t}$. Von km/h nach m/s teilst du durch 3,6, von m/s nach km/h multiplizierst du mit 3,6. Aus 72 km/h werden 20 m/s.
+      - type: self-test
+        question: Ein Wagen von 300 kg fährt mit 36 km/h. Welche Aussage stimmt?
+        options:
+          - text: Seine Gewichtskraft ist 3000 N, sein Tempo 10 m/s.
+            correct: true
+            info: 300 kg mal 10 N/kg sind 3000 N. 36 km/h geteilt durch 3,6 sind 10 m/s.
+          - text: Seine Gewichtskraft ist 300 N, sein Tempo 36 m/s.
+            correct: false
+            info: Die Gewichtskraft ist Masse mal 10 N/kg, und km/h muss in m/s umgerechnet werden.
+          - text: Seine Gewichtskraft ist 3000 N, sein Tempo 129,6 m/s.
+            correct: false
+            info: Von km/h nach m/s teilt man durch 3,6, man multipliziert nicht.
+        right: Richtig. Beides brauchst du gleich.
+        wrong: "Sieh dir die Rechnungen oben noch einmal an: F = m · g, und km/h geteilt durch 3,6 sind m/s."

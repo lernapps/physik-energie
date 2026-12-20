@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Leistung und Wirkungsgrad
+summary: Du rechnest mit Energie pro Sekunde und bewertest Geräte nach ihrem Wirkungsgrad.
+pages: [leistung, leistung-berechnen, wirkungsgrad]

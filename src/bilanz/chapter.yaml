@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energie berechnen und bilanzieren
+summary: Du rechnest Lage- und Bewegungsenergie aus und stellst die Energiebilanz eines Vorgangs auf.
+pages: [wiederholung, lageenergie-berechnen, bewegungsenergie-berechnen, energiebilanz]

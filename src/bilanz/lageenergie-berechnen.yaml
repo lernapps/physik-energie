@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Lageenergie berechnen
+description: "Die Lageenergie eines Körpers aus Masse und Höhe berechnen: E = m · g · h."
+competencies: [lageenergie-berechnen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du die Lageenergie eines Körpers ausrechnen. Du weißt, dass sie von Masse und Höhe abhängt, und du kannst die Gewichtskraft berechnen.
+
+          Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Sage vorher: Was ändert sich am Balken, wenn du die Höhe verdoppelst? Der Balken zeigt nur Anteile. Die Rechnung steht gleich darunter.
+      - type: vue-component
+        id: wagen-oben
+        component: Bahn
+        props:
+          name: Ein Wagen steht oben auf einer Bahn, Masse und Höhe stehen unter dem Bild
+          form: tal
+          hoehe: 10
+          masse: 400
+          reibung: 0
+          stellbar: [hoehe, masse]
+          zeigen: [balken, angaben]
+          hoeheMax: 20
+          ohneKnopf: true
+        nojs: |
+          Ein Wagen von 400 kg steht in 10 m Höhe auf einer Bahn. Seine Lageenergie ist 400 kg mal 10 N/kg mal 10 m, also 40 000 J oder 40 kJ. Bei doppelter Höhe, 20 m, wären es 80 kJ, bei doppelter Masse ebenfalls.
+  - type: section
+    id: erklaerung
+    title: Die Formel
+    blocks:
+      - type: text
+        text: |
+          Um einen Körper der Masse $m$ auf die Höhe $h$ zu heben, brauchst du seine Gewichtskraft $m \cdot g$ und musst sie über die Strecke $h$ ziehen. Das Ergebnis ist die **Lageenergie**.
+      - type: formula
+        formula: 'E_{\text{Lage}} = m \cdot g \cdot h'
+      - type: text
+        text: |
+          Mit $g = 10\ \text{N/kg}$ rechnet man in Joule, wenn $m$ in kg und $h$ in m steht. Beispiel: 400 kg in 10 m Höhe haben $400 \cdot 10 \cdot 10\ \text{J} = 40\,000\ \text{J} = 40\ \text{kJ}$. Die Lageenergie wächst im gleichen Verhältnis wie die Masse und wie die Höhe: Doppelte Höhe heißt doppelte Energie. Als Höhe zählt der Abstand von der Stelle, ab der du die Energie zählst, zum Beispiel vom Boden.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Zahlen und Einheiten: m in kg, h in m, g = 10 N/kg, Ergebnis in J. Die Zahl wird oft groß, darum schreibt man kJ.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: lageenergie-wagen
+        given:
+          m: { int: [200, 800], step: 100 }
+          h: { int: [5, 40], step: 5 }
+        where: ["decimals(m * h / 100) <= 1"]
+        task:
+          text: "Ein Wagen von {{m}} kg steht {{h}} m hoch. Wie viel Lageenergie hat er gegenüber dem Boden, in kJ?"
+        answer: { value: "m * h / 100", compare: { number: { format: decimal, decimals: 1, unit: "kJ" } } }
+        mistakes:
+          - value: "m * h / 1000"
+            message: Du hast den Ortsfaktor g vergessen. Die Gewichtskraft ist Masse mal 10 N/kg, erst dann mal die Höhe.
+          - value: "m * h * 10"
+            message: Das Ergebnis ist in J. Gefragt sind kJ, teile durch 1000.
+        hint: "E = m · g · h mit g = 10 N/kg gibt Joule. Danach durch 1000."
+        steps:
+          - "$E = {{m}} \\cdot 10 \\cdot {{h}}\\ \\text{J} = {{answer}}\\ \\text{kJ}$"
+      - type: generated
+        id: hoehe-aus-energie
+        given:
+          m: { oneOf: [200, 400, 500, 800] }
+          E: { int: [10, 400], step: 10 }
+        where: ["decimals(E * 100 / m) == 0", "E * 100 / m >= 2", "E * 100 / m <= 40"]
+        task:
+          text: "Ein Körper von {{m}} kg hat {{E}} kJ Lageenergie gegenüber dem Boden. Wie hoch ist er über dem Boden, in m?"
+        answer: { value: "E * 100 / m", compare: { number: { decimals: 0, unit: "m" } } }
+        mistakes:
+          - value: "E * 1000 / m"
+            message: Du hast den Ortsfaktor vergessen. Löse E = m · g · h nach h auf, also h = E durch (m mal g).
+          - value: "E / m"
+            message: Du hast die kJ nicht in J umgerechnet und g vergessen. Rechne E in J und teile durch m und g.
+        hint: "Stelle die Formel um: h = E durch (m · g). Rechne E in J."
+        steps:
+          - "$h = \\frac{E}{m \\cdot g} = \\frac{{{E}} \\cdot 1000}{{{m}} \\cdot 10}\\ \\text{m} = {{answer}}\\ \\text{m}$"
+      - type: single-choice
+        id: lageenergie-fehler
+        text: "Mia soll die Lageenergie eines Kindes von 40 kg auf einem 3 m hohen Sprungbrett ausrechnen. Sie schreibt: 40 · 3 = 120 J. Was ist falsch?"
+        options:
+          - text: Sie hat den Ortsfaktor g = 10 N/kg vergessen, richtig sind 1200 J.
+            correct: true
+            info: Die Lageenergie ist Masse mal g mal Höhe. Mia hat nur Masse mal Höhe gerechnet.
+          - text: Sie muss die 3 m in cm umrechnen, richtig sind 12 000 J.
+            correct: false
+            info: Die Höhe steht in m, und das Ergebnis kommt dann in J. Man rechnet nicht in cm.
+          - text: Nichts, 120 J sind richtig, die Masse zählt nur zur Hälfte.
+            correct: false
+            info: Die Masse zählt ganz. Nur bei der Bewegungsenergie kommt ein Faktor ½ vor, und der gehört zum Tempo.
+          - text: Sie hätte die Masse durch die Höhe teilen müssen, richtig sind 13,3 J.
+            correct: false
+            info: Die Lageenergie wächst mit der Höhe, sie fällt nicht. Masse und Höhe werden multipliziert.
+        explanation: E = m · g · h. Ohne den Faktor g = 10 N/kg kommt eine Zahl heraus, die nicht in Joule gemessen ist.
+      - type: single-choice
+        id: lageenergie-vergleich
+        text: Körper A hat 200 kg und liegt 20 m hoch, Körper B hat 400 kg und liegt 5 m hoch. Welcher hat mehr Lageenergie gegenüber dem Boden?
+        options:
+          - text: A hat doppelt so viel wie B.
+            correct: true
+            info: A hat 200 · 20 = 4000, B hat 400 · 5 = 2000 (jeweils mal g). Masse mal Höhe entscheidet.
+          - text: B hat mehr, denn B ist doppelt so schwer.
+            correct: false
+            info: B ist schwerer, liegt aber nur ein Viertel so hoch. Beides zählt.
+          - text: Beide haben gleich viel, denn die Summe aus Masse und Höhe ist ähnlich.
+            correct: false
+            info: Masse und Höhe werden multipliziert, nicht addiert.
+          - text: A hat mehr, aber nur etwas mehr, denn B ist schwerer.
+            correct: false
+            info: Die Rechnung gibt A genau doppelt so viel wie B.
+        explanation: Es zählt das Produkt aus Masse und Höhe. A hat 4000, B hat 2000 (mal g).
+      - type: true-false
+        id: lageenergie-doppelt
+        text: Hebt man denselben Körper auf die doppelte Höhe, hat er doppelt so viel Lageenergie.
+        answer: true
+        explanation: Die Höhe steht in der Formel einfach als Faktor. Doppelte Höhe heißt doppelte Lageenergie.

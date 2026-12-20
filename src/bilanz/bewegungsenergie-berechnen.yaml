@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Bewegungsenergie berechnen
+description: "Die Bewegungsenergie eines Körpers aus Masse und Geschwindigkeit berechnen: E = ½ · m · v²."
+competencies: [bewegungsenergie-berechnen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du die Bewegungsenergie eines Körpers ausrechnen. Du weißt, dass sie von Masse und Tempo abhängt, und du kannst Tempo umrechnen.
+
+          Der Wagen rollt ohne Reibung ins Tal. Oben hat er nur Lageenergie, unten nur Bewegungsenergie, beide gleich groß. Stelle die Starthöhe ein und lies den Zeiger am Tacho ab, wenn der Wagen unten ist. Sage vorher, wie schnell er bei doppelter Höhe ist. Ist er doppelt so schnell?
+      - type: vue-component
+        id: wagen-tacho
+        component: Bahn
+        props:
+          name: Ein Wagen rollt ohne Reibung ins Tal, der Tacho zeigt sein Tempo
+          form: tal
+          hoehe: 5
+          masse: 400
+          reibung: 0
+          stellbar: [hoehe]
+          zeigen: [balken, tacho, angaben]
+          hoeheMax: 20
+          dauer: 8
+        nojs: |
+          Ein Wagen rollt ohne Reibung aus 5 m Höhe ins Tal. Unten zeigt der Tacho 10 m/s. Aus 20 m Höhe, viermal so hoch, zeigt er 20 m/s, nur doppelt so viel. Die Masse ändert das Tempo nicht.
+  - type: section
+    id: erklaerung
+    title: Die Formel und das Quadrat
+    blocks:
+      - type: text
+        text: |
+          Ohne Reibung wird unten die ganze Lageenergie zu Bewegungsenergie. Daraus folgt die Formel für die **Bewegungsenergie**:
+      - type: formula
+        formula: 'E_{\text{Bew}} = \frac{1}{2} \cdot m \cdot v^2'
+      - type: text
+        text: |
+          $m$ in kg, $v$ in m/s, das Ergebnis in J. Das Tempo steht im **Quadrat**: Wer doppelt so schnell fährt, hat viermal so viel Bewegungsenergie. Darum ist ein schneller Aufprall so viel gefährlicher. Beispiel: Ein Auto von 1000 kg fährt 20 m/s (72 km/h). $E = \frac{1}{2} \cdot 1000 \cdot 20^2\ \text{J} = 200\,000\ \text{J} = 200\ \text{kJ}$.
+          Setzt du $\frac{1}{2} m v^2 = m g h$, kürzt sich die Masse: $v = \sqrt{2 \cdot g \cdot h}$. Aus 5 m Höhe rollt der Wagen unten mit $\sqrt{2 \cdot 10 \cdot 5} = 10\ \text{m/s}$.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Das Quadrat gehört nur zum Tempo, der Faktor ½ gehört zur Formel. km/h rechnest du vor dem Einsetzen in m/s um, durch 3,6.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: tempo-am-fuss
+        component: BahnAufgabe
+        props:
+          art: tempo
+          frage: Ein Wagen rollt ohne Reibung aus der Ruhe ins Tal. Seine Masse und die Starthöhe stehen an der Bahn. Rechne mit g = 10 N/kg.
+        examples:
+          accepted:
+            - { answer: 24.1, seed: 1 }
+          rejected:
+            - { answer: 17, seed: 1 }
+      - type: generated
+        id: bewegungsenergie-auto
+        given:
+          m: { oneOf: [800, 1000, 1200, 1500] }
+          vk: { oneOf: [36, 72, 108, 144] }
+        task:
+          text: "Ein Auto von {{m}} kg fährt mit {{vk}} km/h. Wie groß ist seine Bewegungsenergie, in kJ?"
+        answer:
+          {
+            value: "m * (vk / 3.6) * (vk / 3.6) / 2000",
+            compare: { number: { format: decimal, decimals: 1, unit: "kJ" } },
+          }
+        mistakes:
+          - value: "m * vk * vk / 2000"
+            message: Du hast km/h nicht in m/s umgerechnet. Teile das Tempo durch 3,6, bevor du einsetzt.
+          - value: "m * (vk / 3.6) * (vk / 3.6) / 1000"
+            message: Der Faktor ½ fehlt. Die Bewegungsenergie ist ein halbes m mal v im Quadrat.
+          - value: "m * (vk / 3.6) / 2000"
+            message: Das Tempo steht im Quadrat. Rechne v mal v, nicht nur v.
+        hint: "Erst das Tempo in m/s, dann E = ½ · m · v², dann durch 1000 für kJ."
+        steps:
+          - "{{vk}} km/h sind {{vk}} : 3,6 m/s. Dann $E = \\frac{1}{2} \\cdot {{m}} \\cdot v^2$ in J, also {{answer}} kJ."
+      - type: generated
+        id: bewegungsenergie-vergleich
+        given:
+          m: { oneOf: [2, 4, 6, 8] }
+          v: { oneOf: [3, 4, 5, 6] }
+        task:
+          text: "Ein Ball von {{m}} kg rollt mit {{v}} m/s. Wie viel Bewegungsenergie hat er, in J?"
+        answer: { value: "m * v * v / 2", compare: { number: { format: decimal, decimals: 1, unit: "J" } } }
+        mistakes:
+          - value: "m * v * v"
+            message: Der Faktor ½ fehlt.
+          - value: "m * v / 2"
+            message: Das Tempo steht im Quadrat.
+        hint: "E = ½ · m · v²."
+        steps:
+          - "$E = \\frac{1}{2} \\cdot {{m}} \\cdot {{v}}^2\\ \\text{J} = {{answer}}\\ \\text{J}$"
+      - type: single-choice
+        id: tempo-verdoppelt
+        text: Ein Wagen fährt doppelt so schnell wie vorher. Was geschieht mit seiner Bewegungsenergie?
+        options:
+          - text: Sie wird viermal so groß.
+            correct: true
+            info: Das Tempo steht im Quadrat, und 2 zum Quadrat sind 4.
+          - text: Sie wird doppelt so groß.
+            correct: false
+            info: Das wäre der Fall, wenn das Tempo ohne Quadrat in der Formel stünde. Es steht aber im Quadrat.
+          - text: Sie wird halb so groß, wegen des Faktors ½.
+            correct: false
+            info: Der Faktor ½ ist fest und ändert sich nicht, wenn das Tempo wächst.
+          - text: Sie bleibt gleich, denn die Masse ändert sich nicht.
+            correct: false
+            info: Die Bewegungsenergie hängt auch vom Tempo ab, nicht nur von der Masse.
+        explanation: Bewegungsenergie wächst mit dem Quadrat des Tempos. Doppeltes Tempo heißt vierfache Energie.
+      - type: true-false
+        id: masse-tempo-unten
+        text: Rollt ein Wagen ohne Reibung ins Tal, dann ist ein schwererer Wagen unten schneller.
+        answer: false
+        explanation: Bei der Rechnung kürzt sich die Masse, aus m·g·h = ½·m·v² folgt v = √(2·g·h). Das Tempo unten hängt nur von der Starthöhe ab.
