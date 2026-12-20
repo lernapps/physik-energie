@@ -51,7 +51,7 @@ Interaktiv: Ein Balkenbild mit 24 Stunden und eine Tabelle. Die Gemeinde stellt 
 
 ### Kriterien offenlegen
 
-Eine Versorgung ist **nachhaltig**, wenn sie die Bedürfnisse von heute deckt, ohne künftigen Generationen die Grundlagen zu nehmen. Was das konkret heißt, hängt von **Kriterien** ab. Vier häufige sind: der **Wirkungsgrad** (wie gut wird die Energie genutzt), das **CO2** (wie stark belastet es das Klima), die **Verfügbarkeit** (liefert die Quelle, wenn man den Strom braucht) und der **Speicherbedarf** (wie viel Speicher braucht man, um die Lücken zu füllen). Dazu kommen Fläche und Kosten.
+Eine Versorgung ist **nachhaltig**, wenn sie die Bedürfnisse von heute deckt, ohne künftigen Generationen die Grundlagen zu nehmen. Was das konkret heißt, hängt von **Kriterien** ab. Die Tabelle unter dem Bild zeigt vier: die **Verfügbarkeit** (liefert die Anlage, wenn man den Strom braucht: Zukauf aus dem Netz und selbst gedeckter Bedarf), das **CO2** (wie stark belastet es das Klima), die **Fläche** und der **Speicherbedarf** (wie viel Strom weggeworfen wird, weil kein Platz im Speicher ist). **Weggeworfen** heißt: weder gebraucht noch gespeichert. Auch Kosten spielen eine Rolle, die diese Tabelle nicht zeigt.
 Die Kriterien widersprechen sich oft. Ein Mix mit sehr wenig CO2 kann viel Fläche brauchen oder viel Speicher. Es gibt darum **nicht den einen besten Mix**. Verschiedene Gemeinden, die verschiedene Kriterien wichtig finden, kommen zu verschiedenen, vertretbaren Ergebnissen. Ein Urteil ist gut, wenn es sagt, welche Kriterien es zugrunde legt, und Zahlen nennt. Die Zahlen hier sind gerundete Modellwerte, kein Fahrplan.
 
 **Merke: Merke**
@@ -153,7 +153,7 @@ Nr. | angaben | frage | Lösung | F1
 
 ### Aufgabe ziele-gegensatz
 
-- Aufgabe: Welche Ziele einer Gemeinde stehen häufig in einem Spannungsverhältnis?
+- Aufgabe: Welche Ziele einer Gemeinde stehen häufig in einem Spannungsverhältnis? Wähle alle zutreffenden Paare.
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Möglichst wenig Fläche und möglichst wenig Zukauf aus dem Netz. – Weniger Zukauf braucht meist mehr Anlagen, und die brauchen Fläche.

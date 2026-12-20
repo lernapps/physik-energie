@@ -55,11 +55,11 @@ Interaktiv: Ein Balkenbild mit 24 Stunden. Die Säulen zeigen, wie viel Strom Wi
 Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der Wind weht nicht immer. Wann sie liefern, bestimmt das Wetter, nicht der Bedarf. Das nennt man **Verfügbarkeit**. Darum braucht man Speicher oder andere Kraftwerke, die einspringen. Ein Akku oder ein Pumpspeicher ist keine Quelle, sondern ein Speicher: Er gibt nur Energie wieder ab, die vorher hineinkam.
 
 Energiequellen, gerundet und beispielhaft (Umweltbundesamt):
-- Quelle | Art | Wann verfügbar
-- Sonne | regenerativ | am Tag, bei Wolken wenig
-- Wind | regenerativ | wenn er weht
-- Wasserkraft | regenerativ | fast immer, mit Jahreszeiten
-- Kohle, Erdgas, Uran | erschöpfbar | jederzeit, solange der Vorrat reicht
+- Quelle | Art und Verfügbarkeit
+- Sonne | regenerativ, am Tag
+- Wind | regenerativ, wenn er weht
+- Wasserkraft | regenerativ, fast immer
+- Kohle, Erdgas, Uran | erschöpfbar, solange der Vorrat reicht
 
 **Merke: Merke**
 

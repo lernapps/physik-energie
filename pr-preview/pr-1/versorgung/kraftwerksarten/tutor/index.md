@@ -52,12 +52,12 @@ Interaktiv: Ein Gaskraftwerk als Kette. Im Brenner werden 800 MJ chemische Energ
 ### Eine Kette, viele Quellen
 
 Jedes Kraftwerk wandelt in einer Kette Energie in elektrische Energie um. Was vorne hineingeht, unterscheidet die Arten: Bei **Kohle- und Gaskraftwerken** ist es chemische Energie, bei **Kernkraftwerken** Kernenergie, bei **Wasserkraftwerken** Lageenergie des Wassers, bei **Windkraftanlagen** Bewegungsenergie des Windes, bei **Solarzellen** Strahlungsenergie. Der Generator am Ende wandelt die Bewegung in Strom um. Wie er arbeitet, erklärt eine andere App.
-Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasser und Wind brauchen keine Wärmestufe, darum kommt von ihrer Energie mehr als Strom an. Windräder können höchstens knapp 60 % der Windenergie entnehmen.
+Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasser und Wind brauchen keine Wärmestufe, darum kommt von ihrer Energie ein größerer Teil als Strom an. Windräder können dem Wind höchstens knapp 60 % seiner Energie entnehmen, denn er muss hinter dem Rotor noch weiterwehen.
 
 Wirkungsgrade der ganzen Kette, gerundet (Umweltbundesamt, Fraunhofer ISE):
 - Kraftwerk | Wirkungsgrad
 - Kohle | etwa 40 %
-- Gas (Gas und Dampf) | etwa 55 %
+- Gas | etwa 50 %, moderne Anlagen bis 60 %
 - Kernkraft | etwa 35 %
 - Wasserkraft | etwa 85 %
 - Windkraft | etwa 45 %

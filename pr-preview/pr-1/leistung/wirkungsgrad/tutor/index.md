@@ -45,9 +45,11 @@ Den Wirkungsgrad eines Geräts berechnen und bewerten, an Lampen, Motoren und Kr
 
 Nach dieser Seite kannst du den Wirkungsgrad eines Geräts bestimmen und zwei Geräte vergleichen. Du kennst die Energieentwertung und das Rechnen mit Leistung.
 
-Zwei Lampen leuchten gleich hell. Die Glühlampe braucht 60 W, die LED-Lampe 9 W. Das Diagramm zeigt für jede, wie viel von der aufgenommenen Leistung als Licht herauskommt. Wer nutzt die Energie besser?
+Zwei Lampen leuchten gleich hell. Die Glühlampe braucht 60 W, die LED-Lampe 9 W. Die Diagramme zeigen für jede, wie viel von der aufgenommenen Leistung als Licht herauskommt. Wer nutzt die Energie besser?
 
-Interaktiv: Eine Glühlampe nimmt 60 Watt auf und gibt 5 Watt als Licht und 55 Watt als Wärme ab. Eine LED-Lampe gleicher Helligkeit nimmt etwa 9 Watt auf und gibt 5 Watt als Licht und 4 Watt als Wärme ab.
+Interaktiv: Eine Glühlampe nimmt 60 Watt auf und gibt 5 Watt als Licht und 55 Watt als Wärme ab.
+
+Interaktiv: Eine LED-Lampe gleicher Helligkeit nimmt 9 Watt auf und gibt 5 Watt als Licht und 4 Watt als Wärme ab.
 
 ### Nutzen durch Aufwand
 
@@ -56,7 +58,7 @@ Der **Wirkungsgrad** $\eta$ (sprich „eta“) sagt, welcher Anteil der aufgenom
 $\eta = \frac{E_{\text{nutz}}}{E_{\text{zu}}} = \frac{P_{\text{nutz}}}{P_{\text{zu}}}$
 
 Bei der Glühlampe sind das $\frac{5}{60} \approx 8\,\%$, bei der LED $\frac{5}{9} \approx 56\,\%$. Beide geben gleich viel Licht, die LED braucht viel weniger Strom.
-Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
+Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade: Hat das erste 50 % und das zweite 40 %, kommen $0{,}5 \cdot 0{,}4 = 0{,}2$, also 20 % an. Den Aufwand findest du durch Umstellen: $P_{\text{zu}} = P_{\text{nutz}} : \eta$. Dabei ist $E_{\text{zu}}$ die zugeführte, $E_{\text{nutz}}$ die nützlich abgegebene Energie. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
 
 **Merke: Merke**
 
@@ -164,7 +166,7 @@ Nr. | bild | Lösung | F4
 ### Aufgabe kette-gesamt
 
 - Was zu tun ist: Ein Energieflussdiagramm mit einem fehlenden Pfeil. Das Kind stellt mit einem Regler die Breite (Kästchen) so ein, dass in jedem Kasten hinein gleich heraus ist. Oder: Ein Energieflussdiagramm einer Kette. Das Kind wählt den Kasten, in dem die Bilanz nicht stimmt, oder „in keinem“. Oder: Ein Gerät mit Energieflussdiagramm. Das Kind gibt den Wirkungsgrad in Prozent an (Kästchen zählen). Oder: Zwei Geräte mit Energieflussdiagramm und verschieden großen Kästchen. Das Kind wählt das Gerät mit dem besseren Wirkungsgrad oder „gleich“. Oder: Ein Energieflussdiagramm einer Umwandlungskette, eine Energieform ist verdeckt. Das Kind wählt die Form. Oder: Eine Kette mit dem Wirkungsgrad jeder Stufe am Kasten. Das Kind gibt den Gesamtwirkungsgrad in Prozent an.
-- Aufgabe: „Die Energie läuft durch die Geräte nacheinander. An jedem Kasten steht sein Wirkungsgrad. Wie groß ist der Wirkungsgrad der ganzen Kette, in Prozent? {bild}“
+- Aufgabe: „Die Energie läuft durch die Geräte nacheinander. An jedem Kasten steht sein Wirkungsgrad, die Breite der Pfeile ist hier nicht maßstäblich. Wie groß ist der Wirkungsgrad der ganzen Kette, in Prozent? {bild}“
 - Antwortformat: Ein Regler, eine Auswahl oder eine Zahl; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was aus den Kästchen des Bildes folgt: hinein gleich heraus, Wirkungsgrad als Anteil, Gesamtwirkungsgrad als Produkt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
