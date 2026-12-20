@@ -11,35 +11,35 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie ein Speicher Energie aufbewahrt, und zwei Speicher vergleichen. Du kennst Energieformen und Umwandlungen.
 
-          Die Gemeinde hat Windräder und Solaranlagen. Mit dem Regler stellst du einen Speicher ein. Am Tag liefern die Anlagen mehr, als gebraucht wird: Das Überschüssige lädt den Speicher. Abends fehlt Strom: Der Speicher gibt ab. Die gepunkteten Säulen zeigen, was der Speicher liefert, die gestrichelten, was zugekauft werden muss. Sage vorher: Wie groß muss der Speicher sein, damit die gestrichelten Säulen verschwinden?
+          Die Gemeinde hat 2 Windräder und 14 MW Solaranlagen. Mit dem Regler stellst du einen Speicher ein. Am Tag liefern die Anlagen mehr, als gebraucht wird: Das Überschüssige lädt den Speicher. Abends fehlt Strom: Der Speicher gibt ab. Die gepunkteten Säulen zeigen, was der Speicher liefert, die gestrichelten, was zugekauft werden muss. Sage vorher: Wie groß muss der Speicher sein, damit die gestrichelten Säulen verschwinden?
       - type: vue-component
         id: speicher-ausprobieren
         component: GemeindeMix
         props:
           name: Ein Tag der Gemeinde mit Wind, Sonne und einem einstellbaren Speicher
-          tag: 6
-          wind: 0
-          solar: 20
+          tag: 6901
+          wind: 2
+          solar: 14
           speicher: 0
           stellbar: true
           festWindSolar: true
         nojs: |
-          Ein Balkenbild mit 24 Stunden. Die Gemeinde hat Solaranlagen mit 20 MW Leistung und keine Windräder. Am Mittag liefern die Anlagen mehr, als gebraucht wird, abends und nachts fehlt der Strom. Ohne Speicher muss die Gemeinde das Fehlende zukaufen. Mit einem Speicher von etwa 40 MWh wird der Überschuss vom Mittag gespeichert und abends abgegeben, und der Zukauf wird viel kleiner. Ein Regler stellt den Speicher ein.
+          Ein Balkenbild mit 24 Stunden. Die Gemeinde hat 2 Windräder und 14 MW Solaranlagen. Am Tag liefern die Anlagen mehr, als gebraucht wird, abends fehlt der Strom. Ohne Speicher muss die Gemeinde das Fehlende zukaufen. Mit einem Speicher von etwa 20 MWh wird der Überschuss des Tages gespeichert und abends abgegeben, und der Zukauf verschwindet. Ein Regler stellt den Speicher ein.
   - type: section
     id: erklaerung
     title: Wie ein Speicher arbeitet
     blocks:
       - type: text
         text: |
-          Ein **Speicher** nimmt Energie auf, wenn zu viel da ist, und gibt sie ab, wenn sie fehlt. Dazu wandelt er sie in eine Form um, die sich aufbewahren lässt. Beim **Pumpspeicher** pumpt Strom Wasser den Berg hinauf: Es wird zu Lageenergie. Zum Entladen fließt das Wasser durch eine Turbine zurück. Ein **Akku** wandelt elektrische in chemische Energie um und zurück. Ein **Warmwasserspeicher** hält thermische Energie.
+          Ein **Speicher** nimmt Energie auf, wenn zu viel da ist, und gibt sie ab, wenn sie fehlt. Dazu wandelt er sie in eine Form um, die sich aufbewahren lässt. Beim **Pumpspeicher** pumpt Strom Wasser den Berg hinauf: Es wird zu Lageenergie. Zum Entladen fließt das Wasser durch eine Turbine zurück. Ein **Akku** wandelt elektrische in chemische Energie um und zurück. Ein **Warmwasserspeicher** hält thermische Energie. Bei **Wasserstoff** spaltet Strom Wasser, der Wasserstoff wird später verbrannt oder in einer Brennstoffzelle wieder zu Strom.
           Bei jedem Umwandeln entsteht Abwärme. Darum kommt aus dem Speicher weniger heraus, als hineinging: Ein Pumpspeicher gibt etwa vier Fünftel zurück, ein Akku etwa neun Zehntel. Der Rest ist nicht verloren, sondern entwertet. Zwei Umwandlungen hintereinander multiplizieren ihre Wirkungsgrade.
       - type: table
         caption: Speicher im Vergleich, gerundet (Fraunhofer ISE, Umweltbundesamt)
-        header: [Speicher, Gespeicherte Form, Rückgabe]
+        header: [Speicher, Form und Rückgabe]
         rows:
-          - ["Pumpspeicher", "Lageenergie", "etwa 80 %"]
-          - ["Lithium-Akku", "chemische Energie", "etwa 90 %"]
-          - ["Wasserstoff aus Strom", "chemische Energie", "etwa 35 %"]
+          - ["Pumpspeicher", "Lageenergie, etwa 80 % zurück"]
+          - ["Lithium-Akku", "chemische Energie, etwa 90 % zurück"]
+          - ["Wasserstoff aus Strom", "chemische Energie, etwa 35 % zurück"]
       - type: note
         title: Merke
         blocks:
@@ -58,7 +58,7 @@ blocks:
           frage: Wind und Sonne sind vorgegeben. Stelle den Speicher so ein, dass die Gemeinde an diesem Tag nichts zukaufen muss.
         examples:
           accepted:
-            - { answer: 20, seed: 1 }
+            - { answer: 25, seed: 1 }
           rejected:
             - { answer: 0, seed: 1 }
       - type: generated

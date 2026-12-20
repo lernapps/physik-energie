@@ -155,8 +155,8 @@ const z = (v: number, n = 0) => zahl(v, n);
         <text v-if="!verdeckt" x="145" y="9" class="beschr">Speicher</text>
         <rect v-if="!verdeckt" x="16" y="18" width="9" height="9" class="kauf" />
         <text v-if="!verdeckt" x="29" y="27" class="beschr">Zukauf aus dem Netz</text>
-        <line x1="150" x2="164" y1="23" y2="23" class="bedarf" />
-        <text x="168" y="27" class="beschr">Bedarf</text>
+        <line x1="170" x2="184" y1="23" y2="23" class="bedarf" />
+        <text x="188" y="27" class="beschr">Bedarf</text>
       </g>
     </svg>
     <p v-if="ziele" class="ziele">{{ ziele }}</p>
@@ -198,7 +198,7 @@ const z = (v: number, n = 0) => zahl(v, n);
     <button v-if="tagWechseln" type="button" class="knopf" @click="nochmal">Anderen Tag würfeln</button>
     <table v-if="tabelle" class="kriterien">
       <caption>
-        Kriterien dieses Mixes an diesem Tag, ohne Punkte
+        Kriterien dieses Mixes an diesem Tag
       </caption>
       <thead>
         <tr>

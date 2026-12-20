@@ -113,14 +113,19 @@ function speicher(seed: number): Task {
   for (let versuch = 0; versuch < 400; versuch++) {
     const tagNr = seed + versuch * 100;
     const tag = tagVon(tagNr);
-    // Wind und Sonne zusammen liefern über den Tag genug, aber nicht zur richtigen Zeit
-    for (const [wind, solar] of [
+    // Wind und Sonne zusammen liefern über den Tag genug, aber nicht zur richtigen Zeit; je Seed beginnt die Liste woanders
+    const paare = [
       [0, 20],
       [0, 26],
       [2, 14],
       [1, 20],
       [3, 8],
-    ] as const) {
+      [1, 12],
+      [4, 10],
+      [2, 20],
+    ] as const;
+    for (let k = 0; k < paare.length; k++) {
+      const [wind, solar] = paare[(seed + k) % paare.length] as readonly [number, number];
       const sp = kleinsterSpeicher(tag, wind, solar);
       const ohne = rechne(tag, { wind, solar, speicher: 0 });
       if (sp !== undefined && sp >= 15 && sp <= 60 && ohne.zukauf > 20)
@@ -191,9 +196,10 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   if (task.art === "speicher") {
     const sp = typeof answer === "number" ? answer : 0;
     const e = rechne(tag, { ...task.start, speicher: sp });
+    void e;
     return sp < (task.richtig as number)
-      ? `Mit ${zahl(sp, 0)} MWh muss die Gemeinde noch ${zahl(e.zukauf, 0)} MWh zukaufen. Ein Speicher füllt sich nur mit dem, was über dem Bedarf liegt, und gibt es später wieder ab, mit Verlusten. Schätze die Lücke in der Nacht.`
-      : "Ein so großer Speicher wird an diesem Tag nie voll. Prüfe, wie viel Energie in der Nacht fehlt, und denke an die Verluste beim Laden und Entladen.";
+      ? `Mit ${zahl(sp, 0)} MWh reicht der Speicher nicht, die Gemeinde muss noch zukaufen. Ein Speicher füllt sich nur mit dem, was über dem Bedarf liegt, und gibt es später wieder ab. Schätze, wie viel Energie in den Stunden fehlt, in denen die Anlagen zu wenig liefern, und beachte, dass beim Laden und Entladen Energie zu Wärme wird.`
+      : "Ein so großer Speicher wird an diesem Tag nie voll. Schätze, wie viel Energie in den Stunden fehlt, in denen die Anlagen zu wenig liefern, und beachte die Verluste beim Laden und Entladen.";
   }
   const m = typeof answer === "string" ? mixLesen(answer) : undefined;
   if (m === undefined) return "Stelle die drei Regler ein, bevor du prüfst.";
