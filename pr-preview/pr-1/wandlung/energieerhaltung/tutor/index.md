@@ -179,7 +179,7 @@ Nr. | bild | Lösung | F1
 
 ### Aufgabe waerme-bilanz
 
-- Aufgabe: „{g.name} nimmt {E} kJ {g.eingang} auf. Es gibt {a} kJ {g.erster} und {s} kJ {g.zweiter} ab. Wie viel Energie gibt es außerdem als Wärme an die Umgebung ab, in kJ? (Die Werte sind gerundete Beispielwerte.)“
+- Aufgabe: „{g.name} nimmt {E} kJ {g.eingang} auf. Es gibt {a} kJ {g.erster} und {s} kJ {g.zweiter} ab. Wie viel Energie gibt es außerdem als Wärme an die Umgebung ab, in kJ? (Die Werte sind erfundene Beispielwerte zum Rechnen.)“
 - Antwortformat: eine Zahl eintippen
 - Tipp der App: „Hinein = heraus. Welche Pfeile gehen alle heraus?“
 - Lösungsweg:
@@ -367,7 +367,7 @@ Nr. | bild | Lösung | F2
 - Aufgabe: Ein Handy-Akku speichert beim Laden 10 Kästchen Energie. Das Ladegerät wird dabei warm und gibt 2 Kästchen Wärme an die Luft ab. Wie viele Kästchen nimmt das Ladegerät aus der Steckdose auf?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✗ 8 Kästchen, denn 2 Kästchen verbraucht das Ladegerät. – Das Ladegerät verbraucht nichts, die 2 Kästchen müssen zusätzlich hinein.
+  - ✗ 8 Kästchen, denn 2 Kästchen verbraucht das Ladegerät. – Das Ladegerät verbraucht nichts.
   - ✗ 10 Kästchen, denn so viele landen im Akku. – Dann käme die Wärme aus dem Nichts.
   - ✓ 12 Kästchen, denn 10 für den Akku und 2 für die Wärme. – Hinein gleich heraus, also 10 für den Akku und 2 als Wärme.
   - ✗ 2 Kästchen, denn die Wärme zeigt, wie viel das Ladegerät aufnimmt. – Die Wärme ist nur ein Teil, der Akku nimmt auch Energie auf.

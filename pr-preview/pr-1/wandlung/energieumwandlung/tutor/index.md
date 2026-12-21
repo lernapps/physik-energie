@@ -50,7 +50,7 @@ Interaktiv: Ein Kohlekraftwerk als Kette. Von oben geht chemische Energie der Ko
 ### Kästen und Pfeile
 
 Im **Energieflussdiagramm** ist ein **Kasten** ein Gerät oder ein Vorgang. Ein **Pfeil** zeigt die Energie, die hineingeht oder herauskommt. Auf dem Pfeil steht, in welcher Form sie vorliegt. In jedem Kasten ändert sich die Form: Der Kessel wandelt chemische in thermische Energie um, die Turbine thermische in Bewegungsenergie, der Generator Bewegungsenergie in elektrische Energie.
-Hängt man die Kästen hintereinander, entsteht eine **Umwandlungskette**. Man liest sie wie einen Satz von oben nach unten. Kein Kasten macht Energie neu: Er wandelt sie um.
+Hängt man die Kästen hintereinander, entsteht eine **Umwandlungskette**. Man liest sie wie einen Satz von oben nach unten. Kein Kasten macht Energie neu: Er wandelt sie um. In diesen Bildern steht nur die Form der Energie, die Wärme ist weggelassen. Auf der Seite „Energieerhaltung“ kommt sie als Pfeil dazu.
 
 - **Energieumwandlung**: Bei einer Umwandlung wechselt die Energie ihre Form, zum Beispiel von elektrischer Energie zu Bewegungsenergie im Elektromotor.
 
@@ -72,7 +72,7 @@ Das Kraftwerk erzeugt keine Energie. Es wandelt die chemische Energie der Kohle 
 
 ### Aufgabe umwandlung-erkennen
 
-- Aufgabe: „{g.name} wandelt Energie um. Hinein geht {g.ein}. Welche Form kommt hauptsächlich heraus?“
+- Aufgabe: „{g.name} wandelt Energie um. Hinein geht {g.ein}. Welche Form soll als Nutzenergie herauskommen?“
 - Antwortformat: eine Antwort wählen
 - Tipp der App: „Frage dich: Was soll das Gerät nützlich tun? Bewegen, leuchten, heizen, Strom liefern, laden?“
 - Lösungsweg:
@@ -100,7 +100,7 @@ Nr. | g.name | g.ein | g.aus | Zur Wahl | Lösung
 ### Aufgabe form-fehlt
 
 - Was zu tun ist: Ein Energieflussdiagramm mit einem fehlenden Pfeil. Das Kind stellt mit einem Regler die Breite (Kästchen) so ein, dass in jedem Kasten hinein gleich heraus ist. Oder: Ein Energieflussdiagramm einer Kette. Das Kind wählt den Kasten, in dem die Bilanz nicht stimmt, oder „in keinem“. Oder: Ein Gerät mit Energieflussdiagramm. Das Kind gibt den Wirkungsgrad in Prozent an (Kästchen zählen). Oder: Zwei Geräte mit Energieflussdiagramm und verschieden großen Kästchen. Das Kind wählt das Gerät mit dem besseren Wirkungsgrad oder „gleich“. Oder: Ein Energieflussdiagramm einer Umwandlungskette, eine Energieform ist verdeckt. Das Kind wählt die Form. Oder: Eine Kette mit dem Wirkungsgrad jeder Stufe am Kasten. Das Kind gibt den Gesamtwirkungsgrad in Prozent an.
-- Aufgabe: „In der Kette ist eine Energieform verdeckt. Welche Form passt an die Stelle des Fragezeichens? {bild}“
+- Aufgabe: „In der Kette ist eine Energieform verdeckt. Die Wärme ist hier weggelassen. Welche Form passt an die Stelle des Fragezeichens? {bild}“
 - Antwortformat: Ein Regler, eine Auswahl oder eine Zahl; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was aus den Kästchen des Bildes folgt: hinein gleich heraus, Wirkungsgrad als Anteil, Gesamtwirkungsgrad als Produkt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -206,7 +206,7 @@ Nr. | bild | Lösung | F5
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Es wandelt Bewegungsenergie des Windes in elektrische Energie um. – Der Wind treibt den Rotor an, der Generator macht aus der Bewegung elektrische Energie.
-  - ✗ Es erzeugt elektrische Energie aus dem Nichts. – Energie entsteht nicht aus dem Nichts. Der Strom kommt aus der Energie des Windes.
+  - ✗ Es erzeugt elektrische Energie aus dem Nichts. – Energie entsteht nicht aus dem Nichts.
   - ✗ Es speichert den Wind und gibt ihn später als Strom ab. – Ein Windrad speichert nichts. Es wandelt die Energie des Windes sofort um.
   - ✗ Es wandelt Strahlungsenergie der Sonne in Strom um. – Die Sonne treibt den Wind an, aber das Windrad nimmt Bewegungsenergie auf, nicht Strahlung.
 - Lösung: Es wandelt Bewegungsenergie des Windes in elektrische Energie um.

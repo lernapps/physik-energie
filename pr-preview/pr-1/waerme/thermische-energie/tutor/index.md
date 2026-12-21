@@ -92,73 +92,73 @@ Temperatur: wie schnell die Teilchen im Mittel sind. Thermische Energie: wie vie
 
 ```
 Nr. | angaben | frage | Lösung | F2
-1 | Körper A hat 10 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-2 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-3 | Körper A hat 30 Teilchen bei 90 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
-4 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 10 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-5 | Körper A hat 10 Teilchen bei 30 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-6 | Körper A hat 24 Teilchen bei 20 Grad Celsius, Körper B hat 10 Teilchen bei 90 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
-7 | Körper A hat 10 Teilchen bei 90 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-8 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 28 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-9 | Körper A hat 8 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-10 | Körper A hat 30 Teilchen bei 80 Grad Celsius, Körper B hat 10 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
-11 | Körper A hat 24 Teilchen bei 20 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-12 | Körper A hat 10 Teilchen bei 40 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-13 | Körper A hat 10 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 20 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
-14 | Körper A hat 10 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-15 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-16 | Körper A hat 30 Teilchen bei 20 Grad Celsius, Körper B hat 6 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-17 | Körper A hat 28 Teilchen bei 80 Grad Celsius, Körper B hat 6 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
-18 | Körper A hat 8 Teilchen bei 70 Grad Celsius, Körper B hat 24 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-19 | Körper A hat 30 Teilchen bei 30 Grad Celsius, Körper B hat 8 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-20 | Körper A hat 8 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 20 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
-21 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 10 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-22 | Körper A hat 30 Teilchen bei 20 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-23 | Körper A hat 24 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-24 | Körper A hat 10 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
-25 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-26 | Körper A hat 6 Teilchen bei 40 Grad Celsius, Körper B hat 24 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-27 | Körper A hat 24 Teilchen bei 20 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
-28 | Körper A hat 24 Teilchen bei 20 Grad Celsius, Körper B hat 8 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-29 | Körper A hat 28 Teilchen bei 40 Grad Celsius, Körper B hat 8 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-30 | Körper A hat 8 Teilchen bei 70 Grad Celsius, Körper B hat 28 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-31 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
-32 | Körper A hat 10 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-33 | Körper A hat 6 Teilchen bei 20 Grad Celsius, Körper B hat 28 Teilchen bei 20 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-34 | Körper A hat 8 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
-35 | Körper A hat 8 Teilchen bei 90 Grad Celsius, Körper B hat 28 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-36 | Körper A hat 28 Teilchen bei 20 Grad Celsius, Körper B hat 10 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-37 | Körper A hat 10 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
-38 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 10 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-39 | Körper A hat 6 Teilchen bei 30 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-40 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 20 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
-41 | Körper A hat 24 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-42 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-43 | Körper A hat 8 Teilchen bei 90 Grad Celsius, Körper B hat 30 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-44 | Körper A hat 10 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
-45 | Körper A hat 8 Teilchen bei 30 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-46 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 10 Teilchen bei 70 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
-47 | Körper A hat 28 Teilchen bei 20 Grad Celsius, Körper B hat 6 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-48 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-49 | Körper A hat 8 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-50 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 24 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
-51 | Körper A hat 28 Teilchen bei 20 Grad Celsius, Körper B hat 8 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-52 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 10 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-53 | Körper A hat 30 Teilchen bei 20 Grad Celsius, Körper B hat 8 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-54 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 8 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-55 | Körper A hat 28 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-56 | Körper A hat 8 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
-57 | Körper A hat 10 Teilchen bei 70 Grad Celsius, Körper B hat 28 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-58 | Körper A hat 28 Teilchen bei 20 Grad Celsius, Körper B hat 6 Teilchen bei 20 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-59 | Körper A hat 8 Teilchen bei 90 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
-60 | Körper A hat 8 Teilchen bei 90 Grad Celsius, Körper B hat 24 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-61 | Körper A hat 28 Teilchen bei 20 Grad Celsius, Körper B hat 10 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
-62 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-63 | Körper A hat 24 Teilchen bei 70 Grad Celsius, Körper B hat 8 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
-64 | Körper A hat 10 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 20 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
-65 | Körper A hat 30 Teilchen bei 40 Grad Celsius, Körper B hat 10 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
-66 | Körper A hat 28 Teilchen bei 40 Grad Celsius, Körper B hat 8 Teilchen bei 90 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
-67 | Körper A hat 30 Teilchen bei 20 Grad Celsius, Körper B hat 8 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+1 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+2 | Körper A hat 24 Teilchen bei 40 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+3 | Körper A hat 30 Teilchen bei 90 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
+4 | Körper A hat 24 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+5 | Körper A hat 6 Teilchen bei 40 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+6 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
+7 | Körper A hat 6 Teilchen bei 90 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+8 | Körper A hat 4 Teilchen bei 70 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+9 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+10 | Körper A hat 30 Teilchen bei 80 Grad Celsius, Körper B hat 6 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
+11 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+12 | Körper A hat 6 Teilchen bei 50 Grad Celsius, Körper B hat 30 Teilchen bei 50 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+13 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
+14 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+15 | Körper A hat 4 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 50 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+16 | Körper A hat 30 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+17 | Körper A hat 28 Teilchen bei 80 Grad Celsius, Körper B hat 4 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
+18 | Körper A hat 4 Teilchen bei 70 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+19 | Körper A hat 30 Teilchen bei 40 Grad Celsius, Körper B hat 4 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+20 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
+21 | Körper A hat 24 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+22 | Körper A hat 30 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+23 | Körper A hat 24 Teilchen bei 50 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+24 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
+25 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+26 | Körper A hat 4 Teilchen bei 50 Grad Celsius, Körper B hat 24 Teilchen bei 50 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+27 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
+28 | Körper A hat 24 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+29 | Körper A hat 28 Teilchen bei 50 Grad Celsius, Körper B hat 4 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+30 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+31 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
+32 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 50 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+33 | Körper A hat 4 Teilchen bei 30 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+34 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
+35 | Körper A hat 6 Teilchen bei 90 Grad Celsius, Körper B hat 28 Teilchen bei 50 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+36 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+37 | Körper A hat 6 Teilchen bei 70 Grad Celsius, Körper B hat 30 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
+38 | Körper A hat 28 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+39 | Körper A hat 4 Teilchen bei 40 Grad Celsius, Körper B hat 28 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+40 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
+41 | Körper A hat 24 Teilchen bei 50 Grad Celsius, Körper B hat 4 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+42 | Körper A hat 4 Teilchen bei 70 Grad Celsius, Körper B hat 24 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+43 | Körper A hat 4 Teilchen bei 90 Grad Celsius, Körper B hat 30 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+44 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
+45 | Körper A hat 4 Teilchen bei 40 Grad Celsius, Körper B hat 24 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+46 | Körper A hat 24 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 70 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
+47 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 80 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+48 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 40 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+49 | Körper A hat 4 Teilchen bei 70 Grad Celsius, Körper B hat 24 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Beide gleich
+50 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+51 | Körper A hat 28 Teilchen bei 40 Grad Celsius, Körper B hat 6 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+52 | Körper A hat 30 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+53 | Körper A hat 28 Teilchen bei 50 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+54 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 4 Teilchen bei 30 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+55 | Körper A hat 4 Teilchen bei 90 Grad Celsius, Körper B hat 24 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper A | –
+56 | Körper A hat 4 Teilchen bei 90 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+57 | Körper A hat 28 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+58 | Körper A hat 4 Teilchen bei 80 Grad Celsius, Körper B hat 28 Teilchen bei 50 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+59 | Körper A hat 24 Teilchen bei 70 Grad Celsius, Körper B hat 4 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
+60 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+61 | Körper A hat 30 Teilchen bei 50 Grad Celsius, Körper B hat 6 Teilchen bei 50 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
+62 | Körper A hat 28 Teilchen bei 50 Grad Celsius, Körper B hat 4 Teilchen bei 90 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Körper B | –
+63 | Körper A hat 30 Teilchen bei 30 Grad Celsius, Körper B hat 6 Teilchen bei 70 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Körper B
+64 | Körper A hat 4 Teilchen bei 90 Grad Celsius, Körper B hat 28 Teilchen bei 30 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+65 | Körper A hat 6 Teilchen bei 80 Grad Celsius, Körper B hat 24 Teilchen bei 50 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper B | Körper A
+66 | Körper A hat 30 Teilchen bei 90 Grad Celsius, Körper B hat 6 Teilchen bei 90 Grad Celsius. | Welcher Körper hat mehr thermische Energie? | Körper A | Beide gleich
+67 | Körper A hat 4 Teilchen bei 40 Grad Celsius, Körper B hat 30 Teilchen bei 40 Grad Celsius. | Welcher Körper hat die höhere Temperatur? Wähle „gleich“, wenn beide gleich warm sind. | Beide gleich | –
 ```
 
 ### Aufgabe endtemperatur

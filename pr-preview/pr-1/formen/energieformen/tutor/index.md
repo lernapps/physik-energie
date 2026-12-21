@@ -49,13 +49,13 @@ Bild: Sechs Kästen mit je einer Energieform und zwei Beispielen. Bewegungsenerg
 
 ### Woran man die Formen erkennt
 
-Jede Karte hat ein Merkmal: Bewegt sich ein Körper, hat er **Bewegungsenergie**. Liegt er hoch und könnte fallen, hat er **Lageenergie**, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**, denn seine winzigen Teilchen sausen schnell umher. Strom ist **elektrische Energie**, Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe verbrennen oder reagieren.
+Jede Karte hat ein Merkmal: Bewegt sich ein Körper, hat er **Bewegungsenergie**. Liegt er hoch und könnte fallen, hat er **Lageenergie**, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**, denn seine winzigen Teilchen sausen schnell umher. Fließt Strom, trägt er **elektrische Energie**. Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe verbrennen oder reagieren.
 
 - **Energieform**: Die Art, in der Energie in einem Körper oder Vorgang steckt, zum Beispiel als Bewegung, als Höhe oder als Wärme. Dieselbe Energie kann die Form wechseln.
 
 **Merke: Merke**
 
-Kälte ist keine Energieform. Ein kalter Körper hat wenig thermische Energie. Und Strom ist nichts, was in der Batterie liegt: Die Batterie speichert chemische Energie, die erst im Stromkreis zu elektrischer Energie wird.
+Kälte ist keine Energieform. Ein kalter Körper hat weniger thermische Energie als derselbe Körper warm. Und Strom ist nichts, was in der Batterie liegt: Die Batterie speichert chemische Energie, die erst im Stromkreis zu elektrischer Energie wird.
 
 ### Übung
 
@@ -128,7 +128,7 @@ Nr. | s.text | s.form | Zur Wahl | Lösung
   - ✓ Strahlungsenergie des Lichts und thermische Energie. – Die Flamme leuchtet und ist heiß. Beides geht aus der chemischen Energie des Wachses hervor.
   - ✗ Elektrische Energie und Bewegungsenergie. – In einer Kerze fließt kein Strom, und die Flamme bewegt kein Rad.
   - ✗ Lageenergie und chemische Energie. – Chemische Energie steckt im Wachs und geht hinein, nicht heraus. Die Kerze liegt auch nicht höher.
-  - ✗ Nur Licht, denn die Wärme zählt nicht als Energieform. – Thermische Energie ist eine Energieform. Eine Flamme gibt viel davon an die Luft ab.
+  - ✗ Nur Licht, denn die Wärme zählt nicht als Energieform. – Thermische Energie ist eine Energieform und zählt mit.
 - Lösung: Strahlungsenergie des Lichts und thermische Energie.
 - Erklärung: Aus der chemischen Energie des Wachses entstehen Licht und Wärme.
 - Link: [../?via=tutor#kerze](../?via=tutor#kerze)

@@ -45,7 +45,7 @@ Wärmeleitung, Wärmemitführung und Wärmestrahlung unterscheiden und Alltagsbe
 
 Nach dieser Seite kannst du drei Wege der Wärme unterscheiden und Beispiele zuordnen. Du weißt, dass thermische Energie vom heißeren zum kälteren Körper fließt.
 
-Im Bild berühren sich ein heißer und ein kalter Körper. Schiebe die Fenster zusammen und sieh zu: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben, wo sie sind. Das ist nur einer von drei Wegen.
+Im Bild berühren sich ein heißer und ein kalter Körper. Schiebe die Fenster zusammen und sieh zu: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben im eigenen Körper. Das ist nur einer von drei Wegen.
 
 Interaktiv: Zwei Körper A und B aus Teilchen, jeder mit einem Thermometer. A hat 12 Teilchen bei 80 Grad, B hat 12 Teilchen bei 20 Grad. Berühren sich beide, stoßen die schnellen Teilchen von A die langsamen von B an. Die Energie geht von A nach B, und beide haben am Ende 50 Grad. Die Teilchen selbst bleiben im eigenen Körper.
 

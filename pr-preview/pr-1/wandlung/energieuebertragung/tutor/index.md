@@ -99,7 +99,7 @@ Nr. | s.text | s.weg | Zur Wahl | Lösung
   - ✓ Bewegungsenergie geht durch Arbeit von der weißen auf die rote Kugel über. – Beim Stoß wirkt eine Kraft über eine kleine Strecke. Die Form bleibt Bewegungsenergie, nur der Körper wechselt.
   - ✗ Die Bewegungsenergie der weißen Kugel wird in Wärme umgewandelt. – Ein wenig Wärme entsteht, aber die rote Kugel rollt mit fast der ganzen Energie davon. Hauptsächlich wechselt der Körper.
   - ✗ Die rote Kugel erzeugt ihre Bewegungsenergie selbst. – Ein Körper erzeugt keine Energie. Die rote Kugel bekommt sie von der weißen.
-  - ✗ Die Energie der weißen Kugel verschwindet beim Stoß. – Energie verschwindet nicht. Sie ist nach dem Stoß in der roten Kugel.
+  - ✗ Die Energie der weißen Kugel verschwindet beim Stoß. – Energie verschwindet nicht.
 - Lösung: Bewegungsenergie geht durch Arbeit von der weißen auf die rote Kugel über.
 - Erklärung: Beim Stoß wechselt die Energie den Körper, die Form bleibt Bewegungsenergie.
 - Link: [../?via=tutor#billard](../?via=tutor#billard)
@@ -108,7 +108,7 @@ Nr. | s.text | s.weg | Zur Wahl | Lösung
 
 - Aufgabe: Ordne jedem Beispiel den Übertragungsweg zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Eine Heizung wärmt die Wand, an der sie hängt – Wärme; Das Sonnenlicht wärmt das Auto – Strahlung; Ein Mixer läuft am Kabel – elektrischer Strom; Du schlägst einen Nagel ein – Arbeit
+- Lösung: Ein heißer Topfboden erhitzt das Wasser – Wärme; Das Sonnenlicht wärmt das Auto – Strahlung; Ein Mixer läuft am Kabel – elektrischer Strom; Du schlägst einen Nagel ein – Arbeit
 - Erklärung: Die vier Wege unterscheiden sich darin, was die Energie trägt: eine Kraft, einen Temperaturunterschied, Licht oder Strom.
 - Link: [../?via=tutor#weg-zuordnen](../?via=tutor#weg-zuordnen)
 

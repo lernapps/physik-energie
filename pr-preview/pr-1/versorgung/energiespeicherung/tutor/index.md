@@ -228,5 +228,5 @@ Nr. | E | laden | entladen | Lösung | F1 | F2
   - ✗ Sie bleiben im Becken und stehen beim nächsten Mal zusätzlich bereit. – Das Becken speichert Lageenergie des Wassers, nicht die Wärme der Verluste.
   - ✗ Sie wurden zu Strom, der nicht gemessen wurde. – Dann wäre er im Netz zu finden. Er steckt als Wärme in der Anlage und der Umgebung.
 - Lösung: Sie sind als Wärme in Pumpen, Turbinen und Wasser gelandet.
-- Erklärung: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber nicht mehr nutzbar.
+- Erklärung: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber kaum noch nutzbar.
 - Link: [../?via=tutor#speicher-rest](../?via=tutor#speicher-rest)
