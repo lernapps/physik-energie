@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: plan
+phase: code
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -32,6 +32,7 @@ Keine Übung der App ist mehr ohne die Seite lösbar, ohne dass der Bericht begr
 ## Key decisions
 
 - Branch `runde-2` ab `origin/main` statt `increment/02-runde-2`: Auftrag des Orchestrators (gilt für alle acht Physik-Apps). Push nur mit `git push origin runde-2`.
+- Nachtrag des Orchestrators: Jede Falle lehrt die Seite vorher (fehlt der Gedanke, kommt ein kurzer Block auf die Seite, sonst fliegt die Falle raus); mehrere naive Löser je Generator, jeder einzeln ≥ 70 % falsch.
 - Checkpoints gehen an die Orchestrator-Session, die für den Owner spricht; der Owner hat autonomes Arbeiten erteilt.
 - Seiten-IDs, URLs und Tutorregeln bleiben gleich. Übungs-IDs aus dem Issue bleiben, auch wenn sich Art und Inhalt der Übung ändern (der Laientest und das Issue nennen sie so). (guess)
 - Statische Übungen, die nur Alltagswissen prüfen, werden zu `generated`-Blöcken oder Komponenten-Aufgaben mit naivem Löser, wo die Seite eine Regel, eine Tabelle oder ein Bild liefert, das man braucht; sonst zu Fehleranalysen mit Material (Tabelle) aus der Seite. (guess)
@@ -137,8 +138,9 @@ Quellen: keine neuen; Speicher-Rückgaben aus der Tabelle der Seite (Fraunhofer 
 - [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
 - [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
-- [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
+- [x] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
+      Creator: Plan: Ja, bau so. Musterseite zuerst, dann Checkpoint Musterseite mit Screenshots (360 px und Desktop) und Bericht des fremden Laientests. Masse/Tempo in der Zeichnung selbst (Beschriftung am Wagen), im Alternativtext erlaubt. Slices ohne Sub-Agent einverstanden. (Orchestrator)
 
 ### Content method
 
@@ -163,8 +165,8 @@ Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`,
 
 ### Tasks
 
-- [ ] `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
-- [ ] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
+- [x] (skipped: Branch runde-2 statt increment/02-runde-2 (Auftrag des Orchestrators), schon angelegt) `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
+- [x] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
 - [ ] Load skill `lernapps-explainer` and the content guide.
 - [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
