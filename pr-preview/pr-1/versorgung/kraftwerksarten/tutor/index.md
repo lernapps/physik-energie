@@ -52,7 +52,7 @@ Interaktiv: Ein Gaskraftwerk als Kette. Im Brenner werden 800 MJ chemische Energ
 ### Eine Kette, viele Quellen
 
 Jedes Kraftwerk wandelt in einer Kette Energie in elektrische Energie um. Was vorne hineingeht, unterscheidet die Arten: Bei **Kohle- und Gaskraftwerken** ist es chemische Energie, bei **Kernkraftwerken** Kernenergie, bei **Wasserkraftwerken** Lageenergie des Wassers, bei **Windkraftanlagen** Bewegungsenergie des Windes, bei **Solarzellen** Strahlungsenergie. Der Generator am Ende wandelt die Bewegung in Strom um. Wie er arbeitet, erklärt eine andere App.
-Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasser und Wind brauchen keine Wärmestufe, darum kommt von ihrer Energie ein größerer Teil als Strom an. Windräder können dem Wind höchstens knapp 60 % seiner Energie entnehmen, denn er muss hinter dem Rotor noch weiterwehen.
+Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasserkraft braucht keine Wärmestufe, darum kommt von ihrer Energie ein größerer Teil als Strom an. Windräder brauchen sie auch nicht, können dem Luftstrom aber höchstens knapp 60 % seiner Energie entnehmen, denn er muss hinter dem Rotor noch weiterwehen. Beim Wind zählt nur die Energie des Luftstroms, ein Brennstoff kostet er nicht.
 
 Wirkungsgrade der ganzen Kette, gerundet (Umweltbundesamt, Fraunhofer ISE):
 - Kraftwerk | Wirkungsgrad
@@ -80,7 +80,7 @@ Der Wirkungsgrad sagt nichts über Kosten, CO2 oder Sicherheit. Er sagt nur, wie
 ### Aufgabe kette-form
 
 - Was zu tun ist: Ein Energieflussdiagramm mit einem fehlenden Pfeil. Das Kind stellt mit einem Regler die Breite (Kästchen) so ein, dass in jedem Kasten hinein gleich heraus ist. Oder: Ein Energieflussdiagramm einer Kette. Das Kind wählt den Kasten, in dem die Bilanz nicht stimmt, oder „in keinem“. Oder: Ein Gerät mit Energieflussdiagramm. Das Kind gibt den Wirkungsgrad in Prozent an (Kästchen zählen). Oder: Zwei Geräte mit Energieflussdiagramm und verschieden großen Kästchen. Das Kind wählt das Gerät mit dem besseren Wirkungsgrad oder „gleich“. Oder: Ein Energieflussdiagramm einer Umwandlungskette, eine Energieform ist verdeckt. Das Kind wählt die Form. Oder: Eine Kette mit dem Wirkungsgrad jeder Stufe am Kasten. Das Kind gibt den Gesamtwirkungsgrad in Prozent an.
-- Aufgabe: „In der Kette eines Kraftwerks ist eine Energieform verdeckt. Welche Form passt an die Stelle des Fragezeichens? {bild}“
+- Aufgabe: „In der Kette eines Geräts oder Kraftwerks ist eine Energieform verdeckt. Die Wärme ist weggelassen. Welche Form passt an die Stelle des Fragezeichens? {bild}“
 - Antwortformat: Ein Regler, eine Auswahl oder eine Zahl; danach „Prüfen“.
 - Was als richtig zählt: Richtig ist, was aus den Kästchen des Bildes folgt: hinein gleich heraus, Wirkungsgrad als Anteil, Gesamtwirkungsgrad als Produkt.
 - Typische Fehler (die Meldung der App passt zu einem davon):
@@ -177,7 +177,7 @@ Nr. | bild | Lösung | F5
 - Aufgabe: Ordne die Kette eines Kernkraftwerks von vorn nach hinten.
 - Antwortformat: die Einträge in die richtige Reihenfolge bringen (die App zeigt sie gemischt)
 - Lösung: 1. Kernenergie im Reaktor, 2. Thermische Energie des Dampfes, 3. Bewegungsenergie der Turbine, 4. Elektrische Energie des Generators
-- Erklärung: Im Reaktor entsteht Wärme, sie erzeugt Dampf, der Dampf treibt die Turbine an, und der Generator macht Strom. Wie man Kernenergie beurteilt, ist hier nicht das Thema.
+- Erklärung: Im Reaktor entsteht Wärme, sie erzeugt Dampf, der Dampf treibt die Turbine an, und der Generator wandelt die Bewegung in elektrische Energie um. Wie man Kernenergie beurteilt, ist hier nicht das Thema.
 - Link: [../?via=tutor#kernkraft-kette](../?via=tutor#kernkraft-kette)
 
 ### Aufgabe wasser-gas

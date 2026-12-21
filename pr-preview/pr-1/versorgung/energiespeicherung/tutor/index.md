@@ -166,7 +166,7 @@ Nr. | angaben | frage | Lösung | F2
   - Nach dem Laden sind {E} · {laden} : 100 kWh im Speicher. Davon kommen {entladen} % heraus: {answer} kWh.
 - Typische Fehler und was die App sagt:
   - F1: „Die beiden Wirkungsgrade wirken nacheinander. Du darfst sie nicht mitteln, sondern musst sie multiplizieren.“
-  - F2: „Du hast das Laden vergessen. Auch dabei geht ein Teil als Abwärme verloren.“
+  - F2: „Du hast das Laden vergessen. Auch dabei wird ein Teil zu Abwärme und damit entwertet.“
 - Link zu Nummer n: `../?speicher-kreis=n&via=tutor#speicher-kreis`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 

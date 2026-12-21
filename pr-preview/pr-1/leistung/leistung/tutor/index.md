@@ -47,7 +47,7 @@ Nach dieser Seite kannst du erklären, was die Angabe „60 W“ auf einer Lampe
 
 Eine Glühlampe wandelt jede Sekunde dieselbe Energie um. Im Diagramm steht an jedem Pfeil, wie viel Energie in jeder Sekunde durch ihn fließt: Der Pfeil trägt also **Joule pro Sekunde**.
 
-Interaktiv: Ein Energieflussdiagramm einer Glühlampe. Hinein gehen 60 Watt elektrische Leistung, das sind 60 Joule in jeder Sekunde. Heraus kommen 5 Watt als Licht und 55 Watt als Wärme. Ein Kästchen im Pfeil sind 5 Watt.
+Interaktiv: Ein Energieflussdiagramm einer Glühlampe. Hinein gehen 60 Watt elektrische Leistung, das sind 60 Joule in jeder Sekunde. Heraus kommen 4 Watt als Licht und 56 Watt als Wärme. Ein Kästchen im Pfeil sind 4 Watt.
 
 ### Joule pro Sekunde
 

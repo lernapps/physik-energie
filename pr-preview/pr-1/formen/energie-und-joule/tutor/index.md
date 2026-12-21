@@ -45,7 +45,7 @@ Energie als Größe mit der Einheit Joule beschreiben und Alltagswerte in J, kJ 
 
 Nach dieser Seite kannst du Energie mit der Einheit **Joule** angeben und Alltagswerte einordnen. Du kennst die Energieformen von der Seite davor. Auf Verpackungen steht Energie in kJ, auf dem Akku in Wh, beim Strom in kWh: Einheiten für dieselbe Größe.
 
-Interaktiv: Ein Energieflussdiagramm einer Glühlampe in einer Sekunde. Hinein gehen 60 Joule elektrische Energie, heraus kommen 5 Joule Licht und 55 Joule Wärme. Jedes Kästchen im Pfeil sind 5 Joule.
+Interaktiv: Ein Energieflussdiagramm einer Glühlampe in einer Sekunde. Hinein gehen 60 Joule elektrische Energie, heraus kommen 4 Joule Licht und 56 Joule Wärme. Jedes Kästchen im Pfeil sind 4 Joule.
 
 ### Joule, Kilojoule und Wattstunde
 

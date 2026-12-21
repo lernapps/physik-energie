@@ -51,14 +51,14 @@ Interaktiv: Ein Balkenbild mit 24 Stunden. Die Säulen zeigen, wie viel Strom Wi
 
 ### Regenerativ und erschöpfbar
 
-**Regenerative** (erneuerbare) Energiequellen werden von der Natur dauernd neu geliefert oder wachsen in Menschenzeit nach: Sonne, Wind, Wasserkraft, Biomasse wie Holz und Wärme aus der Erde. **Erschöpfbare** Quellen lagern in der Erde und sind einmal verbraucht, auch wenn sie in Millionen Jahren entstanden sind: Kohle, Erdöl, Erdgas und Uran.
+**Regenerative** (erneuerbare) Energiequellen werden von der Natur dauernd neu geliefert oder wachsen in Menschenzeit nach: Sonne, Wind, Wasserkraft, Biomasse wie Holz und Wärme aus der Erde. **Erschöpfbare** Quellen lagern als Vorrat in der Erde, und ist der Vorrat leer, ist er nicht wieder da: Kohle, Erdöl und Erdgas sind in Millionen Jahren entstanden, Uran lagert seit der Entstehung der Erde im Boden. Der Vorrat wird aufgebraucht, die Energie selbst geht dabei nicht verloren.
 Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der Wind weht nicht immer. Wann sie liefern, bestimmt das Wetter, nicht der Bedarf. Das nennt man **Verfügbarkeit**. Darum braucht man Speicher oder andere Kraftwerke, die einspringen. Ein Akku oder ein Pumpspeicher ist keine Quelle, sondern ein Speicher: Er gibt nur Energie wieder ab, die vorher hineinkam.
 
 Energiequellen, gerundet und beispielhaft (Umweltbundesamt):
 - Quelle | Art und Verfügbarkeit
 - Sonne | regenerativ, am Tag
 - Wind | regenerativ, wenn er weht
-- Wasserkraft | regenerativ, fast immer
+- Wasserkraft | regenerativ, schwankt mit dem Wasserstand
 - Kohle, Erdgas, Uran | erschöpfbar, solange der Vorrat reicht
 
 **Merke: Merke**
