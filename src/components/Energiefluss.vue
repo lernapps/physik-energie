@@ -104,6 +104,11 @@ function zeilen(text: string): string[] {
 }
 
 const beschreibung = computed(() => {
+  if (props.schematisch)
+    return (
+      `${props.name}. Eingang ${props.eingangName}. ` +
+      props.kasten.map((k, i) => `${k}: heraus ${props.nutzNamen[i] ?? ""}.`).join(" ")
+    );
   const teile = [`${props.name}.`];
   teile.push(`Ein Kästchen ist ${zahl(props.zelle, 2)} ${props.einheit}.`);
   teile.push(`Eingang ${props.eingangName}: ${props.ein} Kästchen.`);

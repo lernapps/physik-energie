@@ -93,3 +93,13 @@ test("ablesen: der Messbereich wechselt, der Wert liegt im Bereich", () => {
     expect(b.tA).toBeLessThan(b.bereichMax);
   }
 });
+
+test("vergleich: Die Lösung der Energiefrage ist dieselbe, ob man mit °C oder mit Kelvin rechnet (die Seite nennt Kelvin nicht)", () => {
+  for (const seed of seeds) {
+    const t = generate(seed, props("vergleich"));
+    if (t.daten["frageArt"] !== "energie") continue;
+    const b = t.bild;
+    const celsius = b.nA * b.tA === b.nB * b.tB ? "gleich" : b.nA * b.tA > b.nB * b.tB ? "A" : "B";
+    expect(celsius).toBe(solution(t));
+  }
+});

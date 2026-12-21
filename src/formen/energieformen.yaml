@@ -22,7 +22,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Jede Karte hat ein Merkmal: Bewegt sich ein Körper, hat er **Bewegungsenergie**. Liegt er hoch und könnte fallen, hat er **Lageenergie**, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**, denn seine winzigen Teilchen sausen schnell umher. Strom ist **elektrische Energie**, Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe verbrennen oder reagieren.
+          Jede Karte hat ein Merkmal: Bewegt sich ein Körper, hat er **Bewegungsenergie**. Liegt er hoch und könnte fallen, hat er **Lageenergie**, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**, denn seine winzigen Teilchen sausen schnell umher. Fließt Strom, trägt er **elektrische Energie**. Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe verbrennen oder reagieren.
       - type: definition
         term: Energieform
         explanation: Die Art, in der Energie in einem Körper oder Vorgang steckt, zum Beispiel als Bewegung, als Höhe oder als Wärme. Dieselbe Energie kann die Form wechseln.
@@ -31,7 +31,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Kälte ist keine Energieform. Ein kalter Körper hat wenig thermische Energie. Und Strom ist nichts, was in der Batterie liegt: Die Batterie speichert chemische Energie, die erst im Stromkreis zu elektrischer Energie wird.
+              Kälte ist keine Energieform. Ein kalter Körper hat weniger thermische Energie als derselbe Körper warm. Und Strom ist nichts, was in der Batterie liegt: Die Batterie speichert chemische Energie, die erst im Stromkreis zu elektrischer Energie wird.
   - type: section
     id: uebung
     title: Übung
@@ -106,7 +106,7 @@ blocks:
             info: Chemische Energie steckt im Wachs und geht hinein, nicht heraus. Die Kerze liegt auch nicht höher.
           - text: Nur Licht, denn die Wärme zählt nicht als Energieform.
             correct: false
-            info: Thermische Energie ist eine Energieform. Eine Flamme gibt viel davon an die Luft ab.
+            info: Thermische Energie ist eine Energieform und zählt mit.
         explanation: Aus der chemischen Energie des Wachses entstehen Licht und Wärme.
       - type: true-false
         id: kaelte

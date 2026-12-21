@@ -74,13 +74,13 @@ blocks:
             info: Ein Körper erzeugt keine Energie. Die rote Kugel bekommt sie von der weißen.
           - text: Die Energie der weißen Kugel verschwindet beim Stoß.
             correct: false
-            info: Energie verschwindet nicht. Sie ist nach dem Stoß in der roten Kugel.
+            info: Energie verschwindet nicht.
         explanation: Beim Stoß wechselt die Energie den Körper, die Form bleibt Bewegungsenergie.
       - type: matching
         id: weg-zuordnen
         text: Ordne jedem Beispiel den Übertragungsweg zu.
         pairs:
-          - left: Eine Heizung wärmt die Wand, an der sie hängt
+          - left: Ein heißer Topfboden erhitzt das Wasser
             right: Wärme
           - left: Das Sonnenlicht wärmt das Auto
             right: Strahlung

@@ -72,23 +72,30 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
 
 | Muster | Form | Fest | Variabel |
 |---|---|---|---|
-| Pfeile ziehen, Bilanz | `EnergieflussAufgabe` art `bilanz` | Gerät, Maßstab, Eingang und Nutzen | Gerät und Werte aus `src/data/geraete.yaml` |
-| Fehler im Diagramm | `EnergieflussAufgabe` art `fehler` | Kette mit vier Pfeilen | welcher Pfeil nicht stimmt |
-| Wirkungsgrad | `EnergieflussAufgabe` art `wirkungsgrad`, `vergleich` | Pfeile mit Zahlen | Geräte |
-| Vorhersage an der Bahn | `BahnAufgabe` art `masse`, `tempo`, `waerme`, `hoehe`, `pendel` | Bahn aus `Energie.ts` | Höhe, Masse, Reibung |
-| Teilchenfenster | `TeilchenAufgabe` art `temperatur`, `energie`, `ausgleich` | Fenster, Thermometer | Zahl und Tempo der Teilchen |
-| Tagesmix | `MixAufgabe` art `deckung`, `speicher`, `kriterium` | Gemeinde, Anlagen | gewürfelter Tag (Wind, Sonne, Bedarf) |
-| Rechnen mit Einheit | `generated` | Formel, Einheit | Werte aus nahen Bereichen, `mistakes` |
-| Fehlvorstellung | `single-choice`, `true-false`, `matching` | Frage der Stufe | Optionen mit `info` |
+| Pfeil ergänzen, Fehler im Diagramm | `EnergieflussAufgabe` art `bilanz`, `fehler` | Kette aus `Energie`-Daten (Kohle, Gas, Holz, Wasser, E-Auto), Kästchen an den Pfeilen | Kette, Maßstab (kJ, MJ), welcher Pfeil fehlt oder falsch ist |
+| Form in der Kette, Wirkungsgrad | `EnergieflussAufgabe` art `kette`, `vergleich`, `gesamt` | Pfeile mit Kästchen (Breite = Energie) oder nur Formen (`schematisch`) | Geräte, Kästchengröße |
+| Vorhersage an der Bahn | `BahnAufgabe` art `masse`, `tempo`, `waerme`, `pendel` | Bahn und Pendel aus `Energie.ts`, Zahlen in der Zeichnung (Titel, Skala, Zeiger) | Höhe, Masse, Reibung |
+| Teilchenfenster, Thermometer | `TeilchenAufgabe` art `ablesen`, `vergleich`, `ausgleich` | Fenster, Thermometer mit Skala | Zahl und Temperatur der Körper, Messbereich |
+| Tagesmix einstellen | `MixAufgabe` art `kriterium`, `speicher` | Gemeinde, Anlagen (`Gemeinde.ts`) | gewürfelter Tag, Ziele; mehrere Mixe sind richtig |
+| Rechnen mit Einheit | `generated` | Formel, Einheit | Werte aus nahen Bereichen, `mistakes`; Datendateien in `src/data/` |
+| Zuordnen aus Daten | `generated` mit `compare: choice` | Frage, Wahl der Kategorien | Datensatz (`formen-szenen`, `umwandlungen`, `uebertragungen`, `waermewege`, `energiequellen`) |
+| Fehlvorstellung | `single-choice`, `multiple-choice`, `true-false`, `matching`, `ordering` | Frage der Stufe | Optionen mit `info` |
 
 ## Figures
 
 - Alle Figuren sind Komponenten aus `src/components/` (SVG mit den Farbvariablen des Explainers, keine eigenen Farben;
   Bedeutung durch Form, Strich, Beschriftung und Muster). Ohne JavaScript stehen `nojs` und `describe`.
-- Rechenkern `src/components/Energie.ts`: Bahn (Höhe, Reibung, feste Zeitschritte), Bilanz, Teilchen, Tagesmix, Zufall je
-  Seed. Anzeige und Prüfung rechnen mit demselben Code.
-- Anzeigekomponenten: `Energiefluss`, `Bahn`, `Teilchenfenster`, `GemeindeMix`. Aufgabenkomponenten (senden `answer`):
-  `EnergieflussAufgabe`, `BahnAufgabe`, `TeilchenAufgabe`, `MixAufgabe`.
+- Rechenkerne in `src/components/`: `Energie.ts` (Zufall je Seed, Energien, Bahn und Pendel mit festem Zeitschritt, Bilanz der
+  Pfeile), `Teilchen.ts` (Teilchen, Temperatur, Ausgleich), `Gemeinde.ts` (Tag, Wetter, Mix, Speicher, Kriterien). Anzeige und
+  Prüfung rechnen mit demselben Code.
+- Anzeigekomponenten (mit `nojs`): `Energiefluss` (Pfeile mit Breite in Kästchen, Regler, `schematisch` für Ketten ohne Breite),
+  `Bahn` (Wagen auf Achterbahn oder Pendel, Höhenskala, Energiebalken, Tacho mit Zeiger), `Teilchenfenster` (Fenster mit Teilchen
+  und Thermometern, Berühren und Ausgleich in Echtzeit, einzelnes Thermometer), `GemeindeMix` (Tag mit Wetter, Säulen je Stunde,
+  Regler, Tabelle der Kriterien ohne Punkte). Aufgabenkomponenten (senden `answer`): `EnergieflussAufgabe`, `BahnAufgabe`,
+  `TeilchenAufgabe`, `MixAufgabe`; jede Art hat einen `naiv`-Löser, der im Test auf mindestens 70 % der Seeds 1 bis 67 falsch liegt.
+- Das Bild des Teilchenfensters übertreibt den Tempounterschied (Hinweis im Kopfkommentar von `Teilchen.ts`); die Zahlen des
+  Gemeinde-Modells sind gerundete Richtwerte (Windrad 3 MW, Netzstrom 0,4 t CO2 je MWh, 0,5 ha je Windrad, 1,2 ha je MWp,
+  Speicher 0,9 je Richtung), kein Fahrplan.
 - Echtzeit: Animationen laufen mit der Uhr (`performance.now()`), nie schneller als die Wirklichkeit; sie bleiben stehen,
   bis die Lernenden weitergehen; bei `prefers-reduced-motion` steht das Standbild. Test: `Energie.test.ts`.
 - Die Werte einer Aufgabe mit Zeichnung stehen in der Zeichnung (Skala, Zahlen an den Pfeilen), nicht im Aufgabentext.

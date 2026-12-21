@@ -34,11 +34,11 @@ blocks:
       - type: text
         text: |
           Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Am höchsten Punkt hat es nur Lageenergie, und die ist zur Höhe proportional: Wird bei einem halben Schwung ein Fünftel der Energie zu Wärme, ist das Pendel auf der anderen Seite ein Fünftel weniger hoch. Ein halber Schwung ist der Weg von einer Seite zur anderen. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
-          Diese Wärme steckt aber in unzähligen Teilchen der Umgebung, jedes nur ein bisschen schneller. Sie wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen.
+          Diese Wärme steckt aber in unzähligen Teilchen der Umgebung, jedes nur ein bisschen schneller. Sie wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen, etwa um den Wagen oder das Pendel anzutreiben.
           Im Alltag sagt man dazu „Verlust“, zum Beispiel Wärmeverlust. Gemeint ist nicht, dass Energie verloren geht. Gemeint ist, dass nützliche Energie zu Wärme in der Umgebung wird. Darum ist in jedem Diagramm ein grauer Pfeil für die Abwärme.
       - type: definition
         term: Energieentwertung
-        explanation: Bei jeder echten Umwandlung wird ein Teil der Energie zu thermischer Energie in der Umgebung. Sie ist nicht verloren, aber sie lässt sich nicht mehr nutzen.
+        explanation: Bei jeder echten Umwandlung wird ein Teil der Energie zu thermischer Energie in der Umgebung. Sie ist nicht verloren, aber sie lässt sich kaum noch nutzen.
       - type: note
         title: Merke
         blocks:
@@ -86,7 +86,7 @@ blocks:
           - left: „Energie ist erhalten“, sagt die Physik
             right: Die Summe bleibt gleich
           - left: „Energie wird entwertet“
-            right: Sie ist nicht mehr nutzbar
+            right: Sie ist kaum noch nutzbar
         distractors:
           - Sie ist verschwunden
         explanation: Alltagssprache und Physik meinen dasselbe von zwei Seiten. Die Summe bleibt, aber der nützliche Teil schrumpft.
@@ -94,4 +94,4 @@ blocks:
         id: entwertung-verlust
         text: Wenn Energie entwertet wird, ist ein Teil der Energie aus der Welt verschwunden.
         answer: false
-        explanation: Entwertet heißt, die Energie ist als Wärme in der Umgebung, nicht mehr nutzbar. Verschwunden ist sie nicht.
+        explanation: Entwertet heißt, die Energie ist als Wärme in der Umgebung, kaum noch nutzbar. Verschwunden ist sie nicht.

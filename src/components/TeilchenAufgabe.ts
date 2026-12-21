@@ -96,9 +96,10 @@ const FAELLE_V: readonly FallV[] = [
 function vergleich(seed: number): Task {
   const next = zufall(seed);
   const fall = FAELLE_V[(seed - 1) % FAELLE_V.length] as FallV;
+  // viele Teilchen, kühl gegen wenige, heiß: Die Reihenfolge ist gleich, ob man mit °C oder Kelvin rechnet
   const viele = wahl(next, [24, 28, 30]);
-  const wenige = wahl(next, [6, 8, 10]);
-  const kalt = wahl(next, [20, 30, 40]);
+  const wenige = wahl(next, [4, 6]);
+  const kalt = wahl(next, [30, 40, 50]);
   const heiss = wahl(next, [70, 80, 90]);
   let nA: number;
   let tA: number;

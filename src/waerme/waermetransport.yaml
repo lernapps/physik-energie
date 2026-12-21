@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du drei Wege der Wärme unterscheiden und Beispiele zuordnen. Du weißt, dass thermische Energie vom heißeren zum kälteren Körper fließt.
 
-          Im Bild berühren sich ein heißer und ein kalter Körper. Schiebe die Fenster zusammen und sieh zu: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben, wo sie sind. Das ist nur einer von drei Wegen.
+          Im Bild berühren sich ein heißer und ein kalter Körper. Schiebe die Fenster zusammen und sieh zu: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben im eigenen Körper. Das ist nur einer von drei Wegen.
       - type: vue-component
         id: leitung-sehen
         component: Teilchenfenster
@@ -89,7 +89,7 @@ blocks:
           - left: Sonne an kaltem, klarem Tag
             right: Wärmestrahlung
         distractors:
-          - Wärmepumpe
+          - Wärmespeicherung
         explanation: Das Unterscheidungsmerkmal ist, ob die Energie von Teilchen zu Teilchen wandert, mit dem Stoff reist oder ohne Stoff als Strahlung kommt.
       - type: true-false
         id: leerer-raum

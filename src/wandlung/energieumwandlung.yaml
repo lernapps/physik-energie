@@ -33,7 +33,7 @@ blocks:
       - type: text
         text: |
           Im **Energieflussdiagramm** ist ein **Kasten** ein Gerät oder ein Vorgang. Ein **Pfeil** zeigt die Energie, die hineingeht oder herauskommt. Auf dem Pfeil steht, in welcher Form sie vorliegt. In jedem Kasten ändert sich die Form: Der Kessel wandelt chemische in thermische Energie um, die Turbine thermische in Bewegungsenergie, der Generator Bewegungsenergie in elektrische Energie.
-          Hängt man die Kästen hintereinander, entsteht eine **Umwandlungskette**. Man liest sie wie einen Satz von oben nach unten. Kein Kasten macht Energie neu: Er wandelt sie um.
+          Hängt man die Kästen hintereinander, entsteht eine **Umwandlungskette**. Man liest sie wie einen Satz von oben nach unten. Kein Kasten macht Energie neu: Er wandelt sie um. In diesen Bildern steht nur die Form der Energie, die Wärme ist weggelassen. Auf der Seite „Energieerhaltung“ kommt sie als Pfeil dazu.
       - type: definition
         term: Energieumwandlung
         explanation: Bei einer Umwandlung wechselt die Energie ihre Form, zum Beispiel von elektrischer Energie zu Bewegungsenergie im Elektromotor.
@@ -52,7 +52,7 @@ blocks:
         given:
           g: { pick: 1, from: { data: umwandlungen } }
         task:
-          text: "{{g.name}} wandelt Energie um. Hinein geht {{g.ein}}. Welche Form kommt hauptsächlich heraus?"
+          text: "{{g.name}} wandelt Energie um. Hinein geht {{g.ein}}. Welche Form soll als Nutzenergie herauskommen?"
         answer:
           value: "g.aus"
           compare:
@@ -75,7 +75,7 @@ blocks:
         component: EnergieflussAufgabe
         props:
           art: kette
-          frage: In der Kette ist eine Energieform verdeckt. Welche Form passt an die Stelle des Fragezeichens?
+          frage: In der Kette ist eine Energieform verdeckt. Die Wärme ist hier weggelassen. Welche Form passt an die Stelle des Fragezeichens?
         examples:
           accepted:
             - { answer: elektrisch, seed: 1 }
@@ -114,7 +114,7 @@ blocks:
             info: Der Wind treibt den Rotor an, der Generator macht aus der Bewegung elektrische Energie.
           - text: Es erzeugt elektrische Energie aus dem Nichts.
             correct: false
-            info: Energie entsteht nicht aus dem Nichts. Der Strom kommt aus der Energie des Windes.
+            info: Energie entsteht nicht aus dem Nichts.
           - text: Es speichert den Wind und gibt ihn später als Strom ab.
             correct: false
             info: Ein Windrad speichert nichts. Es wandelt die Energie des Windes sofort um.

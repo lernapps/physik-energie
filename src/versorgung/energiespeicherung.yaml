@@ -109,4 +109,4 @@ blocks:
           - text: Sie wurden zu Strom, der nicht gemessen wurde.
             correct: false
             info: Dann wäre er im Netz zu finden. Er steckt als Wärme in der Anlage und der Umgebung.
-        explanation: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber nicht mehr nutzbar.
+        explanation: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber kaum noch nutzbar.

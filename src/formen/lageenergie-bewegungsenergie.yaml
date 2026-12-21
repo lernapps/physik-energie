@@ -24,7 +24,7 @@ blocks:
           stellbar: [hoehe, masse]
           zeigen: [balken, tacho, angaben]
           energieZeigen: true
-          hoeheMax: 20
+          hoeheMax: 21
           dauer: 8
         nojs: |
           Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho 14 m/s. Aus 20 m Höhe wären es 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe.

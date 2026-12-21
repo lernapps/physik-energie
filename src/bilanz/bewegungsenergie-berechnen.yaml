@@ -23,7 +23,7 @@ blocks:
           reibung: 0
           stellbar: [hoehe]
           zeigen: [balken, tacho, angaben]
-          hoeheMax: 20
+          hoeheMax: 21
           dauer: 8
         nojs: |
           Ein Wagen rollt ohne Reibung aus 5 m Höhe ins Tal. Unten zeigt der Tacho 10 m/s. Aus 20 m Höhe, viermal so hoch, zeigt er 20 m/s, nur doppelt so viel. Die Masse ändert das Tempo nicht.

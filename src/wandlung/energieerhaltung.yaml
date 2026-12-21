@@ -95,7 +95,7 @@ blocks:
           s: { int: [10, 200], step: 10 }
         where: ["a + s < E", "a >= E * 0.4", "a <= E * 0.65", "s >= E * 0.03", "s <= E * 0.1", "E != 2 * (a + s)"]
         task:
-          text: "{{g.name}} nimmt {{E}} kJ {{g.eingang}} auf. Es gibt {{a}} kJ {{g.erster}} und {{s}} kJ {{g.zweiter}} ab. Wie viel Energie gibt es außerdem als Wärme an die Umgebung ab, in kJ? (Die Werte sind gerundete Beispielwerte.)"
+          text: "{{g.name}} nimmt {{E}} kJ {{g.eingang}} auf. Es gibt {{a}} kJ {{g.erster}} und {{s}} kJ {{g.zweiter}} ab. Wie viel Energie gibt es außerdem als Wärme an die Umgebung ab, in kJ? (Die Werte sind erfundene Beispielwerte zum Rechnen.)"
         answer: { value: "E - a - s", compare: { number: { decimals: 0 } } }
         mistakes:
           - value: "E - a"
@@ -143,7 +143,7 @@ blocks:
         options:
           - text: 8 Kästchen, denn 2 Kästchen verbraucht das Ladegerät.
             correct: false
-            info: Das Ladegerät verbraucht nichts, die 2 Kästchen müssen zusätzlich hinein.
+            info: Das Ladegerät verbraucht nichts.
           - text: 10 Kästchen, denn so viele landen im Akku.
             correct: false
             info: Dann käme die Wärme aus dem Nichts.

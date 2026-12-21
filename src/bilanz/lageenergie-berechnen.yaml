@@ -23,7 +23,7 @@ blocks:
           reibung: 0
           stellbar: [hoehe, masse]
           zeigen: [balken, angaben]
-          hoeheMax: 20
+          hoeheMax: 21
           ohneKnopf: true
         nojs: |
           Ein Wagen von 400 kg steht in 10 m Höhe auf einer Bahn. Seine Lageenergie ist 400 kg mal 10 N/kg mal 10 m, also 40 000 J oder 40 kJ. Bei doppelter Höhe, 20 m, wären es 80 kJ, bei doppelter Masse ebenfalls.
