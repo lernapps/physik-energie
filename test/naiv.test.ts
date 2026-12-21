@@ -70,7 +70,7 @@ for (const block of alle) {
       );
       const richtig = einfach(task.answer);
       const werte = einfach(task.values) as Record<string, Wert>;
-      if (naiv(werte) !== richtig) falsch++;
+      if (JSON.stringify(naiv(werte)) !== JSON.stringify(richtig)) falsch++;
     }
     expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
   });

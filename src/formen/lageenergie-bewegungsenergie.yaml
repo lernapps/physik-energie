@@ -11,11 +11,11 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wovon Lageenergie und Bewegungsenergie abhängen. Du kennst die Energieformen und das Joule.
 
-          Stell dir vor, du sitzt in einem Achterbahnwagen ganz oben auf der ersten Abfahrt. Der Wagen steht still, kein Motor zieht ihn. Dann rollt er los und wird bis unten immer schneller. Woher kommt das Tempo?
+          Stell dir vor, du sitzt in einem Achterbahnwagen ganz oben. Kein Motor zieht, und doch wird der Wagen bis unten immer schneller. Woher kommt das Tempo?
 
-          Das Bild zeigt so einen Wagen auf einer Bahn ohne Reibung. An der Skala links liest du die Höhe über dem tiefsten Punkt der Bahn ab. Der Wagen startet auf der Höhe, die du am Regler einstellst. Der Balken darunter zeigt, wie sich die Energie des Wagens aufteilt: in Lageenergie und Bewegungsenergie, mit ihren Werten in kJ. Unter dem Bild steht die Energie des Wagens zusammen. Der Tacho zeigt das Tempo mit einem Zeiger in m/s. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, und der Zeiger zeigt das Tempo, mit dem der Wagen dort ankommt.
+          Das Bild zeigt so einen Wagen ohne Reibung. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Darunter steht die Energie zusammen. Der Tacho zeigt das Tempo in m/s. Mit den Reglern stellst du Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
 
-          Sage vorher: Was ändert sich am Tacho, wenn du die Masse verdoppelst? Und was an der Energie unter dem Bild? Probiere es dann aus.
+          Sage vorher: Was ändert sich am Tacho, wenn du die Masse verdoppelst? Und was an der Energie?
       - type: vue-component
         id: wagen-ausprobieren
         component: Bahn
@@ -39,10 +39,9 @@ blocks:
     blocks:
       - type: text
         text: |
-          Oben hat der Wagen **Lageenergie**. Sie ist größer, wenn der Wagen **höher** startet und wenn er **schwerer** ist, und zwar im gleichen Verhältnis: Doppelte Masse heißt doppelte Energie, doppelte Höhe ebenfalls. Willst du zwei Wagen vergleichen, rechne für jeden **Masse mal Höhe**: 200 kg in 20 m Höhe haben so viel Lageenergie wie 400 kg in 10 m Höhe.
-          Beim Rollen wird die Lageenergie zu **Bewegungsenergie**. Im Balken schrumpft das Stück Lage, das Stück Bewegung wächst, und die Zahl unter dem Bild bleibt während der ganzen Fahrt gleich. Unten ist die Bewegungsenergie so groß wie oben die Lageenergie.
-          Bewegungsenergie hängt von der **Masse** und vom **Tempo** ab. Stelle die Starthöhe von 5 m auf 20 m: Die Energie wird viermal so groß, der Zeiger zeigt aber nur das doppelte Tempo. Wer schneller ist, hat also viel mehr Bewegungsenergie, nicht nur ein bisschen mehr.
-          Das Tempo unten hängt ohne Reibung **nur von der Starthöhe** ab, nicht von der Masse. Ein schwerer Wagen hat zwar mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen. Beides hebt sich auf.
+          Oben hat der Wagen **Lageenergie**. Sie wächst im gleichen Verhältnis wie die **Masse** und wie die **Höhe**: Doppelte Masse oder doppelte Höhe heißt doppelte Energie. Zwei Wagen vergleichst du darum mit **Masse mal Höhe**: 200 kg in 20 m Höhe haben so viel Lageenergie wie 400 kg in 10 m.
+          Beim Rollen wird sie zu **Bewegungsenergie**. Die Energie zusammen bleibt gleich, unten ist die Bewegungsenergie so groß wie oben die Lageenergie. Bewegungsenergie hängt von **Masse** und **Tempo** ab. Stelle die Starthöhe von 5 m auf 20 m und vergleiche Tacho und Energie.
+          Das Tempo unten hängt ohne Reibung **nur von der Starthöhe** ab. Ein schwerer Wagen hat mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen.
       - type: note
         title: Merke
         blocks:
@@ -55,7 +54,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Stell dir ein Rennen vor: Drei Wagen A, B und C stehen oben auf drei Bahnen ohne Reibung und rollen gleichzeitig los. Über jeder Bahn steht, wie schwer der Wagen ist und wie hoch er startet. Du wählst für Wagen B und für Wagen C, wie seine Bewegungsenergie am Fuß der Bahn im Vergleich zu Wagen A ist, und drückst „Prüfen“. Dann fahren die Wagen in Echtzeit.
+          Stell dir ein Rennen vor: Drei Wagen A, B und C rollen gleichzeitig ohne Reibung los. Über jeder Bahn stehen Masse und Starthöhe. Wähle für B und C, wie ihre Bewegungsenergie unten im Vergleich zu A ist. Nach „Prüfen“ fahren die Wagen in Echtzeit.
       - type: vue-component
         id: wagen-vergleichen
         component: BahnAufgabe

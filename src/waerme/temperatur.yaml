@@ -74,16 +74,23 @@ blocks:
       - type: generated
         id: temperatur-unterschied
         given:
-          e: { pick: 1, from: { data: temperaturen } }
+          ort:
+            {
+              oneOf:
+                ["in Oslo", "in Moskau", "auf dem Brocken", "in Berlin", "in Wien", "in Hamburg", "auf der Zugspitze"],
+            }
+          morgens: { int: [-14, -1] }
+          mittags: { int: [-6, 11] }
+        where: ["mittags - morgens >= 4", "mittags != 0", "mittags + morgens != mittags - morgens"]
         task:
-          text: "Morgens zeigt das Thermometer {{e.ort}} {{e.morgens}} °C, mittags {{e.mittags}} °C. Um wie viel Grad ist es mittags wärmer?"
-        answer: { value: "e.mittags - e.morgens", compare: { number: { decimals: 0, unit: "Grad" } } }
+          text: "Morgens zeigt das Thermometer {{ort}} {{morgens}} °C, mittags {{mittags}} °C. Um wie viel Grad ist es mittags wärmer?"
+        answer: { value: "mittags - morgens", compare: { number: { decimals: 0, unit: "Grad" } } }
         mistakes:
-          - value: "e.mittags + e.morgens"
+          - value: "mittags + morgens"
             message: Bei Temperaturen unter null liegt die Säule unter dem Nullstrich. Zähle den Weg von der kälteren zur wärmeren Temperatur über den Nullstrich hinweg.
         hint: "Zeichne die Skala: Wie viele Striche liegen zwischen morgens und mittags?"
         steps:
-          - "Von {{e.morgens}} °C bis {{e.mittags}} °C steigt die Säule um {{answer}} Grad."
+          - "Von {{morgens}} °C bis {{mittags}} °C steigt die Säule um {{answer}} Grad."
       - type: multiple-choice
         id: richtig-messen
         text: Wie misst du die Temperatur der Luft draußen richtig?

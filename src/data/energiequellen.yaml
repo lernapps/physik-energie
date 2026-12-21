@@ -1,13 +1,17 @@
-# Energiequellen und Speicher (Seite energiequellen): Einordnung als regenerativ, erschöpfbar oder Speicher
+# Energiequellen und Speicher (Seite energiequellen): Einordnung als regenerativ, erschöpfbar oder Speicher.
+# Torf wächst nur etwa 1 mm im Jahr (Universität Oldenburg, Klimaquiz Moor): in Menschenzeit erschöpfbar.
 - { name: "die Sonnenstrahlung", art: regenerativ }
 - { name: "der Wind", art: regenerativ }
 - { name: "das fließende Wasser eines Flusses", art: regenerativ }
 - { name: "Holz aus nachwachsenden Wäldern", art: regenerativ }
 - { name: "die Wärme aus dem Erdinneren", art: regenerativ }
+- { name: "Ebbe und Flut an der Küste", art: regenerativ }
+- { name: "Biogas aus Gülle und Pflanzenresten", art: regenerativ }
 - { name: "die Steinkohle", art: erschöpfbar }
 - { name: "das Erdöl", art: erschöpfbar }
 - { name: "das Erdgas", art: erschöpfbar }
 - { name: "die Braunkohle", art: erschöpfbar }
+- { name: "Torf aus einem Moor", art: erschöpfbar }
 - { name: "das Uran", art: erschöpfbar }
 - { name: "ein Akku", art: Speicher }
 - { name: "ein Pumpspeicher-Becken auf dem Berg", art: Speicher }

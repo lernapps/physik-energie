@@ -1,19 +1,23 @@
-# Szenen und der Weg der Wärme (Seite waermetransport): Wärmeleitung, Wärmemitführung, Wärmestrahlung
-- { text: "Der Löffel steht in der heißen Suppe, und sein Griff wird warm.", weg: Wärmeleitung }
-- { text: "Du fasst eine heiße Herdplatte an und verbrennst dir die Finger.", weg: Wärmeleitung }
-- {
-    text: "Ein Metallstab wird an einem Ende erhitzt, nach einer Weile wird auch das andere Ende warm.",
-    weg: Wärmeleitung,
-  }
-- { text: "Die Luft über der Heizung steigt auf und wärmt nach und nach das ganze Zimmer.", weg: Wärmemitführung }
-- { text: "Im Kochtopf steigt das heiße Wasser auf, und kälteres Wasser sinkt ab.", weg: Wärmemitführung }
-- { text: "Die warme Luft im Heißluftballon steigt nach oben.", weg: Wärmemitführung }
+# Szenen und der Weg der Wärme, der hauptsächlich wirkt (Seite waermetransport): Wärmeleitung, Wärmemitführung, Wärmestrahlung.
+# Einige Szenen führen den Alltag in die Irre (Heizkörper, Kerze von oben und von der Seite, Sonne hinter Glas); die Seite erklärt sie.
+- { text: "Der Griff des Löffels in der heißen Suppe wird warm.", weg: Wärmeleitung }
+- { text: "Du stehst barfuß auf kalten Fliesen, und deine Füße werden kalt.", weg: Wärmeleitung }
+- { text: "Ein Eiswürfel liegt in deiner Hand und schmilzt.", weg: Wärmeleitung }
+- { text: "Der Metallgriff einer Pfanne auf dem Herd wird heiß.", weg: Wärmeleitung }
+- { text: "Eine Wärmflasche wärmt unter der Decke deinen Bauch.", weg: Wärmeleitung }
+- { text: "Der Sattel stand in der Sonne. Du setzt dich drauf und spürst die Hitze.", weg: Wärmeleitung }
+- { text: "Du hältst ein Metallrohr, durch das kaltes Wasser fließt, und deine Hand wird kalt.", weg: Wärmeleitung }
+- { text: "Ein Heizkörper unter dem Fenster wärmt das ganze Zimmer.", weg: Wärmemitführung }
+- { text: "Einen halben Meter über einer Kerze spürst du noch ihre Wärme.", weg: Wärmemitführung }
+- { text: "Im Kochtopf steigt das heiße Wasser auf, kälteres sinkt ab.", weg: Wärmemitführung }
 - { text: "Der Föhn bläst warme Luft auf deine nassen Haare.", weg: Wärmemitführung }
-- { text: "Warmes Wasser fließt durch die Heizungsrohre ins Wohnzimmer.", weg: Wärmemitführung }
-- { text: "Die Sonne wärmt die Erde durch den leeren Weltraum.", weg: Wärmestrahlung }
+- { text: "Warmes Meerwasser strömt vom Äquator an die Küsten Europas.", weg: Wärmemitführung }
+- { text: "Warmes Wasser fließt durch die Rohre zum Heizkörper.", weg: Wärmemitführung }
+- { text: "Seitlich neben einer Kerze spürst du ihre Wärme an der Wange.", weg: Wärmestrahlung }
+- { text: "Die Sonne wärmt dich hinter einer geschlossenen Fensterscheibe.", weg: Wärmestrahlung }
 - {
-    text: "Du spürst die Wärme eines Lagerfeuers im Gesicht, obwohl die Luft dazwischen kühl bleibt.",
+    text: "Ein heißer Kachelofen wärmt aus drei Metern deine Beine, die Luft dazwischen bleibt kühl.",
     weg: Wärmestrahlung,
   }
 - { text: "Eine Infrarotlampe wärmt deinen Rücken aus einem Meter Abstand.", weg: Wärmestrahlung }
-- { text: "Die Glut im Kamin wärmt deine Hände, die du ihr zuhältst.", weg: Wärmestrahlung }
+- { text: "Die Sonne wärmt die Erde durch den leeren Weltraum.", weg: Wärmestrahlung }

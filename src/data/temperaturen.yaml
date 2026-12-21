@@ -1,7 +1,0 @@
-# Zwei Temperaturen eines Tages in °C: morgens (kalt) und mittags (warm), für die Seite temperatur
-- { ort: "in Oslo", morgens: -8, mittags: 3 }
-- { ort: "in Moskau", morgens: -12, mittags: -4 }
-- { ort: "auf dem Brocken", morgens: -6, mittags: 2 }
-- { ort: "in Berlin", morgens: -3, mittags: 7 }
-- { ort: "in Wien", morgens: -2, mittags: 9 }
-- { ort: "in Hamburg", morgens: -5, mittags: 4 }
