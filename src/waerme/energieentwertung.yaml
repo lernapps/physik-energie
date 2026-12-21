@@ -57,9 +57,9 @@ blocks:
           frage: Ein Pendel mit Reibung wird losgelassen. Die Zeichnung zeigt die Starthöhe und den Anteil, der bei jedem halben Schwung zu Wärme wird.
         examples:
           accepted:
-            - { answer: 37.5, seed: 1 }
+            - { answer: 25.5, seed: 1 }
           rejected:
-            - { answer: 50, seed: 1 }
+            - { answer: 20.8, seed: 1 }
       - type: single-choice
         id: waerme-zurueck
         text: Ein Wagen hat durch Reibung gebremst, und seine Bremsen sind warm. Kann diese Wärme den Wagen von selbst wieder anfahren lassen?

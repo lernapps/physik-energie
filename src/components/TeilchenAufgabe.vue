@@ -5,6 +5,7 @@
 import { computed, ref, watch } from "vue";
 import Teilchenfenster from "./Teilchenfenster.vue";
 import { generate } from "./TeilchenAufgabe.ts";
+import { lesen } from "./Energie.ts";
 import type { Answer } from "./TeilchenAufgabe.ts";
 
 const props = defineProps<{
@@ -42,7 +43,7 @@ const auswahl = (a: string) => {
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  const n = lesen(text.value);
   emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 </script>

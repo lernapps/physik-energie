@@ -49,8 +49,20 @@ export function mischen<T>(next: () => number, liste: readonly T[]): T[] {
   return a;
 }
 
-/** Ein Zahlen-Wert aus einem Text mit Komma oder Punkt, sonst NaN. */
-export const lesen = (text: string): number => Number(text.trim().replace(",", "."));
+/**
+ * Ein Zahlen-Wert aus der Eingabe der Lernenden, sonst NaN: Komma oder Punkt, Plus, Minus auch als typografisches
+ * Minus (U+2212) oder Gedankenstrich, Leerzeichen und eine Einheit dahinter („6 m/s“, „−2 °C“, „12,5 kJ“).
+ */
+export function lesen(text: string): number {
+  const t = text
+    .trim()
+    .replace(/[\u2212\u2013\u2012]/g, "-")
+    .replace(/\s+/g, " ");
+  const m = /^([+-]?) ?(\d+(?:[.,]\d+)?|[.,]\d+)(?: ?[^\d\s.,+-][^\d]*)?$/.exec(t);
+  if (m === null) return Number.NaN;
+  const zahl = Number((m[2] as string).replace(",", "."));
+  return m[1] === "-" ? -zahl : zahl;
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Energien
@@ -244,7 +256,9 @@ export function fahre(e: FahrtEinstellung): Fahrt {
     const dx = ((v + vNutz) / 2) * cos * DT;
     arbeit += mu * masse * G * Math.abs(dx);
     x += dx;
-    v = vNutz;
+    // das Tempo aus der Energie: Lage + Bewegung + Wärme bleiben genau gleich, die Schritte sammeln keinen Fehler an
+    const rest = gesamt - masse * G * bahn.hoehe(x) - arbeit;
+    v = vNutz === 0 ? 0 : Math.sign(vNutz) * Math.sqrt(Math.max(0, (2 * rest) / masse));
     t += DT;
     i++;
     if (x >= bahn.xMax) {

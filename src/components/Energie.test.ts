@@ -78,3 +78,22 @@ test("Fluss: die Bilanz stimmt, wenn hinein gleich heraus ist", () => {
   expect(kettenWirkungsgrad(kette)).toBeCloseTo(5 / 16, 9);
   expect(falscheKaesten({ ein: 16, nutz: [12, 5], abwaerme: [4, 3] })).toEqual([1]);
 });
+
+test("lesen versteht Komma, Plus, typografisches Minus und eine Einheit dahinter", async () => {
+  const { lesen } = await import("./Energie.ts");
+  expect(lesen("12,5")).toBe(12.5);
+  expect(lesen("6 m/s")).toBe(6);
+  expect(lesen("6 e")).toBe(6);
+  expect(lesen("+6")).toBe(6);
+  expect(lesen("\u22122")).toBe(-2);
+  expect(lesen("-2 °C")).toBe(-2);
+  expect(lesen(" 3.5 kJ ")).toBe(3.5);
+  expect(Number.isNaN(lesen("abc"))).toBe(true);
+  expect(Number.isNaN(lesen("1 2"))).toBe(true);
+});
+
+test("ohne Reibung kommt der Wagen aus 10 m Höhe mit 14,1 m/s an", async () => {
+  const { fahre, talBahn } = await import("./Energie.ts");
+  const f = fahre({ bahn: talBahn(21), hoehe: 10, masse: 400, mu: 0, dauer: 8 });
+  expect(f.vMax).toBeCloseTo(Math.sqrt(200), 1);
+});

@@ -10,13 +10,18 @@ const render = async (props: Record<string, unknown>) => {
 };
 const tal = { name: "Ein Wagen rollt ins Tal", form: "tal", hoehe: 10, masse: 400 };
 
-test("die Bahn zeigt Skala in m, Balken mit Lage, Bewegung und Wärme und den Wagen", async () => {
+test("die Bahn zeigt Skala in m, Balken mit Lage und Bewegung und den Wagen", async () => {
   const html = await render({ ...tal, zeigen: ["balken"] });
   expect(html).toContain("<svg");
   expect(html).toContain(">m<");
   expect(html).toContain("Lage");
   expect(html).toContain("Bewegung");
-  expect(html).toContain("Wärme");
+});
+
+test("Wärme steht im Balken und in der Legende nur mit Reibung", async () => {
+  expect(await render({ ...tal, zeigen: ["balken"], reibung: 0 })).not.toContain(">Wärme<");
+  expect(await render({ ...tal, zeigen: ["balken"], reibung: 0.03 })).toContain(">Wärme<");
+  expect(await render({ ...tal, zeigen: ["balken"], reibung: 0, stellbar: ["reibung"] })).toContain(">Wärme<");
 });
 
 test("der Tacho zeigt Skala mit Zeiger, aber nicht das Tempo als Zahl", async () => {

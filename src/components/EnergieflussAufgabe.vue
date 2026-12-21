@@ -5,6 +5,7 @@
 import { computed, ref, watch } from "vue";
 import Energiefluss from "./Energiefluss.vue";
 import { generate } from "./EnergieflussAufgabe.ts";
+import { lesen } from "./Energie.ts";
 import type { Answer } from "./EnergieflussAufgabe.ts";
 
 const props = defineProps<{
@@ -38,7 +39,7 @@ const auswahl = (a: string) => {
 };
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
-  const n = Number(text.value.trim().replace(",", "."));
+  const n = lesen(text.value);
   emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
 }
 function stellen(e: Event): void {

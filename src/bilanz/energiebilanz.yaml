@@ -59,7 +59,7 @@ blocks:
           frage: Ein Wagen rollt mit Reibung ins Tal. Der Zeiger zeigt sein Tempo am Fuß der Bahn. Rechne mit g = 10 N/kg.
         examples:
           accepted:
-            - { answer: 17.7, seed: 1 }
+            - { answer: 24, seed: 1 }
           rejected:
             - { answer: 0, seed: 1 }
       - type: generated

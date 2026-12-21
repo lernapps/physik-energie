@@ -33,6 +33,7 @@ Keine Übung der App ist mehr ohne die Seite lösbar, ohne dass der Bericht begr
 
 - Branch `runde-2` ab `origin/main` statt `increment/02-runde-2`: Auftrag des Orchestrators (gilt für alle acht Physik-Apps). Push nur mit `git push origin runde-2`.
 - Nachtrag des Orchestrators: Jede Falle lehrt die Seite vorher (fehlt der Gedanke, kommt ein kurzer Block auf die Seite, sonst fliegt die Falle raus); mehrere naive Löser je Generator, jeder einzeln ≥ 70 % falsch.
+- Kein `scope`: keine `open-task`, kein Material des Owners (wie Version 1).
 - Checkpoints gehen an die Orchestrator-Session, die für den Owner spricht; der Owner hat autonomes Arbeiten erteilt.
 - Seiten-IDs, URLs und Tutorregeln bleiben gleich. Übungs-IDs aus dem Issue bleiben, auch wenn sich Art und Inhalt der Übung ändern (der Laientest und das Issue nennen sie so). (guess)
 - Statische Übungen, die nur Alltagswissen prüfen, werden zu `generated`-Blöcken oder Komponenten-Aufgaben mit naivem Löser, wo die Seite eine Regel, eine Tabelle oder ein Bild liefert, das man braucht; sonst zu Fehleranalysen mit Material (Tabelle) aus der Seite. (guess)
@@ -168,10 +169,10 @@ Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`,
 - [x] (skipped: Branch runde-2 statt increment/02-runde-2 (Auftrag des Orchestrators), schon angelegt) `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
 - [x] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
-- [ ] Load skill `lernapps-explainer` and the content guide.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer` and the content guide.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [ ] Musterseite formen/lageenergie-bewegungsenergie: Bahn zeigt Wärme nur mit Reibung (Balken, Legende), Einführung von Bahn und BahnAufgabe mit Geschichte; Test; Laientest der Seite. Kein Sub-Agent (gemeinsame Komponente).
 - [ ] Kapitel 1 und 2: Einführung mit Geschichte für Energiefluss (energie-und-joule) und EnergieflussAufgabe (energieumwandlung); EnergieflussAufgabe kette: mehr Ketten, Eingang verdeckbar, Distraktoren aus der Kette, naiv-Test. Kein Sub-Agent.
