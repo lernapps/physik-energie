@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energieübertragung
+description: "Beschreiben, wie Energie durch Arbeit, Wärme, Strahlung oder elektrischen Strom von einem Körper auf einen anderen übergeht."
+competencies: [energieuebertragung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du nennen, auf welchem Weg Energie von einem Körper auf einen anderen kommt. Du kennst Umwandlungen: Dabei ändert sich die Form. Hier ändert sich der Körper.
+      - type: vue-component
+        id: herd-topf
+        component: Energiefluss
+        props:
+          name: Eine Herdplatte wandelt Strom in thermische Energie um und gibt sie an das Wasser im Topf ab
+          einheit: J
+          zelle: 1
+          kasten: [Herdplatte, Wasser im Topf]
+          ein: 6
+          nutz: [6, 6]
+          abwaerme: [0, 0]
+          eingangName: elektrisch
+          nutzNamen: [thermisch, thermisch]
+          schematisch: true
+        nojs: |
+          Ein Diagramm mit zwei Kästen. In die Herdplatte geht elektrische Energie. Die Herdplatte wandelt sie in thermische Energie um. Zwischen Herdplatte und Wasser im Topf steht der Pfeil thermisch. Aus dem Wasser im Topf kommt wieder der Pfeil thermisch. Die Form ändert sich im zweiten Kasten nicht, nur der Körper wechselt.
+  - type: section
+    id: erklaerung
+    title: Vier Wege der Übertragung
+    blocks:
+      - type: text
+        text: |
+          Im Bild wandelt die Herdplatte elektrische in thermische Energie um. Über dem Pfeil in den Topf steht dasselbe Wort wie über dem Pfeil, der aus dem Topf kommt: **thermisch**. Die Form ändert sich nicht, nur der Körper wechselt. Das nennt man **Übertragung**.
+          Energie kommt auf vier Wegen von einem Körper zum anderen. Bei **Arbeit** wirkt eine Kraft über eine Strecke, zum Beispiel beim Anschieben oder Hämmern. Bei **Wärme** geht thermische Energie von einem heißeren zu einem kälteren Körper. Bei **Strahlung** reist die Energie als Licht oder Wärmestrahlung durch die Luft oder den leeren Raum. Beim **elektrischen Strom** fließt sie durch ein Kabel.
+      - type: definition
+        term: Energieübertragung
+        explanation: Bei einer Übertragung geht Energie von einem Körper auf einen anderen über. Das geschieht durch Arbeit, Wärme, Strahlung oder elektrischen Strom.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Umwandlung: Die Form wechselt im Kasten. Übertragung: Die Energie wechselt den Körper. Meist geschieht beides nacheinander.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: weg-erkennen
+        given:
+          s: { pick: 1, from: { data: uebertragungen } }
+        task:
+          text: "{{s.text}} Auf welchem Weg geht hier Energie auf den anderen Körper über?"
+        answer:
+          value: "s.weg"
+          compare: { choice: ["Arbeit", "Wärme", "Strahlung", "elektrischer Strom"] }
+        hint: "Frage dich: Wirkt eine Kraft über eine Strecke? Berühren sich ein heißer und ein kalter Körper? Reist Licht durch die Luft? Fließt Strom durch ein Kabel?"
+        steps:
+          - "{{s.text}} Die Energie geht hier auf dem Weg „{{s.weg}}“ über."
+      - type: single-choice
+        id: billard
+        text: Beim Billard stößt eine rollende weiße Kugel eine ruhende rote an. Die rote rollt los, die weiße bleibt stehen. Was geschieht mit der Energie?
+        options:
+          - text: Bewegungsenergie geht durch Arbeit von der weißen auf die rote Kugel über.
+            correct: true
+            info: Beim Stoß wirkt eine Kraft über eine kleine Strecke. Die Form bleibt Bewegungsenergie, nur der Körper wechselt.
+          - text: Die Bewegungsenergie der weißen Kugel wird in Wärme umgewandelt.
+            correct: false
+            info: Ein wenig Wärme entsteht, aber die rote Kugel rollt mit fast der ganzen Energie davon. Hauptsächlich wechselt der Körper.
+          - text: Die rote Kugel erzeugt ihre Bewegungsenergie selbst.
+            correct: false
+            info: Ein Körper erzeugt keine Energie. Die rote Kugel bekommt sie von der weißen.
+          - text: Die Energie der weißen Kugel verschwindet beim Stoß.
+            correct: false
+            info: Energie verschwindet nicht.
+        explanation: Beim Stoß wechselt die Energie den Körper, die Form bleibt Bewegungsenergie.
+      - type: matching
+        id: weg-zuordnen
+        text: Ordne jedem Beispiel den Übertragungsweg zu.
+        pairs:
+          - left: Ein heißer Topfboden erhitzt das Wasser
+            right: Wärme
+          - left: Das Sonnenlicht wärmt das Auto
+            right: Strahlung
+          - left: Ein Mixer läuft am Kabel
+            right: elektrischer Strom
+          - left: Du schlägst einen Nagel ein
+            right: Arbeit
+        explanation: "Die vier Wege unterscheiden sich darin, was die Energie trägt: eine Kraft, einen Temperaturunterschied, Licht oder Strom."
+      - type: true-false
+        id: form-gleich
+        text: Bei einer Übertragung ändert sich immer die Energieform.
+        answer: false
+        explanation: Bei einer Übertragung wechselt der Körper. Die Form kann gleich bleiben, wie bei der Wärme von der Herdplatte zum Topf.

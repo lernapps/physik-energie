@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energie hat viele Formen
+summary: Du unterscheidest Energieformen, gibst Energie in Joule an und erkundest, wovon Lage- und Bewegungsenergie abhängen.
+pages: [energieformen, energie-und-joule, lageenergie-bewegungsenergie]

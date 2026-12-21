@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energiebilanz
+description: "Die Energiebilanz eines Vorgangs berechnen: Lageenergie, Bewegungsenergie und Wärme einer rutschenden Last."
+competencies: [energiebilanz]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du die Energien eines Vorgangs ausrechnen und gegeneinander aufrechnen. Du kennst die Formeln für Lage- und Bewegungsenergie und die Energieerhaltung.
+
+          Ein Kind rutscht von der Rutsche. Oben hat es Lageenergie, unten Bewegungsenergie. Da die Rutsche nicht reibungsfrei ist, wird ein Teil zu Wärme. Das Diagramm zeigt die Bilanz mit Zahlen in Joule. Prüfe: Stimmen hinein und heraus?
+      - type: vue-component
+        id: rutsche-diagramm
+        component: Energiefluss
+        props:
+          name: Ein Kind rutscht von einer 3 Meter hohen Rutsche, Lageenergie oben, Bewegungsenergie und Wärme unten
+          einheit: J
+          zelle: 120
+          kasten: [Rutsche]
+          ein: 10
+          nutz: [6]
+          abwaerme: [4]
+          eingangName: Lage
+          nutzNamen: [Bewegung]
+          zahlen: true
+        nojs: |
+          Ein Kind von 40 kg rutscht aus 3 m Höhe. Oben hat es 40 · 10 · 3 = 1200 J Lageenergie. Unten fährt es mit 6 m/s und hat ½ · 40 · 36 = 720 J Bewegungsenergie. Die übrigen 480 J sind Wärme. Im Diagramm geht der Pfeil Lage mit 1200 J hinein, heraus kommen Bewegung mit 720 J und Wärme mit 480 J.
+  - type: section
+    id: erklaerung
+    title: Bilanz aufstellen
+    blocks:
+      - type: text
+        text: |
+          Im Diagramm steht die Lageenergie oben, die Bewegungsenergie unten und die Wärme als Rest. Die **Energiebilanz** setzt die Energien gleich:
+      - type: formula
+        formula: 'E_{\text{Lage oben}} = E_{\text{Bew unten}} + E_{\text{Wärme}}'
+      - type: text
+        text: |
+          Du rechnest die beiden Energien aus, die du kennst, und löst nach der dritten auf. Beispiel: 40 kg, 3 m hoch, unten 6 m/s. $E_{\text{Lage}} = 40 \cdot 10 \cdot 3 = 1200\ \text{J}$, $E_{\text{Bew}} = \frac{1}{2} \cdot 40 \cdot 6^2 = 720\ \text{J}$. Die Wärme ist $1200 - 720 = 480\ \text{J}$.
+          Wärme ist immer größer als null, wenn gerieben wird. Käme eine negative Wärme heraus, hast du dich verrechnet: Unten kann nicht mehr Bewegungsenergie sein als oben Lageenergie.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Erst Lage- und Bewegungsenergie einzeln ausrechnen, dann die Wärme als Rest. Das Tempo steht in der Bewegungsenergie im Quadrat und mit dem Faktor ½.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: waerme-am-fuss
+        component: BahnAufgabe
+        props:
+          art: waerme
+          frage: Ein Wagen rollt mit Reibung ins Tal. Der Zeiger zeigt sein Tempo am Fuß der Bahn. Rechne mit g = 10 N/kg.
+        examples:
+          accepted:
+            - { answer: 17.7, seed: 1 }
+          rejected:
+            - { answer: 0, seed: 1 }
+      - type: generated
+        id: rutsche-waerme
+        given:
+          m: { oneOf: [30, 40, 50, 60] }
+          h: { oneOf: [2, 3, 4] }
+          v: { int: [3, 7], step: 1 }
+        where: ["v * v <= 14 * h", "v * v >= 6 * h"]
+        task:
+          text: "Ein Kind von {{m}} kg rutscht aus {{h}} m Höhe und kommt unten mit {{v}} m/s an. Wie viel Energie wird dabei zu Wärme, in J?"
+        answer: { value: "m * 10 * h - m * v * v / 2", compare: { number: { decimals: 0, unit: "J" } } }
+        mistakes:
+          - value: "m * 10 * h - m * v / 2"
+            message: Das Tempo steht in der Bewegungsenergie im Quadrat. Rechne v mal v.
+          - value: "m * 10 * h - m * v * v"
+            message: Der Faktor ½ fehlt in der Bewegungsenergie.
+          - value: "m * h - m * v * v / 2"
+            message: Bei der Lageenergie fehlt der Ortsfaktor g = 10 N/kg.
+        hint: "Wärme = Lageenergie oben minus Bewegungsenergie unten."
+        steps:
+          - "$E_{\\text{Lage}} = {{m}} \\cdot 10 \\cdot {{h}}\\ \\text{J}$, $E_{\\text{Bew}} = \\frac{1}{2} \\cdot {{m}} \\cdot {{v}}^2\\ \\text{J}$. Der Rest ist die Wärme: {{answer}} J."
+      - type: vue-component
+        id: bilanz-pfeil
+        component: EnergieflussAufgabe
+        props:
+          art: bilanz
+          frage: In diesem Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt.
+        examples:
+          accepted:
+            - { answer: 2, seed: 1 }
+          rejected:
+            - { answer: 0, seed: 1 }
+      - type: single-choice
+        id: bilanz-fehler
+        text: "Jonas rechnet für den Wagen aus 5 m Höhe, der unten 8 m/s hat: Wärme = Lageenergie plus Bewegungsenergie. Was ist falsch an seiner Bilanz?"
+        options:
+          - text: Die Wärme ist der Rest, also Lageenergie minus Bewegungsenergie.
+            correct: true
+            info: Oben ist nur Lageenergie. Unten teilt sie sich in Bewegungsenergie und Wärme. Was nicht Bewegung ist, ist Wärme.
+          - text: Die Wärme darf man gar nicht ausrechnen, weil sie nicht messbar ist.
+            correct: false
+            info: Man kann sie aus der Bilanz ausrechnen, ohne sie zu messen.
+          - text: Er hätte die Bewegungsenergie mit dem Quadrat der Höhe rechnen müssen.
+            correct: false
+            info: Das Quadrat gehört zum Tempo in der Bewegungsenergie, nicht zur Höhe.
+          - text: Es ist alles richtig, denn die Wärme kommt zur Bewegungsenergie dazu.
+            correct: false
+            info: Wärme und Bewegung teilen sich dieselbe Energie. Sie kommen nicht noch dazu.
+        explanation: Lage oben gleich Bewegung unten plus Wärme, also Wärme gleich Lage minus Bewegung.
+      - type: true-false
+        id: bilanz-negativ
+        text: Rechnet jemand eine Wärme von minus 50 J aus, dann hat der Vorgang Energie erzeugt.
+        answer: false
+        explanation: Eine negative Wärme zeigt einen Rechenfehler. Unten kann nicht mehr Bewegungsenergie sein als oben Lageenergie, wenn gerieben wird.

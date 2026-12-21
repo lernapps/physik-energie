@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+format: 2
+strand: physik/energie
+title: Energie wandeln und nutzen
+intro: |
+  Wohin geht die Energie, wenn eine Lampe leuchtet, ein Wagen bremst oder ein Kraftwerk Strom liefert? Ein **Energieflussdiagramm** zeigt es:
+  Kästen für Geräte, Pfeile für die Energie. Die **Breite** eines Pfeils sagt, wie viel Energie fließt. Du siehst, wie die Energie
+  sich wandelt, wie viel davon nützlich bleibt und wie man damit Geräte und eine Energieversorgung beurteilt. Du sagst vorher, was
+  passiert, und siehst nach, ob es stimmt.
+languages: [de]
+chapters: [formen, wandlung, waerme, bilanz, leistung, versorgung]

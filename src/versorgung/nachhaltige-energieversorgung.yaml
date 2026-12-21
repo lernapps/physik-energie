@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Nachhaltige Energieversorgung
+description: "Möglichkeiten einer nachhaltigen Energieversorgung nach offenen Kriterien vergleichen und bewerten."
+competencies: [nachhaltige-energieversorgung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du eine Energieversorgung nach Kriterien vergleichen und dein Urteil begründen. Du kennst Quellen, Speicher und Kraftwerke.
+
+          Eine Gemeinde plant ihre Versorgung. Stelle Windräder, Solaranlagen und Speicher ein. Die Tabelle zeigt, was der Mix an diesem Tag bringt, ohne Punkte. Würfle auch andere Tage. Beobachte: Was ein Kriterium verbessert, verschlechtert oft ein anderes.
+      - type: vue-component
+        id: gemeinde-planen
+        component: GemeindeMix
+        props:
+          name: Eine Gemeinde plant ihre Energieversorgung mit Wind, Sonne und Speicher, die Kriterien stehen in einer Tabelle
+          tag: 3
+          wind: 2
+          solar: 10
+          speicher: 20
+          stellbar: true
+          tabelle: true
+          tagWechseln: true
+        nojs: |
+          Ein Balkenbild mit 24 Stunden und eine Tabelle. Die Gemeinde stellt Windräder, Solaranlagen und einen Speicher ein. Die Tabelle nennt für den gewürfelten Tag den Zukauf aus dem Netz in MWh, den selbst gedeckten Bedarf in Prozent, den weggeworfenen Strom in MWh, das CO2 in Tonnen und die Fläche in Hektar. Mehr Windräder und Solaranlagen verbessern den Zukauf und das CO2, brauchen aber mehr Fläche. Ein größerer Speicher senkt den Zukauf, wenn Strom überschüssig ist. An windstillen, bedeckten Tagen reicht auch der größte Mix nicht.
+  - type: section
+    id: erklaerung
+    title: Kriterien offenlegen
+    blocks:
+      - type: text
+        text: |
+          Eine Versorgung ist **nachhaltig**, wenn sie die Bedürfnisse von heute deckt, ohne künftigen Generationen die Grundlagen zu nehmen. Was das konkret heißt, hängt von **Kriterien** ab. Die Tabelle unter dem Bild zeigt vier: die **Verfügbarkeit** (liefert die Anlage, wenn man den Strom braucht: Zukauf aus dem Netz und selbst gedeckter Bedarf), das **CO2** (wie stark belastet es das Klima), die **Fläche** und der **Speicherbedarf** (wie viel Strom weggeworfen wird, weil kein Platz im Speicher ist). **Weggeworfen** heißt: weder gebraucht noch gespeichert. Auch Kosten spielen eine Rolle, die diese Tabelle nicht zeigt.
+          Die Kriterien widersprechen sich oft. Ein Mix mit sehr wenig CO2 kann viel Fläche brauchen oder viel Speicher. Es gibt darum **nicht den einen besten Mix**. Verschiedene Gemeinden, die verschiedene Kriterien wichtig finden, kommen zu verschiedenen, vertretbaren Ergebnissen. Ein Urteil ist gut, wenn es sagt, welche Kriterien es zugrunde legt, und Zahlen nennt. Die Zahlen sind gerundete Modellwerte, kein Fahrplan: ein Windrad mit 3 MW, Netzstrom mit 0,4 t CO2 je MWh (Umweltbundesamt), 0,5 ha je Windrad, 1,2 ha je MW Solar, ein Speicher mit 0,9 beim Laden und beim Entladen. Das Modell kennt nur Wind, Sonne, Speicher und das Netz.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Nenne zuerst die Kriterien, dann das Urteil. Sage dazu, was du dafür in Kauf nimmst. Wie Kernenergie zu beurteilen ist, behandelt diese App nicht.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: ziele-erfuellen
+        component: MixAufgabe
+        props:
+          art: kriterium
+          frage: Eine Gemeinde nennt ihre Ziele. Stelle Wind, Sonne und Speicher so ein, dass alle Ziele gelten. Mehrere Mixe können richtig sein.
+        examples:
+          accepted:
+            - { answer: "3,0,0", seed: 1 }
+          rejected:
+            - { answer: "0,0,0", seed: 1 }
+      - type: multiple-choice
+        id: ziele-gegensatz
+        text: Welche Ziele einer Gemeinde stehen häufig in einem Spannungsverhältnis? Wähle alle zutreffenden Paare.
+        options:
+          - text: Möglichst wenig Fläche und möglichst wenig Zukauf aus dem Netz.
+            correct: true
+            info: Weniger Zukauf braucht meist mehr Anlagen, und die brauchen Fläche.
+          - text: Möglichst wenig Strom wegwerfen und möglichst kleine Speicher.
+            correct: true
+            info: Überschüssigen Strom hebt man im Speicher auf. Ein kleiner Speicher läuft schneller voll, dann geht Strom verloren.
+          - text: Möglichst wenig CO2 und möglichst wenig Zukauf aus dem Netz.
+            correct: false
+            info: Der Netzstrom macht CO2. Weniger Zukauf bedeutet meist auch weniger CO2, die Ziele ziehen am gleichen Strang.
+          - text: Möglichst viel Strom selbst decken und möglichst wenig Strom wegwerfen.
+            correct: false
+            info: Beide Ziele verlangen ähnliches, nämlich passende Anlagen und genug Speicher. Sie ziehen am gleichen Strang.
+        explanation: Ziele, die um dieselbe Ressource konkurrieren, stehen im Spannungsverhältnis, etwa Fläche, Speicher und Anlagen.
+      - type: single-choice
+        id: urteil-begruenden
+        text: Zwei Schülerinnen bewerten denselben Mix. Mia sagt, er sei „gut“, weil er fast keinen Strom zukauft. Lena sagt, er sei „schlecht“, weil er viel Fläche braucht. Was stimmt?
+        options:
+          - text: Beide können recht haben, denn sie legen verschiedene Kriterien zugrunde.
+            correct: true
+            info: Ein Urteil hängt von den Kriterien ab. Gut ist, wenn man sie nennt und sagt, was man dafür in Kauf nimmt.
+          - text: Mia hat recht, denn der Zukauf ist das einzige Kriterium, das zählt.
+            correct: false
+            info: Kein Kriterium gilt für alle. Fläche, CO2 und Kosten sind ebenso berechtigt.
+          - text: Lena hat recht, denn Fläche ist wichtiger als alles andere.
+            correct: false
+            info: Auch hier wird ein Kriterium über die anderen gestellt, ohne es zu begründen.
+          - text: Beide irren sich, denn man kann einen Mix nicht beurteilen.
+            correct: false
+            info: Man kann ihn beurteilen, wenn man die Kriterien offenlegt.
+        explanation: Verschiedene Kriterien führen zu verschiedenen Urteilen. Ein gutes Urteil sagt, welche es nutzt.
+      - type: true-false
+        id: bester-mix
+        text: Es gibt immer einen Mix, der bei jedem Kriterium zugleich der beste ist.
+        answer: false
+        explanation: Die Kriterien widersprechen sich. Was bei CO2 am besten ist, kann bei der Fläche oder beim Speicher schlechter sein.

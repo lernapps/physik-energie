@@ -1,0 +1,17 @@
+# Geräte mit zwei nützlichen Ausgängen außer der Wärme (für die Bilanz auf der Seite energieerhaltung); gerundete Beispielwerte
+- name: Eine Pumpe
+  eingang: elektrische Energie
+  erster: Lageenergie des Wassers
+  zweiter: Bewegungsenergie des Wassers
+- name: Ein Aufzug
+  eingang: elektrische Energie
+  erster: Lageenergie der Kabine
+  zweiter: Bewegungsenergie der Kabine
+- name: Ein Baukran
+  eingang: elektrische Energie
+  erster: Lageenergie der Last
+  zweiter: Bewegungsenergie der Last
+- name: Eine Seilbahn
+  eingang: elektrische Energie
+  erster: Lageenergie der Gondel
+  zweiter: Bewegungsenergie der Gondel

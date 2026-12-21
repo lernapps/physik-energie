@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Lage- und Bewegungsenergie
+description: "Erklären, wovon Lageenergie und Bewegungsenergie abhängen: an einem Wagen auf einer Bahn."
+competencies: [lageenergie-bewegungsenergie]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wovon Lageenergie und Bewegungsenergie abhängen. Du kennst die Energieformen und das Joule.
+
+          Ein Wagen steht auf einer Bahn oben und rollt ohne Reibung ins Tal. Du siehst drei Dinge. An der Skala links liest du die Höhe ab. Der Balken unten zeigt, wie sich die Energie des Wagens aufteilt: in Lageenergie und Bewegungsenergie. Er zeigt nur Anteile, darum bleibt er immer gleich lang. Wie viel Energie der Wagen insgesamt hat, steht unter dem Bild in kJ. Der Tacho zeigt das Tempo in m/s mit einem Zeiger. Mit den Reglern änderst du die Starthöhe und die Masse. „Los“ lässt den Wagen in Echtzeit fahren und das Ende bleibt stehen. Sage vorher: Was ändert sich unten am Tacho, wenn du die Masse verdoppelst, und was an der Energie unter dem Bild? Probiere es dann aus.
+      - type: vue-component
+        id: wagen-ausprobieren
+        component: Bahn
+        props:
+          name: Ein Wagen rollt ohne Reibung ins Tal, mit Skala, Energiebalken und Tacho
+          form: tal
+          hoehe: 10
+          masse: 400
+          reibung: 0
+          stellbar: [hoehe, masse]
+          zeigen: [balken, tacho, angaben]
+          energieZeigen: true
+          hoeheMax: 21
+          dauer: 8
+        nojs: |
+          Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho 14 m/s. Aus 20 m Höhe wären es 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe.
+  - type: section
+    id: erklaerung
+    title: Wovon die beiden Energien abhängen
+    blocks:
+      - type: text
+        text: |
+          Oben hat der Wagen **Lageenergie**. Sie ist größer, wenn der Wagen **höher** startet und wenn er **schwerer** ist, und zwar im gleichen Verhältnis: Doppelte Masse heißt doppelte Energie, doppelte Höhe ebenfalls. Beim Rollen wird sie zu **Bewegungsenergie**. Der Balken zeigt es: Das Stück Lage schrumpft, das Stück Bewegung wächst. Zusammen bleiben sie gleich lang.
+          Bewegungsenergie hängt von der **Masse** und vom **Tempo** ab. Wer schneller ist, hat viel mehr Bewegungsenergie, nicht nur ein bisschen mehr.
+          Du hast es am Tacho gesehen: Das Tempo unten hängt hier **nur von der Starthöhe** ab, nicht von der Masse. Ein schwerer Wagen hat zwar mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen. Beides hebt sich auf.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Lageenergie: größer mit Masse und Höhe. Bewegungsenergie: größer mit Masse und Tempo. Ohne Reibung hängt das Tempo unten nur von der Starthöhe ab.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: wagen-vergleichen
+        component: BahnAufgabe
+        props:
+          art: masse
+          frage: Zwei Wagen rollen ohne Reibung aus der Ruhe von verschiedenen Starthöhen ins Tal. Masse und Starthöhe stehen an den Bahnen.
+        examples:
+          accepted:
+            - { answer: gleich, seed: 1 }
+            - { answer: B, seed: 2 }
+          rejected:
+            - { answer: A, seed: 1 }
+            - { answer: gleich, seed: 2 }
+      - type: single-choice
+        id: lageenergie-abhaengig
+        text: Von welchen Größen hängt die Lageenergie eines Körpers ab?
+        options:
+          - text: Von seiner Masse und seiner Höhe.
+            correct: true
+            info: Je schwerer und je höher ein Körper liegt, desto mehr Lageenergie hat er.
+          - text: Von seiner Masse und seinem Tempo.
+            correct: false
+            info: Das gilt für die Bewegungsenergie. Die Lageenergie hängt vom Ort ab, nicht vom Tempo.
+          - text: Nur von seiner Höhe, die Masse spielt keine Rolle.
+            correct: false
+            info: Ein schwerer Körper in gleicher Höhe hat mehr Lageenergie als ein leichter.
+          - text: Von seiner Temperatur und seiner Farbe.
+            correct: false
+            info: Temperatur gehört zur thermischen Energie. Die Farbe hat mit Energie nichts zu tun.
+        explanation: Lageenergie wächst mit Masse und Höhe.
+      - type: multiple-choice
+        id: beim-rollen
+        text: Ein Wagen rollt ohne Reibung von oben nach unten. Was stimmt?
+        options:
+          - text: Die Lageenergie nimmt ab und die Bewegungsenergie nimmt zu.
+            correct: true
+            info: Die Energie wechselt die Form. Der Balken zeigt, wie sich das Stück Lage in das Stück Bewegung verwandelt.
+          - text: Die Summe aus Lage- und Bewegungsenergie bleibt gleich.
+            correct: true
+            info: Ohne Reibung geht keine Energie in Wärme. Der Balken bleibt gleich lang.
+          - text: Ein schwererer Wagen ist unten schneller.
+            correct: false
+            info: Ein schwererer Wagen hat mehr Lageenergie, muss aber mehr Masse beschleunigen. Das Tempo unten ist gleich.
+          - text: Die Bewegungsenergie ist unten null, weil der Wagen unten ankommt.
+            correct: false
+            info: Unten ist der Wagen am schnellsten, seine Bewegungsenergie ist am größten.
+        explanation: Lage wird zu Bewegung, die Summe bleibt gleich, und das Tempo unten hängt nicht von der Masse ab.
+      - type: true-false
+        id: doppelt-so-schnell
+        text: Ein Wagen, der doppelt so schnell fährt, hat genau doppelt so viel Bewegungsenergie.
+        answer: false
+        explanation: Bewegungsenergie wächst stärker als das Tempo. Bei doppeltem Tempo hat der Wagen mehr als doppelt so viel Bewegungsenergie. Wie viel mehr, rechnest du in Kapitel 4.

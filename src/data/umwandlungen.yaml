@@ -1,0 +1,14 @@
+# Geräte und Vorgänge mit der Energieform davor (ein) und danach (aus), für die Seite energieumwandlung
+- { name: "Ein Elektromotor", ein: elektrische Energie, aus: Bewegungsenergie }
+- { name: "Ein Fahrraddynamo", ein: Bewegungsenergie, aus: elektrische Energie }
+- { name: "Eine Solarzelle", ein: Strahlungsenergie, aus: elektrische Energie }
+- { name: "Eine Glühlampe", ein: elektrische Energie, aus: Strahlungsenergie }
+- { name: "Ein Wasserkocher", ein: elektrische Energie, aus: thermische Energie }
+- { name: "Ein Akku beim Laden", ein: elektrische Energie, aus: chemische Energie }
+- { name: "Ein Holzofen", ein: chemische Energie, aus: thermische Energie }
+- { name: "Eine Wasserturbine am Stausee", ein: Lageenergie, aus: Bewegungsenergie }
+- { name: "Eine Autobremse", ein: Bewegungsenergie, aus: thermische Energie }
+- { name: "Ein Lautsprecher", ein: elektrische Energie, aus: Bewegungsenergie }
+- { name: "Eine Batterie in der Taschenlampe", ein: chemische Energie, aus: elektrische Energie }
+- { name: "Ein grünes Blatt in der Sonne", ein: Strahlungsenergie, aus: chemische Energie }
+- { name: "Eine Pumpe, die Wasser in einen hohen Tank hebt", ein: elektrische Energie, aus: Lageenergie }

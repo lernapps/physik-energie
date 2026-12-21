@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Energieformen
+description: "Bewegungs-, Lage-, thermische, elektrische, Strahlungs- und chemische Energie unterscheiden, an Alltagsszenen."
+competencies: [energieformen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du sagen, in welcher Form die Energie in einer Szene steckt, und Beispiele nennen. Du kennst Energie aus dem Alltag: Ein Auto „braucht“ Benzin, eine Lampe „braucht“ Strom.
+      - type: figure
+        image: images/energieformen.svg
+        alt: Sechs Kästen mit je einer Energieform und zwei Beispielen. Bewegungsenergie, Lageenergie, thermische Energie, elektrische Energie, Strahlungsenergie, chemische Energie.
+        caption: Die sechs Karten nennen die Energieformen dieser App und für jede ein Merkmal. Später stehen die Formen als Wörter an den Pfeilen deiner Diagramme.
+        source: eigene Zeichnung
+        licence: CC0-1.0
+  - type: section
+    id: erklaerung
+    title: Woran man die Formen erkennt
+    blocks:
+      - type: text
+        text: |
+          Jede Karte hat ein Merkmal: Bewegt sich ein Körper, hat er **Bewegungsenergie**. Liegt er hoch und könnte fallen, hat er **Lageenergie**, auch wenn er ruht. Ein heißer Körper hat **thermische Energie**, denn seine winzigen Teilchen sausen schnell umher. Fließt Strom, trägt er **elektrische Energie**. Licht ist **Strahlungsenergie**. In Kohle, Benzin, Batterien und Nahrung steckt **chemische Energie**: Sie wird frei, wenn die Stoffe verbrennen oder reagieren.
+      - type: definition
+        term: Energieform
+        explanation: Die Art, in der Energie in einem Körper oder Vorgang steckt, zum Beispiel als Bewegung, als Höhe oder als Wärme. Dieselbe Energie kann die Form wechseln.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Kälte ist keine Energieform. Ein kalter Körper hat weniger thermische Energie als derselbe Körper warm. Und Strom ist nichts, was in der Batterie liegt: Die Batterie speichert chemische Energie, die erst im Stromkreis zu elektrischer Energie wird.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: form-erkennen
+        given:
+          s: { pick: 1, from: { data: formen-szenen } }
+        task:
+          text: "{{s.text}} In welcher Form steckt hier die Energie hauptsächlich?"
+        answer:
+          value: "s.form"
+          compare:
+            {
+              choice:
+                [
+                  "Bewegungsenergie",
+                  "Lageenergie",
+                  "thermische Energie",
+                  "elektrische Energie",
+                  "Strahlungsenergie",
+                  "chemische Energie",
+                ],
+            }
+        hint: "Frage dich: Bewegt sich etwas? Liegt etwas hoch? Ist etwas heiß? Fließt Strom? Ist es Licht? Oder ist es ein Stoff, der reagieren kann?"
+        steps:
+          - "{{s.text}} Die Energie steckt hier in der Form „{{s.form}}“."
+      - type: multiple-choice
+        id: ruhe-und-batterie
+        text: Welche Aussagen stimmen?
+        options:
+          - text: Ein Ball auf dem Regal hat Lageenergie, obwohl er ruht.
+            correct: true
+            info: Lageenergie hängt von der Höhe ab, nicht davon, ob sich der Körper bewegt.
+          - text: Eine volle Batterie hat Strom, den sie in sich trägt.
+            correct: false
+            info: In der Batterie steckt chemische Energie. Strom fließt erst, wenn der Stromkreis geschlossen ist.
+          - text: Das Licht einer Lampe ist Strahlungsenergie.
+            correct: true
+            info: Licht ist eine Strahlung, die Energie trägt.
+          - text: Ein Körper ohne Bewegung hat keine Energie.
+            correct: false
+            info: Ein ruhender Körper kann Lageenergie, thermische oder chemische Energie haben.
+        explanation: Energie steckt auch in ruhenden Körpern, nur in einer anderen Form als der Bewegung.
+      - type: matching
+        id: form-zuordnen
+        text: Ordne jede Szene der Form zu, die in ihr überwiegt.
+        pairs:
+          - left: Ein heißer Tee in der Tasse
+            right: thermische Energie
+          - left: Ein Schokoriegel im Ranzen
+            right: chemische Energie
+          - left: Der Blitz am Himmel
+            right: elektrische Energie
+          - left: Ein Sprungbrett-Springer ganz oben
+            right: Lageenergie
+        distractors:
+          - Bewegungsenergie
+        explanation: Jede Form hat ihr Merkmal. Hitze bedeutet thermisch, ein Stoff, der reagieren kann, chemisch, Strom im Kabel oder Blitz elektrisch, Höhe Lage.
+      - type: single-choice
+        id: kerze
+        text: Eine Kerze brennt. Welche zwei Energieformen kommen aus ihr heraus?
+        options:
+          - text: Strahlungsenergie des Lichts und thermische Energie.
+            correct: true
+            info: Die Flamme leuchtet und ist heiß. Beides geht aus der chemischen Energie des Wachses hervor.
+          - text: Elektrische Energie und Bewegungsenergie.
+            correct: false
+            info: In einer Kerze fließt kein Strom, und die Flamme bewegt kein Rad.
+          - text: Lageenergie und chemische Energie.
+            correct: false
+            info: Chemische Energie steckt im Wachs und geht hinein, nicht heraus. Die Kerze liegt auch nicht höher.
+          - text: Nur Licht, denn die Wärme zählt nicht als Energieform.
+            correct: false
+            info: Thermische Energie ist eine Energieform und zählt mit.
+        explanation: Aus der chemischen Energie des Wachses entstehen Licht und Wärme.
+      - type: true-false
+        id: kaelte
+        text: Eine Gefriertruhe gibt Kälte ab.
+        answer: false
+        explanation: Kälte ist keine Energieform, die man abgeben kann. Die Truhe nimmt thermische Energie aus den Waren auf und gibt sie an den Raum ab, die Waren werden kälter.

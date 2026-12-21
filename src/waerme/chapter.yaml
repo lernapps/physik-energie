@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wärme, wo die Energie bleibt
+summary: Du misst Temperaturen, unterscheidest Temperatur und thermische Energie, nennst die Wege der Wärme und verstehst, warum Energie entwertet wird.
+pages: [temperatur, thermische-energie, waermetransport, energieentwertung]

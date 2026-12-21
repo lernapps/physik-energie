@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Leistung
+description: "Leistung als Energie pro Zeit erklären und mit der Einheit Watt angeben."
+competencies: [leistung]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, was die Angabe „60 W“ auf einer Lampe bedeutet. Du kennst Energie und das Joule.
+
+          Eine Glühlampe wandelt jede Sekunde dieselbe Energie um. Im Diagramm steht an jedem Pfeil, wie viel Energie in jeder Sekunde durch ihn fließt: Der Pfeil trägt also **Joule pro Sekunde**.
+      - type: vue-component
+        id: lampe-watt
+        component: Energiefluss
+        props:
+          name: Eine 60-Watt-Glühlampe, an den Pfeilen steht die Leistung in Watt
+          einheit: W
+          zelle: 4
+          kasten: [Glühlampe]
+          ein: 15
+          nutz: [1]
+          abwaerme: [14]
+          eingangName: elektrisch
+          nutzNamen: [Licht]
+          zahlen: true
+        nojs: |
+          Ein Energieflussdiagramm einer Glühlampe. Hinein gehen 60 Watt elektrische Leistung, das sind 60 Joule in jeder Sekunde. Heraus kommen 4 Watt als Licht und 56 Watt als Wärme. Ein Kästchen im Pfeil sind 4 Watt.
+  - type: section
+    id: erklaerung
+    title: Joule pro Sekunde
+    blocks:
+      - type: text
+        text: |
+          Die **Leistung** sagt, wie viel Energie ein Gerät in jeder Sekunde umwandelt. Ihre Einheit ist das **Watt** (W): 1 Watt ist 1 Joule pro Sekunde. Eine Lampe mit 60 W wandelt in einer Sekunde 60 J um, in zehn Sekunden 600 J.
+          Leistung ist also nicht die Energie selbst. Ein Gerät mit großer Leistung wandelt schnell viel Energie um, kann aber nach wenigen Sekunden wieder aus sein. Ein Gerät mit kleiner Leistung braucht länger für dieselbe Energie. Tausend Watt sind ein Kilowatt (kW), eine Million Watt ein Megawatt (MW).
+      - type: formula
+        formula: 'P = \frac{E}{t}'
+      - type: table
+        caption: Typische Leistungen, gerundet
+        header: [Gerät, Leistung]
+        rows:
+          - ["Taschenlampe (LED)", "1 W"]
+          - ["Glühlampe", "60 W"]
+          - ["Föhn", "1800 W"]
+          - ["Kraftwerksblock", "800 MW"]
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Watt sind Joule pro Sekunde. Wie viel Energie ein Gerät insgesamt umwandelt, hängt von Leistung und Zeit ab.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: pfeil-watt
+        given:
+          P: { int: [20, 200], step: 10 }
+          t: { int: [3, 12], step: 1 }
+        task:
+          text: "Ein Pfeil im Energieflussdiagramm trägt {{P}} W. Wie viel Energie fließt in {{t}} s durch ihn, in J?"
+        answer: { value: "P * t", compare: { number: { decimals: 0, unit: "J" } } }
+        mistakes:
+          - value: "P"
+            message: Watt sind Joule pro Sekunde. Du hast die Zeit nicht beachtet.
+          - value: "P / t"
+            message: Die Energie wächst mit der Zeit. Teile nicht durch t, sondern multipliziere.
+        hint: "Watt sind Joule in jeder Sekunde. Wie viele Sekunden laufen?"
+        steps:
+          - "{{P}} W sind {{P}} J in jeder Sekunde. In {{t}} s sind das {{P}} · {{t}} J = {{answer}} J."
+      - type: single-choice
+        id: watt-bedeutung
+        text: Auf einem Wasserkocher steht 2000 W. Was bedeutet das?
+        options:
+          - text: Er wandelt in jeder Sekunde 2000 J um.
+            correct: true
+            info: Watt sind Joule pro Sekunde. Das ist seine Leistung, solange er läuft.
+          - text: Er braucht für eine Füllung insgesamt 2000 J.
+            correct: false
+            info: Das wäre eine Energie. Wie lange er läuft, steht nicht in der Leistung.
+          - text: Er wird nach 2000 s abgeschaltet.
+            correct: false
+            info: Watt ist keine Zeitangabe.
+          - text: Er hat eine Temperatur von 2000 Grad.
+            correct: false
+            info: Die Temperatur misst man in Grad Celsius, nicht in Watt.
+        explanation: 2000 W bedeuten 2000 Joule in jeder Sekunde. Die Gesamtenergie hängt davon ab, wie lange das Gerät läuft.
+      - type: matching
+        id: watt-zuordnen
+        text: Ordne jedem Gerät seine ungefähre Leistung zu.
+        pairs:
+          - left: Eine LED-Taschenlampe
+            right: 1 W
+          - left: Eine Glühlampe
+            right: 60 W
+          - left: Ein Föhn
+            right: 1800 W
+          - left: Ein Kraftwerksblock
+            right: 800 MW
+        explanation: Kleine Lichter haben wenige Watt, Heizgeräte tausende, ein Kraftwerk Millionen.
+      - type: ordering
+        id: leistungen-ordnen
+        text: Ordne nach der Energie, die in 10 Sekunden umgewandelt wird, von der kleinsten zur größten.
+        items:
+          - Eine LED-Taschenlampe mit 1 W
+          - Eine Glühlampe mit 60 W
+          - Ein Staubsauger mit 700 W
+          - Ein Föhn mit 1800 W
+        explanation: In 10 s sind es 10 J, 600 J, 7000 J und 18 000 J. Bei gleicher Zeit gewinnt die größte Leistung.
+      - type: true-false
+        id: watt-insgesamt
+        text: Ein Gerät mit mehr Watt hat nach einer Stunde immer mehr Energie umgewandelt als ein Gerät mit weniger Watt, das drei Stunden lief.
+        answer: false
+        explanation: Die Energie ist Leistung mal Zeit. Wer weniger Watt hat, aber länger läuft, kann insgesamt mehr umwandeln.

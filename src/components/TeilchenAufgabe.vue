@@ -1,0 +1,112 @@
+<script setup lang="ts">
+// Aufgaben am Teilchenfenster und am Thermometer. Die Logik steht in TeilchenAufgabe.ts. Die Komponente ist nur die
+// Eingabe der Aufgabe: sie zeigt das Bild und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“
+// kommen vom Explainer. Nach „Prüfen“ schieben sich bei „ausgleich“ die Fenster zusammen, in Echtzeit.
+import { computed, ref, watch } from "vue";
+import Teilchenfenster from "./Teilchenfenster.vue";
+import { generate } from "./TeilchenAufgabe.ts";
+import type { Answer } from "./TeilchenAufgabe.ts";
+
+const props = defineProps<{
+  /** Die Art der Aufgabe. */
+  art: "ablesen" | "vergleich" | "ausgleich";
+  /** Die Frage über dem Bild. */
+  frage: string;
+  /** Die Nummer der Aufgabe, die der Explainer gibt. */
+  seed: number;
+  /** Ob der Explainer die Antwort geprüft hat. */
+  checked: boolean;
+}>();
+const emit = defineEmits<{ answer: [Answer | undefined] }>();
+
+const task = computed(() => generate(props.seed, props));
+const wahl = ref<Answer | undefined>(undefined);
+const text = ref("");
+const abspielen = ref(0);
+watch(
+  () => props.seed,
+  () => {
+    wahl.value = undefined;
+    text.value = "";
+  },
+);
+watch(
+  () => props.checked,
+  (ja) => {
+    if (ja) abspielen.value += 1;
+  },
+);
+const auswahl = (a: string) => {
+  wahl.value = a;
+  emit("answer", a);
+};
+function eingabe(e: Event): void {
+  text.value = (e.target as HTMLInputElement).value;
+  const n = Number(text.value.trim().replace(",", "."));
+  emit("answer", text.value.trim() === "" || Number.isNaN(n) ? undefined : n);
+}
+</script>
+
+<template>
+  <div class="teilchen-aufgabe">
+    <p>{{ frage }}</p>
+    <Teilchenfenster
+      :name="task.bild.name"
+      :modus="task.bild.modus"
+      :n-a="task.bild.nA"
+      :t-a="task.bild.tA"
+      :n-b="task.bild.nB"
+      :t-b="task.bild.tB"
+      :titel-a="task.bild.titelA"
+      :titel-b="task.bild.titelB"
+      :bereich-min="task.bild.bereichMin"
+      :bereich-max="task.bild.bereichMax"
+      :abspielen="abspielen"
+      :ohne-knopf="true"
+    />
+    <p class="frage2">{{ task.frage }}</p>
+    <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
+      <legend>Deine Antwort</legend>
+      <label v-for="o in task.optionen" :key="o.wert">
+        <input type="radio" name="teilchen-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
+        <span>{{ o.text }}</span>
+      </label>
+    </fieldset>
+    <label v-else class="zahl">
+      <span>Deine Antwort in {{ task.einheit }}</span>
+      <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />
+    </label>
+  </div>
+</template>
+
+<style scoped>
+.teilchen-aufgabe {
+  display: grid;
+  gap: 0.75rem;
+}
+.frage2 {
+  margin: 0;
+  font-weight: 700;
+}
+.zahl {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 16rem;
+}
+.zahl input {
+  min-height: 2.75rem;
+}
+.wahl {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+}
+.wahl label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+</style>

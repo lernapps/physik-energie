@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Leistung berechnen
+description: "Leistung, Energie oder Zeit aus den anderen beiden Größen berechnen: P = E : t."
+competencies: [leistung-berechnen]
+blocks:
+  - type: section
+    id: einstieg
+    title: Einstieg
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du aus zwei der drei Größen Leistung, Energie und Zeit die dritte ausrechnen. Du weißt, dass 1 W gleich 1 J in jeder Sekunde ist.
+
+          Ein Kran hebt eine Last. Um ihre Leistung zu finden, brauchst du die Lageenergie und die Zeit, die er dafür braucht. Du kannst jede der drei Größen aus den anderen berechnen.
+  - type: section
+    id: erklaerung
+    title: Drei Formeln
+    blocks:
+      - type: formula
+        formula: 'P = \frac{E}{t} \qquad E = P \cdot t \qquad t = \frac{E}{P}'
+      - type: text
+        text: |
+          Die drei Formeln sagen dasselbe. Du wählst die, in der die gesuchte Größe allein steht. $P$ ist die Leistung, $E$ die Energie und $t$ die Zeit. Rechne in Joule, Sekunden und Watt, sonst stimmen die Einheiten nicht. 1 kJ sind 1000 J, 1 min sind 60 s, 1 kW sind 1000 W.
+          Beispiel: Ein Kran hebt 500 kg um 20 m in 10 s. Die Energie ist $500 \cdot 10 \cdot 20\ \text{J} = 100\,000\ \text{J}$. Die Leistung ist $P = \frac{100\,000\ \text{J}}{10\ \text{s}} = 10\,000\ \text{W} = 10\ \text{kW}$. Dabei ist 10 der Wert $g = 10\ \text{N/kg}$ wie in Kapitel 4. Läuft der Kran 5 s, wandelt er $10\,000\ \text{W} \cdot 5\ \text{s} = 50\,000\ \text{J}$ um. Für 200 000 J bei 10 000 W braucht er $\frac{200\,000}{10\,000}\ \text{s} = 20\ \text{s}$.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Minuten und Stunden vor dem Rechnen in Sekunden umrechnen. Kilowatt in Watt, Kilojoule in Joule.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: kran-leistung
+        given:
+          m: { int: [200, 800], step: 100 }
+          h: { oneOf: [5, 10, 15, 20] }
+          t: { oneOf: [5, 10, 20, 25] }
+        where: ["decimals(m * h * 10 / t) <= 0"]
+        task:
+          text: "Ein Kran hebt {{m}} kg um {{h}} m in {{t}} s. Mit welcher Leistung arbeitet er, in W? Rechne mit g = 10 N/kg."
+        answer: { value: "m * 10 * h / t", compare: { number: { decimals: 0, unit: "W" } } }
+        mistakes:
+          - value: "m * h / t"
+            message: Die Energie ist m · g · h. Du hast den Ortsfaktor g = 10 N/kg vergessen.
+          - value: "m * 10 * h * t"
+            message: Die Leistung ist die Energie geteilt durch die Zeit, nicht mal die Zeit.
+          - value: "m * 10 * h"
+            message: Das ist die Energie in J. Die Leistung ist die Energie geteilt durch die Zeit.
+        hint: "Erst die Lageenergie, dann durch die Zeit."
+        steps:
+          - "$E = {{m}} \\cdot 10 \\cdot {{h}}\\ \\text{J}$, $P = \\frac{E}{{{t}}\\ \\text{s}} = {{answer}}\\ \\text{W}$"
+      - type: generated
+        id: energie-aus-leistung
+        given:
+          P: { oneOf: [700, 1000, 1500, 1800, 2000] }
+          t: { oneOf: [2, 3, 5, 10] }
+        task:
+          text: "Ein Heizlüfter hat {{P}} W Leistung und läuft {{t}} min. Wie viel Energie wandelt er um, in kJ?"
+        answer: { value: "P * t * 60 / 1000", compare: { number: { format: decimal, decimals: 1, unit: "kJ" } } }
+        mistakes:
+          - value: "P * t / 1000"
+            message: Du hast die Minuten nicht in Sekunden umgerechnet. Eine Minute hat 60 s.
+          - value: "P * t * 60"
+            message: Das Ergebnis ist in J. Gefragt sind kJ, teile durch 1000.
+        hint: "Zeit in Sekunden, E = P · t, dann kJ."
+        steps:
+          - "{{t}} min sind {{t}} · 60 s. $E = {{P}}\\ \\text{W} \\cdot {{t}} \\cdot 60\\ \\text{s}$ in J, also {{answer}} kJ."
+      - type: generated
+        id: zeit-aus-energie
+        given:
+          E: { oneOf: [90, 180, 360, 720] }
+          P: { oneOf: [30, 60, 90, 120] }
+        where: ["decimals(E * 1000 / P) <= 0"]
+        task:
+          text: "Ein Akku speichert {{E}} kJ. Ein Gerät mit {{P}} W entlädt ihn gleichmäßig. Wie viele Sekunden hält er?"
+        answer: { value: "E * 1000 / P", compare: { number: { decimals: 0, unit: "s" } } }
+        mistakes:
+          - value: "E / P"
+            message: Du hast die kJ nicht in J umgerechnet. Die Zeit ist Energie in J durch Leistung in W.
+          - value: "E * P"
+            message: Die Zeit ist die Energie geteilt durch die Leistung, nicht mal die Leistung.
+        hint: "t = E : P, mit E in J."
+        steps:
+          - "$t = \\frac{E}{P} = \\frac{{{E}} \\cdot 1000\\ \\text{J}}{{{P}}\\ \\text{W}} = {{answer}}\\ \\text{s}$"
+      - type: single-choice
+        id: einheiten-fehler
+        text: "Lena rechnet: Ein Gerät mit 500 W läuft 2 Stunden, also E = 500 · 2 = 1000 J. Was ist falsch?"
+        options:
+          - text: Die Stunden müssen in Sekunden umgerechnet werden, richtig sind 3 600 000 J.
+            correct: true
+            info: 2 h sind 7200 s, und 500 W mal 7200 s sind 3 600 000 J. Joule rechnet man mit Sekunden.
+          - text: Man muss die Leistung durch die Zeit teilen, richtig sind 250 J.
+            correct: false
+            info: Die Energie ist Leistung mal Zeit, nicht Leistung durch Zeit.
+          - text: Nichts, denn 1 Watt ist ein Joule.
+            correct: false
+            info: 1 Watt ist ein Joule in jeder Sekunde, nicht ein Joule. Die Zeit muss in Sekunden dastehen.
+          - text: Sie hätte die Leistung in kW umrechnen müssen, richtig sind 1 J.
+            correct: false
+            info: kW und Stunden ergeben kWh. Das ist eine andere Rechnung, kein einzelnes Joule.
+        explanation: E = P · t gibt Joule, wenn P in W und t in s steht. Stunden vorher in Sekunden umrechnen.
+      - type: true-false
+        id: leistung-verdoppelt
+        text: Ein Kran hebt dieselbe Last in der halben Zeit. Seine Leistung ist dann doppelt so groß.
+        answer: true
+        explanation: Dieselbe Energie in der halben Zeit heißt P = E durch t mit halbem t, also doppeltes P.
