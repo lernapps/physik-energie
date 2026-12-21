@@ -2,7 +2,7 @@
 // Aufgaben am Teilchenfenster und am Thermometer. Die Logik steht in TeilchenAufgabe.ts. Die Komponente ist nur die
 // Eingabe der Aufgabe: sie zeigt das Bild und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“
 // kommen vom Explainer. Nach „Prüfen“ schieben sich bei „ausgleich“ die Fenster zusammen, in Echtzeit.
-import { computed, ref, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import Teilchenfenster from "./Teilchenfenster.vue";
 import { generate } from "./TeilchenAufgabe.ts";
 import { lesen } from "./Energie.ts";
@@ -21,13 +21,17 @@ const props = defineProps<{
 const emit = defineEmits<{ answer: [Answer | undefined] }>();
 
 const task = computed(() => generate(props.seed, props));
+const id = useId();
 const wahl = ref<Answer | undefined>(undefined);
+/** Je Teilfrage die gewählte Antwort (nur bei `teile`). */
+const teilWahl = ref<Record<number, string>>({});
 const text = ref("");
 const abspielen = ref(0);
 watch(
   () => props.seed,
   () => {
     wahl.value = undefined;
+    teilWahl.value = {};
     text.value = "";
   },
 );
@@ -41,6 +45,11 @@ const auswahl = (a: string) => {
   wahl.value = a;
   emit("answer", a);
 };
+function teil(i: number, w: string): void {
+  teilWahl.value = { ...teilWahl.value, [i]: w };
+  const alle = (task.value.teile ?? []).map((_, j) => teilWahl.value[j]);
+  emit("answer", alle.every((x) => x !== undefined) ? alle.join(",") : undefined);
+}
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
   const n = lesen(text.value);
@@ -69,10 +78,19 @@ function eingabe(e: Event): void {
     <fieldset v-if="task.eingabe === 'wahl'" class="wahl">
       <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" name="teilchen-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
+        <input type="radio" :name="`${id}-wahl`" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
         <span>{{ o.text }}</span>
       </label>
     </fieldset>
+    <template v-else-if="task.eingabe === 'teile'">
+      <fieldset v-for="(t, i) in task.teile" :key="t" class="wahl">
+        <legend>{{ t }}</legend>
+        <label v-for="o in task.optionen" :key="o.wert">
+          <input type="radio" :name="`${id}-${i}`" :checked="teilWahl[i] === o.wert" @change="teil(i, o.wert)" />
+          <span>{{ o.text }}</span>
+        </label>
+      </fieldset>
+    </template>
     <label v-else class="zahl">
       <span>Deine Antwort in {{ task.einheit }}</span>
       <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />

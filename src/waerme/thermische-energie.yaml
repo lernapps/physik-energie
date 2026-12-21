@@ -57,12 +57,13 @@ blocks:
         component: TeilchenAufgabe
         props:
           art: vergleich
-          frage: Zwei Körper A und B bestehen aus demselben Stoff. Die Zahl ihrer Teilchen steht unter den Fenstern, die Temperatur lesen die Thermometer an.
+          frage: Zwei Körper A und B bestehen aus demselben Stoff. Die Zahl ihrer Teilchen steht unter den Fenstern, die Temperatur zeigen die Thermometer.
         examples:
           accepted:
-            - { answer: B, seed: 1 }
+            - { answer: "gleich,A", seed: 1 }
           rejected:
-            - { answer: A, seed: 1 }
+            - { answer: "gleich,gleich", seed: 1 }
+            - { answer: "A,A", seed: 1 }
       - type: vue-component
         id: endtemperatur
         component: TeilchenAufgabe
