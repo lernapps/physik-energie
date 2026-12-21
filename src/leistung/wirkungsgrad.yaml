@@ -56,7 +56,7 @@ blocks:
       - type: text
         text: |
           Bei der Glühlampe sind das $\frac{4}{60} \approx 7\,\%$, bei der LED $\frac{3}{9} \approx 33\,\%$. Beide leuchten etwa gleich hell, die LED braucht viel weniger elektrische Energie.
-          Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade: Hat das erste 50 % und das zweite 40 %, kommen $0{,}5 \cdot 0{,}4 = 0{,}2$, also 20 % an. Den Aufwand findest du durch Umstellen: $P_{\text{zu}} = P_{\text{nutz}} : \eta$. Dabei ist $E_{\text{zu}}$ die zugeführte, $E_{\text{nutz}}$ die nützlich abgegebene Energie. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
+          Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade: Hat das erste 50 % und das zweite 40 %, kommen $0{,}5 \cdot 0{,}4 = 0{,}2$, also 20 % an. Kennst du den Wirkungsgrad der ganzen Kette, findest du eine fehlende Stufe rückwärts: Bei 20 % im Ganzen und 50 % in der ersten Stufe bleibt für die zweite $0{,}2 : 0{,}5 = 0{,}4$, also 40 %. Den Aufwand findest du durch Umstellen: $P_{\text{zu}} = P_{\text{nutz}} : \eta$. Dabei ist $E_{\text{zu}}$ die zugeführte, $E_{\text{nutz}}$ die nützlich abgegebene Energie. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
       - type: note
         title: Merke
         blocks:
@@ -72,23 +72,24 @@ blocks:
         component: EnergieflussAufgabe
         props:
           art: vergleich
-          frage: Zwei Geräte haben die Diagramme unter dieser Frage. Beachte, wie groß ein Kästchen jeweils ist. Welches Gerät nutzt die aufgenommene Energie besser?
+          frage: Drei Motoren haben die Diagramme unter dieser Frage. Beachte, wie groß ein Kästchen jeweils ist. Wie gut nutzen Motor B und Motor C die aufgenommene Energie, verglichen mit Motor A?
         examples:
           accepted:
-            - { answer: A, seed: 1 }
+            - { answer: "besser,besser", seed: 1 }
           rejected:
-            - { answer: B, seed: 1 }
+            - { answer: "schlechter,schlechter", seed: 1 }
       - type: vue-component
         id: kette-gesamt
         component: EnergieflussAufgabe
         props:
           art: gesamt
-          frage: Die Energie läuft durch die Geräte nacheinander. An jedem Kasten steht sein Wirkungsgrad, die Breite der Pfeile ist hier nicht maßstäblich. Wie groß ist der Wirkungsgrad der ganzen Kette, in Prozent?
+          frage: Die Energie läuft durch die Geräte nacheinander. An jedem Kasten steht sein Wirkungsgrad, die Breite der Pfeile ist hier nicht maßstäblich. Gib in Prozent den Wirkungsgrad an, der fehlt. Steht über der Kette nichts, ist es der Wirkungsgrad der ganzen Kette; steht dort der Wirkungsgrad der ganzen Kette, ist es der des Geräts mit dem Fragezeichen.
         examples:
           accepted:
-            - { answer: 9, seed: 1 }
+            - { answer: 31.5, seed: 1 }
           rejected:
-            - { answer: 50, seed: 1 }
+            - { answer: 15, seed: 1 }
+            - { answer: 58, seed: 1 }
       - type: generated
         id: aufnahme-aus-nutz
         given:

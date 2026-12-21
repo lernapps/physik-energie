@@ -8,6 +8,7 @@ import {
   hineinVon,
   mistakes,
   naiv,
+  naiveLoeser,
   params,
   reason,
   show,
@@ -15,9 +16,11 @@ import {
   template,
   wrong,
 } from "./EnergieflussAufgabe.ts";
-import type { Art } from "./EnergieflussAufgabe.ts";
+import type { Answer, Art } from "./EnergieflussAufgabe.ts";
 
-const ARTEN: Art[] = ["bilanz", "fehler", "wirkungsgrad", "vergleich", "kette", "gesamt"];
+const ARTEN: Art[] = ["bilanz", "fehler", "wirkungsgrad", "vergleich", "kette", "gesamt", "rechnen"];
+/** Die Arten, die Runde 2 überarbeitet hat: mehrere naive Löser, keine feste Antwort über 30 %, mindestens 67 Aufgaben. */
+const NEU: Art[] = ["vergleich", "kette", "gesamt", "rechnen"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
 const props = (art: Art) => ({ art, frage: "Frage?" });
 
@@ -81,14 +84,77 @@ test("fehler: der gewählte Kasten ist der einzige mit falscher Bilanz, jeder vi
   }
 });
 
-test("vergleich: alle drei Antworten kommen vor, die Kästchen verschiedener Geräte haben verschiedene Größe", () => {
-  const lösungen = new Set(seeds.map((s) => solution(generate(s, props("vergleich")))));
-  expect(lösungen).toEqual(new Set(["A", "B", "gleich"]));
+test("vergleich: jede Antwort je Motor kommt vor, B und C haben andere Größen als A", () => {
+  const teile = seeds.flatMap((s) => String(solution(generate(s, props("vergleich")))).split(","));
+  expect(new Set(teile)).toEqual(new Set(["besser", "gleich", "schlechter"]));
   for (const seed of seeds) {
     const t = generate(seed, props("vergleich"));
-    expect(t.bilder[0]!.zelle).not.toBe(t.bilder[1]!.zelle);
+    expect(t.bilder[1]!.fluss.ein).not.toBe(t.bilder[0]!.fluss.ein);
+    expect(t.bilder[2]!.fluss.ein).not.toBe(t.bilder[0]!.fluss.ein);
   }
 });
+
+test("rechnen: Lage = Bewegung + Wärme in ganzen Kästchen, der Pfeil Bewegung ist verdeckt, Masse und Tempo stehen im Bild", () => {
+  for (const seed of seeds) {
+    const t = generate(seed, props("rechnen"));
+    const b = t.bilder[0]!;
+    const d = t.daten;
+    const f = d["einheit"] === "kJ" ? 1000 : 1;
+    const bew = (0.5 * Number(d["m"]) * Number(d["v"]) ** 2) / (Number(d["zelle"]) * f);
+    expect(Number.isInteger(bew)).toBe(true);
+    expect(b.fluss.ein).toBe(bew + (t.richtig as number));
+    expect(b.verdeckt).toBe(0);
+    expect(b.kasten[0]).toContain(`${d["m"]} kg`);
+    expect(b.verdecktText).toContain(`${d["v"]} m/s`);
+    expect(t.richtig as number).toBeGreaterThanOrEqual(1);
+    expect(t.richtig as number).toBeLessThanOrEqual(16);
+  }
+});
+
+test("kette: die richtige Form steht unter den Antworten, die Nachbarn in der Kette auch", () => {
+  for (const seed of seeds) {
+    const t = generate(seed, props("kette"));
+    const werte = t.optionen.map((o) => o.wert);
+    expect(werte).toContain(t.richtig);
+    expect(werte).toHaveLength(4);
+    expect(werte).toContain(String(t.daten["davor"]));
+  }
+});
+
+for (const art of NEU) {
+  test(`${art}: jeder naive Löser liegt einzeln meistens falsch`, () => {
+    const zahl = naiveLoeser(generate(1, props(art))).length;
+    for (let k = 0; k < zahl; k++) {
+      const falsch = seeds.filter((seed) => {
+        const task = generate(seed, props(art));
+        return !check(task, naiveLoeser(task)[k] as Answer);
+      }).length;
+      expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+    }
+  });
+
+  test(`${art}: keine feste Antwort trifft bei mehr als 30 %, mindestens 67 verschiedene Aufgaben`, () => {
+    for (const l of new Set(seeds.map((seed) => solution(generate(seed, props(art)))))) {
+      const treffer = seeds.filter((seed) => check(generate(seed, props(art)), l)).length;
+      expect(treffer / seeds.length).toBeLessThanOrEqual(0.3);
+    }
+    const verschieden = new Set(
+      Array.from({ length: 400 }, (_, i) =>
+        JSON.stringify(
+          generate(i + 1, props(art)).bilder.map((b) => [
+            b.kasten,
+            b.fluss,
+            b.zelle,
+            b.titel,
+            b.eingangName,
+            b.nutzNamen,
+          ]),
+        ),
+      ),
+    );
+    expect(verschieden.size).toBeGreaterThanOrEqual(67);
+  });
+}
 
 test("wirkungsgrad: nie über 100 %, nie 0 %", () => {
   for (const seed of seeds) {
@@ -98,9 +164,15 @@ test("wirkungsgrad: nie über 100 %, nie 0 %", () => {
   }
 });
 
-test("gesamt: der Gesamtwirkungsgrad ist das Produkt, der Mittelwert wird abgelehnt", () => {
+test("gesamt: der Gesamtwirkungsgrad ist das Produkt, die Umkehrung gibt die fehlende Stufe", () => {
   for (const seed of seeds) {
     const t = generate(seed, props("gesamt"));
-    expect(check(t, naiv(t))).toBe(false);
+    const stufen = String(t.daten["stufen"]).split(" · ").map(Number);
+    const produkt = stufen.reduce((p, x) => p * (x / 100), 1) * 100;
+    const i = Number(t.daten["gesucht"]);
+    if (i >= 0) {
+      expect(t.richtig).toBe(stufen[i]);
+      expect(t.bilder[0]!.titel).toContain(`${Math.round(produkt)} %`);
+    } else expect(t.richtig as number).toBeCloseTo(produkt, 0);
   }
 });

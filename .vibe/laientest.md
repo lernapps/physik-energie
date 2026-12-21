@@ -56,3 +56,20 @@ Bewusst gelassen:
 - Reine Einsetz- und Zuordnungsübungen (`lageenergie-wagen`, `pfeil-watt`, `kraftwerk-quelle`): Die Bausteine sind Einsetzen und Zuordnen; die Seiten prüfen daneben Fehler, Vergleiche und Umkehraufgaben.
 - Generator mit 89 % im Gaskraftwerk-Bild: Das Raster hat 16 Kästchen; der Gesamtwert (50 %) stimmt.
 - Kleine Pools der Zufallsaufgaben (9 bis 16 verschiedene bei `kette-gesamt`, `waerme-am-fuss`, `bewegungsenergie-auto`).
+
+# Runde 2 (Issue #2, Epic lernapps/apps#376)
+
+Prüfer wie in Runde 1: frische Sub-Agenten ohne Kenntnis des Codes und der Lösungen. Der Laie bekommt Adresse, Klassenstufe und die Brief-Vorlage des Skills `lernapps-learner-check`; er löst zuerst die Übung ohne die Seite. Der Fachprüfer bekommt die Vorlage `subject.md`. Rohberichte im Scratchpad der Sitzung (nicht im Repo).
+
+## Musterseite `formen/lageenergie-bewegungsenergie`, erster Durchgang
+
+Laie, ohne die Seite gelöst: „Wagen vergleichen“ mit der Regel „wer höher startet, gewinnt“ (jede Aufgabe mit verschiedenen Höhen), „Von welchen Größen hängt die Lageenergie ab?“. Weitere Funde: Am Ende der Fahrt „bleibt er stehen“, der Zeiger zeigt aber 14,2 m/s; der Balken zeigt nur Anteile und beweist nichts; keine Zahl für die Bewegungsenergie; Tacho bis 30 bei höchstens 20 m/s; „Kapitel 4“ nicht auffindbar; „Masse mal Höhe“ nie gesagt, aber verlangt; „Ort“ statt „Höhe“; die Rennen zeigten das Tempo, gefragt war die Energie.
+
+Fachprüfung: 14,2 statt 14,1 m/s aus 10 m (Fehler der Zeitschritte); g = 10 N/kg nicht genannt; Bezugshöhe fehlt; Wagen-Aufgaben Nr. 6 und 10 trivial (A in Masse und Höhe größer); drei von vier Übungen reine Wiederholung (25 % darüber hinaus); Distraktor „Bewegungsenergie unten null“ ist keine Fehlvorstellung der Stufe.
+
+Behoben:
+- Die Bahn zeigt Wärme nur mit Reibung (Befund des Owners); mit Energieanzeige stehen Lage- und Bewegungsenergie in kJ in der Legende, darunter „Energie des Wagens zusammen … (gerechnet mit g = 10 N/kg)“; Tacho bis 20 m/s.
+- Die Bahn rechnet das Tempo aus der Energie: 14,1 m/s aus 10 m (Test in `Energie.test.ts`).
+- Text: Geschichte zur Einführung, Höhe über dem tiefsten Punkt, Ende der Fahrt erklärt, „Masse mal Höhe“ mit Beispiel, Verweis auf Kapitel 4 entfernt.
+- `wagen-vergleichen`: drei Wagen, für B und C je „mehr / gleich viel / weniger als A“ (Bewegungsenergie unten). Wagen B und C haben nie zugleich mehr Masse und mehr Höhe; zwei naive Löser („schwerer gewinnt“, „höher gewinnt“) liegen je auf mindestens 70 % der Seeds falsch, keine Antwort trifft bei mehr als 30 %.
+- `lageenergie-abhaengig`: Kran-Vergleich (500 kg auf 4 m gegen 250 kg auf 8 m) statt Abfrage; `beim-rollen`: Distraktor „Energie wird verbraucht“; `doppelt-so-schnell`: Zahl (Wievielmal so viel Bewegungsenergie aus 20 m wie aus 5 m?) statt richtig/falsch.

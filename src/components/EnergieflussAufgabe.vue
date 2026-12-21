@@ -2,7 +2,7 @@
 // Aufgaben am Energieflussdiagramm. Die Logik steht in EnergieflussAufgabe.ts. Die Komponente ist nur die Eingabe der
 // Aufgabe: sie zeigt die Bilder und sendet die Antwort mit `answer`; „Prüfen“, die Rückmeldung und „Neue Aufgabe“ kommen
 // vom Explainer.
-import { computed, ref, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import Energiefluss from "./Energiefluss.vue";
 import { generate } from "./EnergieflussAufgabe.ts";
 import { lesen } from "./Energie.ts";
@@ -10,7 +10,7 @@ import type { Answer } from "./EnergieflussAufgabe.ts";
 
 const props = defineProps<{
   /** Die Art der Aufgabe. */
-  art: "bilanz" | "fehler" | "wirkungsgrad" | "vergleich" | "kette" | "gesamt";
+  art: "bilanz" | "fehler" | "wirkungsgrad" | "vergleich" | "kette" | "gesamt" | "rechnen";
   /** Die Frage über den Bildern. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
@@ -21,7 +21,10 @@ const props = defineProps<{
 const emit = defineEmits<{ answer: [Answer | undefined] }>();
 
 const task = computed(() => generate(props.seed, props));
+const id = useId();
 const wahl = ref<Answer | undefined>(undefined);
+/** Je Gerät die gewählte Antwort (nur bei `teile`). */
+const teilWahl = ref<Record<string, string>>({});
 const text = ref("");
 const regler = ref<number | undefined>(undefined);
 // eine neue Aufgabe setzt die Eingabe zurück
@@ -29,6 +32,7 @@ watch(
   () => props.seed,
   () => {
     wahl.value = undefined;
+    teilWahl.value = {};
     text.value = "";
     regler.value = undefined;
   },
@@ -37,6 +41,11 @@ const auswahl = (a: string) => {
   wahl.value = a;
   emit("answer", a);
 };
+function teil(n: string, w: string): void {
+  teilWahl.value = { ...teilWahl.value, [n]: w };
+  const alle = (task.value.teile ?? []).map((t) => teilWahl.value[t]);
+  emit("answer", alle.every((x) => x !== undefined) ? alle.join(",") : undefined);
+}
 function eingabe(e: Event): void {
   text.value = (e.target as HTMLInputElement).value;
   const n = lesen(text.value);
@@ -69,7 +78,7 @@ const reglerName = computed(() => {
   <div class="fluss-aufgabe">
     <p>{{ frage }}</p>
     <div v-for="(b, i) in bilder" :key="i" class="zeile">
-      <p v-if="b.titel" class="titel">Gerät {{ b.titel }}</p>
+      <p v-if="b.titel" class="titel">{{ b.titel }}</p>
       <Energiefluss
         :name="b.name"
         :einheit="b.einheit"
@@ -83,6 +92,8 @@ const reglerName = computed(() => {
         :zahlen="b.zahlen"
         :kaestchen="true"
         :schematisch="b.schematisch ?? false"
+        :verdeckt="b.verdeckt ?? -1"
+        :verdeckt-text="b.verdecktText ?? ''"
       />
     </div>
     <label v-if="task.eingabe === 'regler'" class="regler">
@@ -100,10 +111,19 @@ const reglerName = computed(() => {
     <fieldset v-else-if="task.eingabe === 'wahl'" class="wahl">
       <legend>Deine Antwort</legend>
       <label v-for="o in task.optionen" :key="o.wert">
-        <input type="radio" name="fluss-wahl" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
+        <input type="radio" :name="`${id}-wahl`" :checked="wahl === o.wert" @change="auswahl(o.wert)" />
         <span>{{ o.text }}</span>
       </label>
     </fieldset>
+    <template v-else-if="task.eingabe === 'teile'">
+      <fieldset v-for="n in task.teile" :key="n" class="wahl">
+        <legend>Motor {{ n }} nutzt die aufgenommene Energie …</legend>
+        <label v-for="o in task.optionen" :key="o.wert">
+          <input type="radio" :name="`${id}-${n}`" :checked="teilWahl[n] === o.wert" @change="teil(n, o.wert)" />
+          <span>{{ o.text }}</span>
+        </label>
+      </fieldset>
+    </template>
     <label v-else class="zahl">
       <span>Deine Antwort in {{ task.einheit }}</span>
       <input type="text" inputmode="decimal" autocomplete="off" :value="text" @input="eingabe" />

@@ -64,9 +64,9 @@ blocks:
           frage: In der Kette eines Geräts oder Kraftwerks ist eine Energieform verdeckt. Die Wärme ist weggelassen. Welche Form passt an die Stelle des Fragezeichens?
         examples:
           accepted:
-            - { answer: elektrisch, seed: 1 }
+            - { answer: Strahlung, seed: 1 }
           rejected:
-            - { answer: thermisch, seed: 1 }
+            - { answer: elektrisch, seed: 1 }
       - type: matching
         id: kraftwerk-quelle
         text: Ordne jedem Kraftwerk die Energieform zu, die vorne hineingeht.

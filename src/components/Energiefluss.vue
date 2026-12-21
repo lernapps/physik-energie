@@ -44,6 +44,10 @@ const props = defineProps<{
   bilanzZeigen?: boolean;
   /** Nur Kästen und gleich breite Pfeile ohne Kästchen und Maßstab: die Beschriftung trägt die Aufgabe. */
   schematisch?: boolean;
+  /** Der Nutzpfeil dieses Kastens ist verdeckt: ein gestrichelter Umriss fester Breite ohne Kästchen, seine Breite ist gesucht. */
+  verdeckt?: number;
+  /** Die zweite Zeile am verdeckten Pfeil statt seines Werts, zum Beispiel „unten 6 m/s“. */
+  verdecktText?: string;
 }>();
 const emit = defineEmits<{ aendern: [{ nutz: number[]; abwaerme: number[] }] }>();
 
@@ -54,6 +58,11 @@ const bn = (w: number) => (props.schematisch ? (w > 0 ? 6 : 0) : w);
 const ba = (w: number) => (props.schematisch ? (w > 0 ? 3 : 0) : w);
 const eB = computed(() => (props.schematisch ? 6 : props.ein));
 const nB = computed(() => nutzW.value.map(bn));
+/** Breite des verdeckten Pfeils im Bild: fest, damit sie nichts verrät. */
+const VERDECKT = 6;
+const istVerdeckt = (i: number) => props.verdeckt === i;
+/** Breite eines Nutzpfeils im Bild, verdeckt oder nicht. */
+const nBild = (i: number) => (istVerdeckt(i) ? VERDECKT : (nB.value[i] as number));
 const aB = computed(() => abwW.value.map(ba));
 watch(
   () => [props.nutz, props.abwaerme],
@@ -113,8 +122,11 @@ const beschreibung = computed(() => {
   teile.push(`Ein Kästchen ist ${zahl(props.zelle, 2)} ${props.einheit}.`);
   teile.push(`Eingang ${props.eingangName}: ${props.ein} Kästchen.`);
   props.kasten.forEach((k, i) => {
+    const nutz = istVerdeckt(i)
+      ? `verdeckt${props.verdecktText ? `, ${props.verdecktText}` : ""}`
+      : `${nutzW.value[i]} Kästchen`;
     teile.push(
-      `${k}: heraus ${props.nutzNamen[i] ?? ""} ${nutzW.value[i]} Kästchen, ${props.abwaermeName ?? "Wärme"} ${abwW.value[i]} Kästchen.`,
+      `${k}: heraus ${props.nutzNamen[i] ?? ""} ${nutz}, ${props.abwaermeName ?? "Wärme"} ${abwW.value[i]} Kästchen.`,
     );
   });
   return teile.join(" ");
@@ -179,8 +191,18 @@ const satz = computed(() =>
         >
           {{ z }}
         </text>
-        <!-- Pfeil nach unten -->
-        <g v-if="(nB[i] as number) > 0">
+        <!-- Pfeil nach unten; verdeckt: gestrichelter Umriss fester Breite -->
+        <g v-if="istVerdeckt(i)">
+          <rect
+            :x="CX - (VERDECKT * C) / 2"
+            :y="kastenY(i) + BH"
+            :width="VERDECKT * C"
+            :height="GAP - 8"
+            class="verdeckt"
+          />
+          <text :x="CX" :y="kastenY(i) + BH + 24" text-anchor="middle" class="kastentext">?</text>
+        </g>
+        <g v-else-if="(nB[i] as number) > 0">
           <rect
             :x="CX - ((nB[i] as number) * C) / 2"
             :y="kastenY(i) + BH"
@@ -202,18 +224,13 @@ const satz = computed(() =>
             class="teiler"
           />
         </g>
-        <text :x="CX - ((nB[i] as number) * C) / 2 - 8" :y="kastenY(i) + BH + 18" text-anchor="end" class="beschr">
+        <text :x="CX - (nBild(i) * C) / 2 - 8" :y="kastenY(i) + BH + 18" text-anchor="end" class="beschr">
           {{ nutzNamen[i] }}
         </text>
-        <text :x="CX - ((nB[i] as number) * C) / 2 - 8" :y="kastenY(i) + BH + 32" text-anchor="end" class="beschr">
-          {{ zeile2(nB[i] as number) }}
+        <text :x="CX - (nBild(i) * C) / 2 - 8" :y="kastenY(i) + BH + 32" text-anchor="end" class="beschr">
+          {{ istVerdeckt(i) ? (verdecktText ?? "") : zeile2(nB[i] as number) }}
         </text>
-        <text
-          v-if="buchstabe(1 + 2 * i)"
-          :x="CX + ((nB[i] as number) * C) / 2 + 10"
-          :y="kastenY(i) + BH + 24"
-          class="buchstabe"
-        >
+        <text v-if="buchstabe(1 + 2 * i)" :x="CX + (nBild(i) * C) / 2 + 10" :y="kastenY(i) + BH + 24" class="buchstabe">
           {{ buchstabe(1 + 2 * i) }}
         </text>
         <!-- Abwärme nach rechts -->
@@ -298,6 +315,12 @@ const satz = computed(() =>
 </template>
 
 <style scoped>
+.verdeckt {
+  fill: none;
+  stroke: var(--page-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
 .energiefluss {
   margin: 0;
   display: grid;

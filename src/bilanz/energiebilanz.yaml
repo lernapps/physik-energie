@@ -86,13 +86,14 @@ blocks:
         id: bilanz-pfeil
         component: EnergieflussAufgabe
         props:
-          art: bilanz
-          frage: In diesem Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt.
+          art: rechnen
+          frage: Ein Körper rutscht oder rollt mit Reibung nach unten. Der Pfeil Bewegung ist verdeckt, Masse und Tempo unten stehen im Bild. Stelle den Wärmepfeil so ein, wie die Energiebilanz es verlangt.
         examples:
           accepted:
-            - { answer: 2, seed: 1 }
+            - { answer: 4, seed: 1 }
           rejected:
             - { answer: 0, seed: 1 }
+            - { answer: 8, seed: 1 }
       - type: single-choice
         id: bilanz-fehler
         text: "Jonas rechnet für den Wagen aus 5 m Höhe, der unten 8 m/s hat: Wärme = Lageenergie plus Bewegungsenergie. Was ist falsch an seiner Bilanz?"

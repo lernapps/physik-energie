@@ -101,6 +101,18 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
 - Die Werte einer Aufgabe mit Zeichnung stehen in der Zeichnung (Skala, Zahlen an den Pfeilen), nicht im Aufgabentext.
 - Jede Komponente bleibt unter 20 kB gzip.
 
+## Komponenten: Bedienung, Begriffe, Beschriftung
+
+Jede Komponente wird auf der Seite ihres ersten Einsatzes mit einer kleinen Geschichte eingeführt („Stell dir vor …“), dann
+sagt der Text, was man sieht und was man bedient. Auf späteren Seiten genügt ein Satz zu dem, was dort neu ist. Eine
+Komponente zeigt nur, was ihre Seite nutzt (Regel des Owners, Runde 2): keine Legende, kein Regler, keine Größe, kein Wort,
+das die Seite nicht braucht.
+
+| Komponente | Bedienung | Begriffe | Beschriftung | Einführung |
+|---|---|---|---|---|
+| Bahn | Regler „Starthöhe: … m“, „Masse: … kg“, „Reibung: keine/klein/mittel/groß“; Knopf „Los“, „Noch einmal“; Fahrt in Echtzeit, am Ende der Strecke hält das Bild an | Lageenergie, Bewegungsenergie, Wärme (nur mit Reibung), Tempo, Starthöhe | Skala „m“ (Pendel „cm“) über dem tiefsten Punkt; Balken und Legende „Lage“, „Bewegung“, mit Reibung „Wärme“; mit `energieZeigen` Werte in kJ in der Legende und „Energie des Wagens zusammen … kJ (gerechnet mit g = 10 N/kg)“; Tacho „Tempo in m/s“ mit Zeiger | formen/lageenergie-bewegungsenergie (Achterbahn) |
+| BahnAufgabe | Auswahl je Wagen („mehr als A / gleich viel wie A / weniger als A“) oder Zahlenfeld „Deine Antwort in …“; nach „Prüfen“ fahren die Bahnen in Echtzeit | wie Bahn | Titel über jeder Bahn: „Wagen A: … kg, Start in … m Höhe“ | formen/lageenergie-bewegungsenergie (Rennen) |
+
 ## Sources
 
 Karte `map/physik.yaml`. Zahlenwerte (Wirkungsgrade, CO2-Faktoren) sind gerundete Richtwerte aus: Umweltbundesamt
