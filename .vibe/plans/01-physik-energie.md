@@ -213,6 +213,26 @@ Wird zum Inhaltsleitfaden `.agents/skills/app-content/SKILL.md` (dort vollständ
 <!-- YAML valid against the entry schema the listing skill names. Only known values, never invented. -->
 
 ```yaml
+# yaml-language-server: $schema=https://lernapps.net/apps/schemas/entry.v1.schema.json
+title: Energie wandeln und nutzen
+subject: physik
+grades: [5, 6, 7, 8, 9, 10]
+summary: >-
+  Du zeichnest Energie als Fluss: Kästen für Geräte, Pfeile, deren Breite die Energie zeigt. Du sagst vorher, wie schnell ein
+  Wagen unten ankommt, wie warm zwei Körper am Ende sind und wie viel ein Gerät nutzt, und siehst nach, ob es stimmt. Am
+  Ende stellst du für eine Gemeinde Wind, Sonne und Speicher ein und prüfst die Ziele.
+url: https://lernapps.net/physik-energie/
+keywords: [Energie, Energieerhaltung, Wirkungsgrad, Leistung, Energieflussdiagramm, Lageenergie, Bewegungsenergie, Wärme, Kraftwerk, Energiespeicher]
+strand: physik/energie
+creator: { name: "Oliver (@mrsimpson)", url: "https://github.com/mrsimpson" }
+source: https://github.com/lernapps/physik-energie
+commit: <volle Id des Merge-Commits auf main, erst nach dem Zusammenführen von PR 1>
+fitness:
+  account: false
+  install: false
+  storage: device
+  thirdParty: none
+  checked: false
 ```
 
 ## Retrospective
@@ -221,12 +241,12 @@ Wird zum Inhaltsleitfaden `.agents/skills/app-content/SKILL.md` (dort vollständ
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+Explore, Plan, Code, Commit bis zum App-PR (lernapps/physik-energie#1). Bestätigt durch den Auftrag: Plan und Muster; Checkpoints „research“, „confirm“ und „pattern“ wurden vom Auftrag beantwortet (autonomer Lauf). Das Veröffentlichen geschieht durch den Conductor mit dem Zusammenführen des PR.
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+Keine. Der Auftrag und zwei Hinweise des Conductors (ein Sub-Agent zugleich; Drosselung) kamen nach dem Plan.
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, messages or answers, and your choice. "None" if none. -->
+Reihenfolge der Kapitel 3 und 4 (nach `requires` beide möglich); eine Seite je Baustein; Selbsteinschätzung nicht in der ersten Version; Zahlen des Gemeinde-Modells als gerundete Richtwerte (Umweltbundesamt, Fraunhofer ISE) mit Quelle auf den Seiten; Teilchenbild übertreibt den Tempounterschied (so gekennzeichnet). Eine freie Urteilsaufgabe (open-task) fehlt, weil sie ein `scope` für jede Seite verlangt hätte.
