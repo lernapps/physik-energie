@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: explore
+phase: plan
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -109,8 +109,9 @@ Quellen: keine neuen; Speicher-Rückgaben aus der Tabelle der Seite (Fraunhofer 
 - [x] Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
 - [x] (skipped: keine neue Art von Inhalt: bestehende Komponenten und Übungsarten, eine neue Aufgabenart in EnergieflussAufgabe folgt deren Muster) The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
       of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
-- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+- [x] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
       scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+      Creator: Ja, weiter zum Plan. Wärme nur mit Reibung richtig; GemeindeMix und Teilchenfenster gleich behandeln. IDs bleiben; wechselt die Art, prüfen, dass ein gespeicherter Stand der alten Art die Seite nicht bricht. Torf nur mit Quelle, sonst weglassen. Bewegungspfeil verdeckt: Masse und Tempo nur im Bild, nicht im Text. (Orchestrator)
 
 ### Answers
 
@@ -128,24 +129,28 @@ Quellen: keine neuen; Speicher-Rückgaben aus der Tabelle der Seite (Fraunhofer 
 
 ### Tasks
 
-- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+- [x] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
       order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
       write it in parallel, if any.
-- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+- [x] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
       `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
-- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+- [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
 - [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
 
 ### Content method
 
-<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
-cannot. Something new goes into the guide in the slice that adds it. -->
-<!-- An explainer: per figure, model and component its learning action in two to four sentences
-(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
-page, which a link. -->
+Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`, `erklaerung`, `uebung` unverändert.
+
+- Musterseite lageenergie-bewegungsenergie: Bahn (Anzeige) mit Balken nur Lage und Bewegung; Einführung „Stell dir vor, du sitzt in einem Wagen ganz oben …“, dann was man sieht (Skala, Balken, Tacho, Energie unter dem Bild) und was man bedient (zwei Regler, „Los“).
+- Kapitel 1 und 2: Energiefluss mit Geschichte auf energie-und-joule („Stell dir vor, die Energie einer Lampe wäre Wasser in Rohren …“), EnergieflussAufgabe mit Geschichte vor `form-fehlt`. Muster „Form in der Kette“ mit mehr Ketten.
+- Kapitel 3: Teilchenfenster (Thermometer) und TeilchenAufgabe mit Geschichte auf temperatur, Kontakt auf thermische-energie; Muster „Rechnen mit Einheit“ (`generated`) für den Strichwert; „Zuordnen aus Daten“ für `weg-der-waerme`; BahnAufgabe pendel mit mehreren halben Schwüngen.
+- Kapitel 4: Muster „Rechnen mit Einheit“ (Bezugshöhe); neu: EnergieflussAufgabe Art `rechnen` (Skizze `.vibe/sketches/runde-2.md`). Neu, weil kein bestehendes Muster die Bewegungsenergie aus Masse und Tempo verlangt und zugleich das Diagramm prüft: Bei jedem sichtbaren Pfeil genügt Zählen. Lernhandlung: Die Lernenden lesen Masse und Tempo im Bild, rechnen ½·m·v² in Kästchen und stellen den Wärmepfeil ein; nach „Prüfen“ zeigt der verdeckte Pfeil seine Breite. `bilanz-negativ` als Auswahl mit vier Messungen.
+- Kapitel 5: „Rechnen mit Einheit“ (`leistung-verdoppelt`), Zuordnen und Ordnen mit Zahlen statt Alltagswerten, EnergieflussAufgabe gesamt mit Umkehrung.
+- Kapitel 6: GemeindeMix ohne Speicher auf energiequellen; Geschichte für GemeindeMix und MixAufgabe; „Rechnen mit Einheit“ mit Werten aus der Tabelle der Seite (`speicher-form`); Fehlvorstellungen mit Tabellen als `material`.
+- Voraussetzungen ohne eigene Übung: wie bisher (Recap in Kapitel 4).
 
 ## Code
 
@@ -166,7 +171,14 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] Musterseite formen/lageenergie-bewegungsenergie: Bahn zeigt Wärme nur mit Reibung (Balken, Legende), Einführung von Bahn und BahnAufgabe mit Geschichte; Test; Laientest der Seite. Kein Sub-Agent (gemeinsame Komponente).
+- [ ] Kapitel 1 und 2: Einführung mit Geschichte für Energiefluss (energie-und-joule) und EnergieflussAufgabe (energieumwandlung); EnergieflussAufgabe kette: mehr Ketten, Eingang verdeckbar, Distraktoren aus der Kette, naiv-Test. Kein Sub-Agent.
+- [ ] Kapitel 3 waerme: Teilchenfenster und TeilchenAufgabe mit Geschichte (temperatur, thermische-energie), Modellzeit auf waermetransport; richtig-messen, hand-misst (Strichwert), weg-der-waerme (Datensatz), pendel-hoehe (mehrere halbe Schwünge); naive Löser; Laientest nach der ersten Seite. Kein Sub-Agent.
+- [ ] Kapitel 4 bilanz: hoehe-aus-energie (Bezugshöhe), bilanz-pfeil (EnergieflussAufgabe rechnen, verdeckter Bewegungspfeil), bilanz-negativ, Pools waerme-am-fuss und bewegungsenergie-auto mindestens 67; naive Löser; Laientest. Kein Sub-Agent.
+- [ ] Kapitel 5 leistung: watt-zuordnen, leistungen-ordnen, watt-insgesamt, leistung-verdoppelt (generated), kette-gesamt (Stufen 20-95 %, Umkehrung, mindestens 67), aufnahme-aus-nutz (Abwärme); naive Löser; Laientest. Kein Sub-Agent.
+- [ ] Kapitel 6 versorgung: GemeindeMix ohne Speicher-Regler und -Legende auf energiequellen, Geschichte für GemeindeMix und MixAufgabe; regenerativ-immer, regenerativ-auswahl, speicher-form (generated aus Tabelle), speicher-rest, urteil-begruenden, bester-mix; naive Löser; Laientest. Kein Sub-Agent.
+- [ ] Fremder Laientest und Fachprüfung der ganzen App (Runde 2), Funde in .vibe/laientest.md, Abschnitt Runde 2, beheben; gespeicherter Stand alter Übungsarten bricht keine Seite. Laientest und Fachprüfung als Sub-Agenten ohne Kontext.
+<!-- tasks: slices (7 added): one per competency, as written in Plan -->
 - [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
 - [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
