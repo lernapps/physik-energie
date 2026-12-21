@@ -76,7 +76,7 @@ blocks:
           - value: "E * (laden + entladen) / 200"
             message: Die beiden Wirkungsgrade wirken nacheinander. Du darfst sie nicht mitteln, sondern musst sie multiplizieren.
           - value: "E * entladen / 100"
-            message: Du hast das Laden vergessen. Auch dabei geht ein Teil als Abwärme verloren.
+            message: Du hast das Laden vergessen. Auch dabei wird ein Teil zu Abwärme und damit entwertet.
         hint: "Erst das Laden, dann vom Gespeicherten das Entladen."
         steps:
           - "Nach dem Laden sind {{E}} · {{laden}} : 100 kWh im Speicher. Davon kommen {{entladen}} % heraus: {{answer}} kWh."

@@ -11,23 +11,23 @@ blocks:
         text: |
           Nach dieser Seite kannst du den Wirkungsgrad eines Geräts bestimmen und zwei Geräte vergleichen. Du kennst die Energieentwertung und das Rechnen mit Leistung.
 
-          Zwei Lampen leuchten gleich hell. Die Glühlampe braucht 60 W, die LED-Lampe 9 W. Die Diagramme zeigen für jede, wie viel von der aufgenommenen Leistung als Licht herauskommt. Wer nutzt die Energie besser?
+          Zwei Lampen leuchten etwa gleich hell. Die Glühlampe braucht 60 W, die LED-Lampe 9 W. Die Diagramme zeigen für jede, wie viel von der aufgenommenen Leistung als Licht herauskommt. Wer nutzt die Energie besser?
       - type: vue-component
         id: zwei-lampen
         component: Energiefluss
         props:
           name: Eine Glühlampe mit 60 Watt, deren Pfeile die Leistung in Watt zeigen
           einheit: W
-          zelle: 5
+          zelle: 4
           kasten: [Glühlampe]
-          ein: 12
+          ein: 15
           nutz: [1]
-          abwaerme: [11]
+          abwaerme: [14]
           eingangName: elektrisch
           nutzNamen: [Licht]
           zahlen: true
         nojs: |
-          Eine Glühlampe nimmt 60 Watt auf und gibt 5 Watt als Licht und 55 Watt als Wärme ab.
+          Eine Glühlampe nimmt 60 Watt auf und gibt 4 Watt als Licht und 56 Watt als Wärme ab.
       - type: vue-component
         id: led-lampe
         component: Energiefluss
@@ -37,13 +37,13 @@ blocks:
           zelle: 1
           kasten: [LED-Lampe]
           ein: 9
-          nutz: [5]
-          abwaerme: [4]
+          nutz: [3]
+          abwaerme: [6]
           eingangName: elektrisch
           nutzNamen: [Licht]
           zahlen: true
         nojs: |
-          Eine LED-Lampe gleicher Helligkeit nimmt 9 Watt auf und gibt 5 Watt als Licht und 4 Watt als Wärme ab.
+          Eine LED-Lampe ähnlicher Helligkeit nimmt 9 Watt auf und gibt 3 Watt als Licht und 6 Watt als Wärme ab.
   - type: section
     id: erklaerung
     title: Nutzen durch Aufwand
@@ -55,7 +55,7 @@ blocks:
         formula: '\eta = \frac{E_{\text{nutz}}}{E_{\text{zu}}} = \frac{P_{\text{nutz}}}{P_{\text{zu}}}'
       - type: text
         text: |
-          Bei der Glühlampe sind das $\frac{5}{60} \approx 8\,\%$, bei der LED $\frac{5}{9} \approx 56\,\%$. Beide geben gleich viel Licht, die LED braucht viel weniger Strom.
+          Bei der Glühlampe sind das $\frac{4}{60} \approx 7\,\%$, bei der LED $\frac{3}{9} \approx 33\,\%$. Beide leuchten etwa gleich hell, die LED braucht viel weniger elektrische Energie.
           Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade: Hat das erste 50 % und das zweite 40 %, kommen $0{,}5 \cdot 0{,}4 = 0{,}2$, also 20 % an. Den Aufwand findest du durch Umstellen: $P_{\text{zu}} = P_{\text{nutz}} : \eta$. Dabei ist $E_{\text{zu}}$ die zugeführte, $E_{\text{nutz}}$ die nützlich abgegebene Energie. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
       - type: note
         title: Merke
@@ -115,13 +115,13 @@ blocks:
             info: Bei einem Gerät, das nur Strom aufnimmt, darf der Nutzen nicht größer als der Aufwand sein. Mehr als 100 % würde Energie aus dem Nichts machen.
           - text: Das kann stimmen, wenn das Gerät sehr gut gebaut ist.
             correct: false
-            info: Auch das beste Gerät kann nicht mehr Energie abgeben, als es aufnimmt.
+            info: Ein Gerät, das nur Strom aufnimmt, kann nicht mehr Energie abgeben, als es aufnimmt.
           - text: Das kann stimmen, denn 100 % ist nur ein Richtwert.
             correct: false
             info: 100 % ist eine Grenze, kein Richtwert. Darüber wäre die Energieerhaltung verletzt.
           - text: Das stimmt immer bei Heizgeräten, weil Wärme mehr wert ist als Strom.
             correct: false
-            info: Ein Heizlüfter wandelt Strom in Wärme um, und mehr als die aufgenommene Energie kommt nicht heraus.
+            info: Ein Heizlüfter wandelt Strom in Wärme um, mehr als die aufgenommene Energie kommt nicht heraus.
         explanation: Der Wirkungsgrad ist höchstens 1. Eine Wärmepumpe liefert mehr Wärme als Strom, weil sie Umgebungswärme mitnutzt. Zählt man diese Wärme zum Aufwand, ist der Wirkungsgrad auch dort höchstens 1.
       - type: true-false
         id: wirkungsgrad-joule

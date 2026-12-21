@@ -58,10 +58,11 @@ function ziele(seed: number): { tagNr: number; grenzen: Grenzen; text: string; l
         typ === 0
           ? { zukaufMax: Math.round(tagesBedarf * 0.2), flaecheMax: flaeche }
           : typ === 1
-            ? { co2Max: Math.round(tagesBedarf * 0.04), flaecheMax: flaeche }
+            ? { co2Max: Math.round(tagesBedarf * 0.06), flaecheMax: flaeche }
             : { zukaufMax: Math.round(tagesBedarf * 0.4), abgeregeltMax: 20, flaecheMax: flaeche };
       const gut = alle.filter((x) => erfuellt(x.e, grenzen));
-      if (gut.length >= 8 && gut.length <= 700) {
+      // mehrere, voneinander verschiedene Lösungen: nicht nur der Maximalausbau mit allen Windrädern
+      if (gut.length >= 8 && gut.length <= 700 && gut.filter((x) => x.m.wind < GRENZEN.wind[1]).length >= 6) {
         // die Lösung der Aufgabe: der Mix mit der kleinsten Fläche, dann dem kleinsten Speicher
         const best = [...gut].sort((a, b) => a.e.flaeche - b.e.flaeche || a.m.speicher - b.m.speicher)[0]!;
         const teile: string[] = [];

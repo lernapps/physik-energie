@@ -35,7 +35,7 @@ blocks:
       - type: text
         text: |
           Jedes Kraftwerk wandelt in einer Kette Energie in elektrische Energie um. Was vorne hineingeht, unterscheidet die Arten: Bei **Kohle- und Gaskraftwerken** ist es chemische Energie, bei **Kernkraftwerken** Kernenergie, bei **Wasserkraftwerken** Lageenergie des Wassers, bei **Windkraftanlagen** Bewegungsenergie des Windes, bei **Solarzellen** Strahlungsenergie. Der Generator am Ende wandelt die Bewegung in Strom um. Wie er arbeitet, erklärt eine andere App.
-          Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasser und Wind brauchen keine Wärmestufe, darum kommt von ihrer Energie ein größerer Teil als Strom an. Windräder können dem Wind höchstens knapp 60 % seiner Energie entnehmen, denn er muss hinter dem Rotor noch weiterwehen.
+          Bei Kohle, Gas und Kernenergie läuft die Kette über Wärme und Dampf: Das kostet viel Abwärme, am meisten an der Turbine, die nur einen Teil der Wärme in Bewegung wandeln kann. Wasserkraft braucht keine Wärmestufe, darum kommt von ihrer Energie ein größerer Teil als Strom an. Windräder brauchen sie auch nicht, können dem Luftstrom aber höchstens knapp 60 % seiner Energie entnehmen, denn er muss hinter dem Rotor noch weiterwehen. Beim Wind zählt nur die Energie des Luftstroms, ein Brennstoff kostet er nicht.
       - type: table
         caption: Wirkungsgrade der ganzen Kette, gerundet (Umweltbundesamt, Fraunhofer ISE)
         header: [Kraftwerk, Wirkungsgrad]
@@ -61,7 +61,7 @@ blocks:
         component: EnergieflussAufgabe
         props:
           art: kette
-          frage: In der Kette eines Kraftwerks ist eine Energieform verdeckt. Welche Form passt an die Stelle des Fragezeichens?
+          frage: In der Kette eines Geräts oder Kraftwerks ist eine Energieform verdeckt. Die Wärme ist weggelassen. Welche Form passt an die Stelle des Fragezeichens?
         examples:
           accepted:
             - { answer: elektrisch, seed: 1 }
@@ -88,7 +88,7 @@ blocks:
           - Thermische Energie des Dampfes
           - Bewegungsenergie der Turbine
           - Elektrische Energie des Generators
-        explanation: Im Reaktor entsteht Wärme, sie erzeugt Dampf, der Dampf treibt die Turbine an, und der Generator macht Strom. Wie man Kernenergie beurteilt, ist hier nicht das Thema.
+        explanation: Im Reaktor entsteht Wärme, sie erzeugt Dampf, der Dampf treibt die Turbine an, und der Generator wandelt die Bewegung in elektrische Energie um. Wie man Kernenergie beurteilt, ist hier nicht das Thema.
       - type: single-choice
         id: wasser-gas
         text: Warum hat ein Wasserkraftwerk einen höheren Wirkungsgrad als ein Kohlekraftwerk?

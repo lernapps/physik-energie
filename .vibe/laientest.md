@@ -34,6 +34,25 @@ Behoben: Wirkungsgrad-Seite zeigt beide Lampen; `kette-gesamt` sagt, dass die Pf
 
 Bewusst gelassen: `ziele-erfuellen` ist ein Modell, das man durch Probieren löst; die Seite liefert die Kriterien, nicht die Lösung. Der Baustein verlangt ein Urteil, das mehr als ein Ergebnis zulässt: Die Prüfung fragt nach einer Eigenschaft (alle Ziele erfüllt), mehrere Mixe sind richtig. `quelle-einordnen` ist Alltagswissen für die meisten Einträge; der Baustein „Beispiele nennen“ ist es auch, die Speicher-Einträge brauchen die Seite.
 
-## Fachprüfung
+## Fachprüfung (zwei Durchgänge: Kapitel 1 bis 3 und 4 bis 6, je nach der Prüfliste des Auftrags)
 
-Läuft (zwei Durchgänge, Kapitel 1 bis 3 und 4 bis 6). Ergebnis siehe unten, sobald die Berichte vorliegen.
+Rechenfehler: keine, in beiden Durchgängen alle Varianten der Zufallsübungen nachgerechnet. Wirkungsgrad nirgends über 1. Kernkraft nur als Umwandlungskette, Wärmestrahlung nur qualitativ, Kriterien im Kapitel „Energie für alle“ offen, keine Note.
+
+Funde und Behebung:
+
+- „hauptsächlich“ in der Umwandlungsübung war bei Lampe, Lautsprecher und Solarzelle falsch (Wärme überwiegt). Die Frage heißt jetzt „soll als Nutzenergie herauskommen“.
+- Die Kette im Einstieg und die Übung „Form fehlt“ hatten gleich breite Pfeile ohne Wärme, im Widerspruch zur Bilanzregel. Der Text sagt jetzt, dass die Wärme hier weggelassen ist und auf der Seite „Energieerhaltung“ dazukommt; der Alt-Text nennt keine Kästchenzahlen mehr.
+- „Mehr thermische Energie?“ galt nur mit Kelvin. Die Aufgaben sind jetzt so gewählt, dass Rechnen mit °C und mit Kelvin dieselbe Lösung geben (ein Test prüft es).
+- „Strom ist elektrische Energie“, „kalter Körper hat wenig thermische Energie“, „nicht mehr nutzbar“ (jetzt „kaum noch nutzbar“), „Teilchen bleiben, wo sie sind“, Uran „in Millionen Jahren entstanden“, „Wärmepumpe“ als Distraktor (jetzt „Wärmespeicherung“), „Verlust“ ohne Erklärung in Rückmeldungen: Texte berichtigt.
+- Lampenwerte: Glühlampe 4 W Licht von 60 W (7 %), LED 3 W von 9 W (33 %), nach TRILUX und enviam; Kette der Wasser- und Windkraft: Wind mit Luftstrom als Bezug erklärt. Die Beispielwerte in der Bilanz-Übung sind als erfunden gekennzeichnet (Bewegungsenergie von Kran und Aufzug ist in Wirklichkeit viel kleiner).
+- Gemeinde-Modell: Annahmen stehen jetzt auf der Seite (3 MW je Windrad, 0,4 t CO2 je MWh nach Umweltbundesamt, 0,5 ha je Windrad, 1,2 ha je MW Solar, Speicher 0,9). Die Ziel-Aufgaben haben jetzt mehrere voneinander verschiedene Lösungen, nicht nur den Maximalausbau.
+- Rückmeldungen, die die Lösung nannten (`kerze`, `erzeugen`, `billard`, `ladegeraet`, `speicher-groesse`): gekürzt.
+
+Anteil der Übungen über das Wiederholen hinaus (Einschätzung der Fachprüfer): 19 bis 20 von 47 (Kapitel 1 bis 3), 26 von 47 (Kapitel 4 bis 6).
+
+Bewusst gelassen:
+
+- Kein Urteil in freien Worten: Der Baustein „vergleichen und bewerten“ wird mit `ziele-erfuellen` (mehrere Mixe), `ziele-gegensatz`, `urteil-begruenden` und `bester-mix` geübt. Eine freie Antwort bräuchte eine `open-task` und damit ein `scope` für jede Seite (Tutor); das ist für die erste Version zu viel.
+- Reine Einsetz- und Zuordnungsübungen (`lageenergie-wagen`, `pfeil-watt`, `kraftwerk-quelle`): Die Bausteine sind Einsetzen und Zuordnen; die Seiten prüfen daneben Fehler, Vergleiche und Umkehraufgaben.
+- Generator mit 89 % im Gaskraftwerk-Bild: Das Raster hat 16 Kästchen; der Gesamtwert (50 %) stimmt.
+- Kleine Pools der Zufallsaufgaben (9 bis 16 verschiedene bei `kette-gesamt`, `waerme-am-fuss`, `bewegungsenergie-auto`).

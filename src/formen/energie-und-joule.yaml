@@ -16,16 +16,16 @@ blocks:
         props:
           name: Eine 60-Watt-Glühlampe in einer Sekunde, mit Zahlen an den Pfeilen
           einheit: J
-          zelle: 5
+          zelle: 4
           kasten: [Glühlampe]
-          ein: 12
+          ein: 15
           nutz: [1]
-          abwaerme: [11]
+          abwaerme: [14]
           eingangName: elektrisch
           nutzNamen: [Licht]
           zahlen: true
         nojs: |
-          Ein Energieflussdiagramm einer Glühlampe in einer Sekunde. Hinein gehen 60 Joule elektrische Energie, heraus kommen 5 Joule Licht und 55 Joule Wärme. Jedes Kästchen im Pfeil sind 5 Joule.
+          Ein Energieflussdiagramm einer Glühlampe in einer Sekunde. Hinein gehen 60 Joule elektrische Energie, heraus kommen 4 Joule Licht und 56 Joule Wärme. Jedes Kästchen im Pfeil sind 4 Joule.
   - type: section
     id: erklaerung
     title: Joule, Kilojoule und Wattstunde

@@ -18,16 +18,16 @@ blocks:
         props:
           name: Eine 60-Watt-Glühlampe, an den Pfeilen steht die Leistung in Watt
           einheit: W
-          zelle: 5
+          zelle: 4
           kasten: [Glühlampe]
-          ein: 12
+          ein: 15
           nutz: [1]
-          abwaerme: [11]
+          abwaerme: [14]
           eingangName: elektrisch
           nutzNamen: [Licht]
           zahlen: true
         nojs: |
-          Ein Energieflussdiagramm einer Glühlampe. Hinein gehen 60 Watt elektrische Leistung, das sind 60 Joule in jeder Sekunde. Heraus kommen 5 Watt als Licht und 55 Watt als Wärme. Ein Kästchen im Pfeil sind 5 Watt.
+          Ein Energieflussdiagramm einer Glühlampe. Hinein gehen 60 Watt elektrische Leistung, das sind 60 Joule in jeder Sekunde. Heraus kommen 4 Watt als Licht und 56 Watt als Wärme. Ein Kästchen im Pfeil sind 4 Watt.
   - type: section
     id: erklaerung
     title: Joule pro Sekunde
