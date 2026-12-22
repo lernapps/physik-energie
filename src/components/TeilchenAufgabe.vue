@@ -38,7 +38,8 @@ watch(
 watch(
   () => props.checked,
   (ja) => {
-    if (ja) abspielen.value += 1;
+    // kein Ausgleich nach „Prüfen“: die Thermometer würden die Endtemperatur zeigen
+    if (ja && props.art === "vergleich") abspielen.value += 1;
   },
 );
 const auswahl = (a: string) => {

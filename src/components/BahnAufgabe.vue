@@ -39,7 +39,8 @@ watch(
 watch(
   () => props.checked,
   (ja) => {
-    if (ja) abspielen.value += 1;
+    // nur das Rennen fährt nach „Prüfen“: Tacho und Pendelhöhe würden die Lösung zeigen
+    if (ja && props.art === "masse") abspielen.value += 1;
   },
 );
 const auswahl = (a: string) => {

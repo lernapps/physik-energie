@@ -227,7 +227,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return "Lies die Säule an der Skala ab. Zwischen zwei beschrifteten Strichen liegen kleine Striche: Zähle sie ab, und achte darauf, wo die Skala beginnt.";
     case "vergleich": {
       if (answer === erste)
-        return "Du hast beide Male den heißeren Körper gewählt. Die Temperatur sagt, wie schnell die Teilchen im Mittel sind. Die thermische Energie hängt auch davon ab, wie viele Teilchen es sind.";
+        return "Bei der Energie hast du dasselbe gewählt wie bei der Temperatur. Die Temperatur sagt, wie schnell die Teilchen im Mittel sind. Die thermische Energie hängt auch davon ab, wie viele Teilchen es sind.";
       if (answer === zweite)
         return "Du hast beide Male den Körper mit mehr Teilchen gewählt. Die Temperatur hängt nicht von der Zahl der Teilchen ab: Lies sie an den Thermometern ab.";
       const [t] = String(answer).split(",");
@@ -290,7 +290,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
     mistake: "Den heißeren Körper gewählt, auch für die thermische Energie.",
   },
   ausgleich: {
-    task: "Zwei Körper mit verschieden vielen Teilchen und verschiedenen Temperaturen werden zusammengeschoben. Das Kind gibt die Endtemperatur in °C an; danach läuft der Ausgleich in Echtzeit.",
+    task: "Zwei Körper mit verschieden vielen Teilchen und verschiedenen Temperaturen werden zusammengeschoben. Das Kind gibt die Endtemperatur in °C an.",
     mistake: "Den Mittelwert der Temperaturen genommen, ohne die Zahl der Teilchen zu beachten.",
   },
 };

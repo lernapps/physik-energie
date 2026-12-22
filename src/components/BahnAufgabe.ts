@@ -463,7 +463,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
     mistake: "Nur die Massen verglichen: der schwerere Wagen hat mehr Energie.",
   },
   tempo: {
-    task: "Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an; danach fährt der Wagen in Echtzeit.",
+    task: "Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an.",
     mistake: "Den Faktor ½ der Bewegungsenergie vergessen: v² = g·h statt v² = 2·g·h.",
   },
   waerme: {
@@ -480,7 +480,7 @@ export const about = {
   task: Object.values(ABOUT)
     .map((a) => a.task)
     .join(" Oder: "),
-  answer: "Eine Auswahl oder eine Zahl; danach „Prüfen“, und die Bahn fährt in Echtzeit.",
+  answer: "Eine Auswahl je Wagen oder eine Zahl; danach „Prüfen“. Beim Rennen fahren die Wagen danach in Echtzeit.",
   correct:
     "Richtig ist, was die Rechnung aus Energie.ts für die gezeigte Bahn ergibt: Lageenergie wird zu Bewegungsenergie und Wärme, die Summe bleibt gleich.",
   mistakes: Object.values(ABOUT).map((a) => a.mistake),
