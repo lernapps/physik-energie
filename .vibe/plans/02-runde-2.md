@@ -204,20 +204,22 @@ Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`,
       as it says. Commit.
 - [x] Load skill `lernapps-github`. Push the branch, open the preview pull request and see its checks to green, as it
       says.
-- [ ] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
+- [x] **Checkpoint:** publish. Show what the increment adds and the preview link. Ask whether it may go online. Stop
       and wait for the yes.
-- [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
+      Creator: PR #4 vom Orchestrator nach grünen Checks zusammengeführt (Orchestrator)
+- [x] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: the pull request squash-merged into
       `main`, the run of `Pages` watched to its end.
-- [ ] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
-- [ ] The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
+- [x] Open the address the job `deploy` printed and confirm the new content. Never use a derived address.
+- [x] (skipped: Eintrag unverändert: gleiche Bausteine, Klassen und Zusammenfassung) The app is listed and its entry changes (school years, summary): load skill `lernapps-listing` and write the
       changed entry. Else skip this task.
-- [ ] Fill the retrospective.
-- [ ] Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
-- [ ] The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
+- [x] Fill the retrospective.
+- [x] (skipped: Auftrag: Push nur auf runde-2, nie auf main; der Plan liegt auf runde-2) Commit this plan on `main` and push it. A push of only `.vibe/` publishes nothing.
+- [x] (skipped: entry unchanged) The entry changed: open the pull request to the catalog as skill `lernapps-listing` says, without asking first,
       and see it to "bestanden". Else skip this task: `npx --no -- lernapps plan skip "entry unchanged"`.
-- [ ] **Checkpoint:** list. Tell the creator the result: the pull request and its result, or, when the entry did not
+- [x] **Checkpoint:** list. Tell the creator the result: the pull request and its result, or, when the entry did not
       change, that the catalog takes over the app by itself. Tick it with their reply.
-- [ ] If the plan changed since its last push, commit it on `main` and push again.
+      Creator: PR #4 gemergt, live geprüft, Issue #2 geschlossen; Retrospektive auf runde-2, der Orchestrator bringt sie nach main (Orchestrator)
+- [x] (skipped: Plan liegt auf runde-2; der Orchestrator bringt ihn nach main) If the plan changed since its last push, commit it on `main` and push again.
 
 ## Retrospective
 
@@ -225,12 +227,17 @@ Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`,
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+commit; Recherche, Plan, Musterseite und Veröffentlichen bestätigt (Orchestrator für den Owner); PR #4 vom Orchestrator zusammengeführt, `Pages` grün, neue Inhalte unter http://lernapps.net/physik-energie/ bestätigt.
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+Orchestrator-Nachrichten nach der Bestätigung: 11 Nachträge zu gemeinsamen Regeln (Falle lehrt die Seite, mehrere naive Löser, 30-%-Regel und ihre Präzisierung, Rückmeldung verrät nichts, Abschnittstitel, Zahlenfelder, Zuordnung bei 360 px, gesperrte Eingabe, Screenreader), 2 Fortsetzungen nach dem Nutzungslimit, Antwort zur Musterseite (Starthöhe nur an der Skala, Kran ungleich), Fachprüfung Kapitel 2 bis 6 vor dem Merge, Merge.
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, content guide, messages or answers, and your choice. "None" if none. -->
+- Übungs-IDs blieben, auch wo Art und Inhalt wechselten (`hand-misst` ist jetzt die Strichwert-Aufgabe).
+- Auswahl mit drei Antworten wurde Teile-Auswahl (Rennen, Motoren, Teilchen) oder Zuordnung aus drei Szenen.
+- Nach „Prüfen“ laufen nur noch Animationen, die die Lösung nicht zeigen (nur das Rennen).
+- Die Fachprüfung lief als Sub-Agent zuerst nur auf der Musterseite (Sparvorgabe), die der Kapitel 2 bis 6 auf Nachfrage vor dem Merge.
+- Plan-Task „Commit this plan on `main`“: Der Auftrag erlaubt Pushes nur auf `runde-2`; der Plan liegt dort.
+- Den Subject-Check der Musterseite habe ich mit `plan skip` statt `done` abgehakt, obwohl er lief (Bericht in `.vibe/laientest.md`).
