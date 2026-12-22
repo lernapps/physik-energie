@@ -117,7 +117,7 @@ blocks:
           - text: A hat mehr, aber nur etwas mehr, denn B ist schwerer.
             correct: false
             info: Vergleiche die Produkte aus Masse und Höhe noch einmal genau.
-        explanation: Es zählt das Produkt aus Masse und Höhe. A hat 4000, B hat 2000 (mal g).
+        explanation: Es zählt das Produkt aus Masse und Höhe.
       - type: true-false
         id: lageenergie-doppelt
         text: Hebt man denselben Körper auf die doppelte Höhe, hat er doppelt so viel Lageenergie.

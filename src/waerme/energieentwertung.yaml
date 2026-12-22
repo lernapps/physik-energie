@@ -11,9 +11,9 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, warum man nie alle Energie nutzen kann, obwohl keine verloren geht. Du kennst die Energieerhaltung und die thermische Energie.
 
-          Stell dir eine Schaukel vor, die du einmal anstößt und dann in Ruhe lässt. Sie schwingt hin und her, jedes Mal etwas weniger hoch, bis sie stillsteht. Wohin ist ihre Energie gegangen?
+          Stell dir eine Schaukel vor, die du einmal anstößt und dann in Ruhe lässt. Sie schwingt jedes Mal etwas weniger hoch, bis sie stillsteht. Wohin ist ihre Energie gegangen?
 
-          Das Bild zeigt so ein Pendel. Die Skala links zeigt die Höhe in cm. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein: Je größer sie ist, desto mehr Wärme entsteht je Schwung. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher: Was passiert mit dem Balken, und wie hoch kommt das Pendel nach einigen Schwüngen? Probiere erst ohne, dann mit Reibung.
+          Das Bild zeigt so ein Pendel. Die Skala links zeigt die Höhe in cm. Der Balken unten zeigt Lage, Bewegung und Wärme. Mit dem Regler stellst du die Reibung ein: Je größer sie ist, desto mehr Wärme entsteht je Schwung. „Los“ lässt das Pendel zehn Sekunden in Echtzeit schwingen. Sage vorher, was mit dem Balken passiert. Probiere erst ohne, dann mit Reibung.
       - type: vue-component
         id: pendel-ausprobieren
         component: Bahn
@@ -35,9 +35,9 @@ blocks:
     blocks:
       - type: text
         text: |
-          Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Am höchsten Punkt hat es nur Lageenergie, und die ist zur Höhe proportional: Wird bei einem halben Schwung ein Fünftel der Energie zu Wärme, ist das Pendel auf der anderen Seite ein Fünftel weniger hoch. Ein halber Schwung ist der Weg von einer Seite zur anderen. Beim nächsten halben Schwung wird wieder ein Fünftel zu Wärme, aber ein Fünftel von dem, was das Pendel dann noch hat: Aus 50 cm werden erst 40 cm, dann 32 cm, nicht 30 cm. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer. Zusammen bleibt die Summe gleich.
-          Diese Wärme steckt aber in unzähligen Teilchen der Umgebung, jedes nur ein bisschen schneller. Sie wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen, etwa um das Pendel wieder anzutreiben.
-          Im Alltag sagt man dazu „Verlust“, zum Beispiel Wärmeverlust. Gemeint ist nicht, dass Energie verloren geht. Gemeint ist, dass nützliche Energie zu Wärme in der Umgebung wird. Darum hat jedes Energieflussdiagramm dieser App einen grauen Pfeil für die Abwärme.
+          Wird das Pendel mit Reibung langsamer, geht keine Energie weg. Am höchsten Punkt hat es nur Lageenergie, und die ist zur Höhe proportional: Wird bei einem halben Schwung ein Fünftel der Energie zu Wärme, ist das Pendel auf der anderen Seite ein Fünftel weniger hoch. Ein halber Schwung ist der Weg von einer Seite zur anderen. Beim nächsten halben Schwung wird wieder ein Fünftel zu Wärme, aber ein Fünftel von dem, was das Pendel dann noch hat: Aus 50 cm werden erst 40 cm, dann 32 cm, nicht 30 cm. Die Reibung macht aus Bewegung **Wärme**: Faden, Luft und Aufhängung werden ein wenig wärmer.
+          Diese Wärme steckt in unzähligen Teilchen der Umgebung und wird nie von selbst wieder zu Bewegung des Pendels. Die Energie ist **entwertet**: Sie ist noch da, aber du kannst sie nicht mehr für den Zweck nutzen, etwa um das Pendel wieder anzutreiben.
+          Sagt der Alltag „Verlust“, etwa Wärmeverlust, meint er: Nützliche Energie wird zu Wärme in der Umgebung. Darum hat jedes Energieflussdiagramm dieser App einen grauen Pfeil für die Abwärme.
       - type: definition
         term: Energieentwertung
         explanation: Bei jeder echten Umwandlung wird ein Teil der Energie zu thermischer Energie in der Umgebung. Sie ist nicht verloren, aber sie lässt sich kaum noch nutzen.
