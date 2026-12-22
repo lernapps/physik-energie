@@ -145,7 +145,7 @@ const einheitH = computed(() => (pendel.value ? "cm" : "m"));
 const faktorH = computed(() => (pendel.value ? 100 : 1));
 const schrittH = computed(() => {
   const bis = (pendel.value ? 0.8 : yTop.value) * faktorH.value;
-  const liste = [10, 20, 50, 5, 100];
+  const liste = [5, 10, 20, 50, 100];
   const s = pendel.value ? 20 : (liste.find((l) => bis / l <= 6 && l >= 5) ?? 5);
   return s;
 });

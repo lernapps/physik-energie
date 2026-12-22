@@ -54,13 +54,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Stell dir ein Rennen vor: Drei Wagen A, B und C rollen gleichzeitig ohne Reibung los. Über jeder Bahn stehen Masse und Starthöhe. Wähle für B und C, wie ihre Bewegungsenergie unten im Vergleich zu A ist. Nach „Prüfen“ fahren die Wagen in Echtzeit.
+          Stell dir ein Rennen vor: Drei Wagen A, B und C rollen gleichzeitig ohne Reibung los. Über jeder Bahn steht die Masse, die Starthöhe liest du an der Skala ab. Wähle für B und C, wie ihre Bewegungsenergie unten im Vergleich zu A ist. Nach „Prüfen“ fahren die Wagen in Echtzeit.
       - type: vue-component
         id: wagen-vergleichen
         component: BahnAufgabe
         props:
           art: masse
-          frage: Drei Wagen rollen ohne Reibung aus der Ruhe ins Tal. Masse und Starthöhe stehen über den Bahnen.
+          frage: Drei Wagen rollen ohne Reibung aus der Ruhe ins Tal. Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala.
         examples:
           accepted:
             - { answer: "weniger,mehr", seed: 1 }
@@ -70,18 +70,18 @@ blocks:
             - { answer: "mehr,mehr", seed: 2 }
       - type: single-choice
         id: lageenergie-abhaengig
-        text: Ein Kran hebt eine Kiste von 500 kg auf 4 m Höhe. Ein zweiter Kran hebt eine Kiste von 250 kg auf 8 m Höhe. Welche Kiste hat dann mehr Lageenergie?
+        text: Ein Kran hebt eine Kiste von 500 kg auf 4 m Höhe. Ein zweiter Kran hebt eine Kiste von 300 kg auf 7 m Höhe. Welche Kiste hat dann mehr Lageenergie?
         options:
-          - text: Beide Kisten haben gleich viel Lageenergie.
+          - text: Die Kiste mit 300 kg.
             correct: true
-            info: Rechne für beide Kisten Masse mal Höhe. Beide Male kommt 2000 heraus.
-          - text: Die Kiste mit 500 kg, weil sie schwerer ist.
+            info: Masse mal Höhe ist bei ihr 2100, bei der schwereren Kiste 2000. Die größere Höhe wiegt die kleinere Masse mehr als auf.
+          - text: Die Kiste mit 500 kg.
             correct: false
             info: Die Masse zählt, aber nicht allein. Vergleiche Masse mal Höhe.
-          - text: Die Kiste mit 250 kg, weil sie höher hängt.
+          - text: Beide Kisten gleich viel.
             correct: false
-            info: Die Höhe zählt, aber nicht allein. Vergleiche Masse mal Höhe.
-          - text: Keine der beiden, weil die Kisten still hängen.
+            info: Die eine ist schwerer, die andere hängt höher. Ob sich das genau ausgleicht, zeigt erst Masse mal Höhe.
+          - text: Keine, die Kisten hängen still.
             correct: false
             info: Lageenergie hat ein Körper wegen seiner Höhe, auch wenn er sich nicht bewegt. Ohne Bewegung fehlt nur die Bewegungsenergie.
         explanation: Lageenergie wächst im gleichen Verhältnis wie Masse und Höhe. Darum vergleicht man Masse mal Höhe.

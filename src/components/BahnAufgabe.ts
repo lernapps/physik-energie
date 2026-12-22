@@ -117,7 +117,8 @@ function masse(seed: number): Task {
       form: "tal",
       hoehe: h,
       masse: m,
-      titel: `Wagen ${n}: ${zahl(m, 0)} kg, Start in ${zahl(h, 0)} m Höhe`,
+      // die Starthöhe liest man an der Skala ab (Striche alle 5 m), die Masse steht über der Bahn
+      titel: `Wagen ${n} · ${zahl(m, 0)} kg`,
       zeigen: [],
       hoeheMax: 21,
       tachoMax: 20,
@@ -458,7 +459,7 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, { task: string; mistake: string }> = {
   masse: {
-    task: "Drei Wagen A, B und C rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Masse und Höhe stehen über den Bahnen. Das Kind wählt für Wagen B und für Wagen C, ob er am Fuß mehr, gleich viel oder weniger Bewegungsenergie hat als Wagen A.",
+    task: "Drei Wagen A, B und C rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala. Das Kind wählt für Wagen B und für Wagen C, ob er am Fuß mehr, gleich viel oder weniger Bewegungsenergie hat als Wagen A.",
     mistake: "Nur die Massen verglichen: der schwerere Wagen hat mehr Energie.",
   },
   tempo: {
