@@ -68,7 +68,13 @@ const BEREICHE: readonly (readonly [number, number])[] = [
 function ablesen(seed: number): Task {
   const next = zufall(seed);
   const [lo, hi] = wahl(next, BEREICHE);
-  const t = lo + 3 + Math.floor(next() * (hi - lo - 5));
+  // die Säule endet immer auf einem kurzen Strich (wie im Teilchenfenster: Striche alle 2 Grad bis 60 Grad Bereich, sonst
+  // alle 5 Grad), nie auf einem Strich mit Zahl: Man muss die Striche abzählen
+  const klein = hi - lo <= 60 ? 2 : 5;
+  const gross = hi - lo <= 60 ? 10 : 20;
+  const moegliche: number[] = [];
+  for (let x = Math.ceil((lo + 2) / klein) * klein; x <= hi - 2; x += klein) if (x % gross !== 0) moegliche.push(x);
+  const t = wahl(next, moegliche);
   return {
     art: "ablesen",
     bild: bild({ name: "Ein Thermometer mit Skala", modus: "thermometer", tA: t, bereichMin: lo, bereichMax: hi }),

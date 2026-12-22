@@ -19,6 +19,6 @@
 - { name: "ein Warmwasserspeicher im Keller", art: Speicher }
 - { name: "ein Schwungrad im Rechenzentrum", art: Speicher }
 - { name: "ein Druckluftspeicher", art: Speicher }
-- { name: "die Batterie im Rauchmelder", art: Speicher }
+- { name: "der Akku einer Bohrmaschine", art: Speicher }
 - { name: "das Flüssiggas aus der Erdölförderung", art: erschöpfbar }
 - { name: "ein Latentwärmespeicher mit Salz", art: Speicher }

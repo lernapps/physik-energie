@@ -17,7 +17,7 @@ export const CO2_SOLAR = 0.05;
 export const FLAECHE_WIND = 0.5;
 export const FLAECHE_SOLAR = 1.2;
 
-export type Wind = "windstill" | "mäßig" | "stürmisch";
+export type Wind = "schwach" | "mäßig" | "stürmisch";
 export type Sonne = "bedeckt" | "wolkig" | "klar";
 
 /** Der Bedarf der Gemeinde im Tagesverlauf, Mittel 1 (Morgen- und Abendspitze). */
@@ -27,7 +27,7 @@ const FORM = [
 ];
 const MITTEL = FORM.reduce((s, x) => s + x, 0) / FORM.length;
 
-const WIND_STUFE: Record<Wind, number> = { windstill: 0.1, mäßig: 0.35, stürmisch: 0.75 };
+const WIND_STUFE: Record<Wind, number> = { schwach: 0.1, mäßig: 0.35, stürmisch: 0.75 };
 const SONNE_STUFE: Record<Sonne, number> = { bedeckt: 0.15, wolkig: 0.4, klar: 0.85 };
 
 export interface Tag {
@@ -45,7 +45,7 @@ export interface Tag {
 /** Der gewürfelte Tag zu einem Seed: Wetter und Bedarf. */
 export function wuerfleTag(seed: number): Tag {
   const next = zufall(seed * 7 + 3);
-  const winde: Wind[] = ["windstill", "mäßig", "stürmisch"];
+  const winde: Wind[] = ["schwach", "mäßig", "stürmisch"];
   const sonnen: Sonne[] = ["bedeckt", "wolkig", "klar"];
   const wind = winde[Math.floor(next() * 3)] as Wind;
   const sonne = sonnen[Math.floor(next() * 3)] as Sonne;

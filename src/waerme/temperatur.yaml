@@ -56,9 +56,9 @@ blocks:
           frage: Lies die Temperatur am Thermometer ab. Die Zahlen stehen an den langen Strichen der Skala.
         examples:
           accepted:
-            - { answer: 33, seed: 1 }
+            - { answer: 36, seed: 1 }
           rejected:
-            - { answer: 90, seed: 1 }
+            - { answer: 40, seed: 1 }
       - type: single-choice
         id: messbereich
         text: Du willst die Temperatur von Eiswasser messen, das knapp über 0 °C hat. Welches Thermometer wählst du?

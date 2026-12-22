@@ -111,3 +111,17 @@ Behoben: Bahn ohne Fahrt zeigt keinen Balken mehr (Legende „Bewegung“ blieb 
 Gespeicherter Stand: Der Explainer speichert keine Antworten von Übungen (nur Wahl des Tutors, Videos, Ergebnis der Selbsteinschätzung; diese App hat keine Selbsteinschätzung). Eine Übung, deren Art wechselt (`hand-misst`, `doppelt-so-schnell`, `leistung-verdoppelt`, `speicher-form`, `bilanz-negativ`, `watt-insgesamt`), findet also keinen alten Stand vor. Die Adresse `?<id>=<n>` gibt nur die Aufgabennummer; jede Nummer von 1 bis 67 gibt eine gültige Aufgabe (Tests je Komponente).
 
 Fachprüfung: als Sub-Agent auf der Musterseite (oben). Für die übrigen Seiten hat der Orchestrator keine weiteren Sub-Agenten freigegeben; die neuen Zahlen sind von Hand und durch Tests geprüft: Rutschen-Messungen (C: 2000 J oben, 2025 J unten), Kran 2000 gegen 2100, Heizlüfter und Fernseher je 720 000 J, Mixe der Tabellen (C wird von A dominiert, B, A und D nicht), Speicher 0,9 · 0,9 = 0,81, Rückgaben aus der Tabelle der Seite, Torf etwa 1 mm im Jahr (Universität Oldenburg, Klimaquiz Moor, geöffnet).
+
+## Fachprüfung Kapitel 2 bis 6 (Sub-Agent, Vorschau des Pull Requests #4)
+
+Je Übung 7 bis 8 Aufgaben nachgerechnet, Speicher und Mix aus den Diagrammdaten simuliert: keine falsche Lösung, keine physikalisch falsche Option oder Rückmeldung. Richtwerte geprüft an Wikipedia (Kraftwerk, Wirkungsgrad, Pumpspeicherkraftwerk, Lithium-Ionen-Akkumulator, Power-to-Gas) und Umweltbundesamt (CO2 je kWh Strom 2022 bis 2024: 433, 386, 363 g): alle in Ordnung, 0,4 t/MWh eher hoch, als Rundung vertretbar.
+
+Funde und Behebung:
+- `thermometer-lesen`: Die Säule endete zwischen zwei Strichen. Jetzt endet sie immer auf einem kurzen Strich ohne Zahl (Striche alle 2 bzw. 5 Grad).
+- Gemeinde-Modell: Wetterstufe „windstill“ lieferte noch Wind; heißt jetzt „schwach“. Die Seite nennt jetzt auch das CO2 für Bau und Betrieb der Anlagen (Wind 0,02 t, Solar 0,05 t je MWh), sodass die Tabelle nachrechenbar ist.
+- Zuordnung `geraet-umwandlung` und Datensatz: „Wasserturbine, Lage zu Bewegung“ widersprach der Reihenfolge-Aufgabe; jetzt „herabstürzendes Wasser am Stausee“.
+- `weg-erkennen`: „Luftpumpe wird warm“ war zweideutig (verdichtete Luft); jetzt „Du drückst den Kolben einer Luftpumpe hinein“.
+- `quelle-einordnen`: „Batterie im Rauchmelder“ (meist Einwegbatterie) ersetzt durch „Akku einer Bohrmaschine“.
+- Wärmetransport: Glas lässt die Strahlung der Sonne durch, nicht jede Wärmestrahlung; Text berichtigt.
+
+Bewusst gelassen: Glühlampe 4 W Licht von 60 W (7 %); der Prüfer nennt 3 bis 5 % (Wikipedia „Wirkungsgrad“), Runde 1 stützte 4 W auf TRILUX und enviam. Die Quellen streuen; der Text sagt „etwa“, und die Aufgaben rechnen mit den Kästchen des Bildes.

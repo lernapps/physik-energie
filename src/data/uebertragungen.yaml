@@ -2,7 +2,7 @@
 # Einige Szenen enthalten „warm“, obwohl die Energie durch Arbeit oder Strahlung kommt; die Seite erklärt das.
 - { text: "Du schiebst einen Einkaufswagen an.", weg: Arbeit }
 - { text: "Ein Hammer schlägt auf einen Nagel, und der Nagel wird warm.", weg: Arbeit }
-- { text: "Du pumpst Luft in einen Fahrradreifen, die Pumpe wird warm.", weg: Arbeit }
+- { text: "Du drückst den Kolben einer Luftpumpe hinein.", weg: Arbeit }
 - { text: "Du reibst deine Hände aneinander, bis sie warm sind.", weg: Arbeit }
 - { text: "Ein Fuß tritt gegen einen ruhenden Fußball.", weg: Arbeit }
 - { text: "Eine heiße Herdplatte erhitzt den Topfboden, der sie berührt.", weg: Wärme }

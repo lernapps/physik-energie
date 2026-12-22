@@ -88,7 +88,7 @@ blocks:
             right: Strahlung zu elektrisch
           - left: Akku beim Laden
             right: elektrisch zu chemisch
-          - left: Wasserturbine
+          - left: Wasser, das vom Stausee herabfällt
             right: Lage zu Bewegung
         distractors:
           - chemisch zu Lage
