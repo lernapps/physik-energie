@@ -102,8 +102,21 @@ blocks:
             correct: false
             info: kW und Stunden ergeben kWh. Das ist eine andere Rechnung, kein einzelnes Joule.
         explanation: E = P · t gibt Joule, wenn P in W und t in s steht. Stunden vorher in Sekunden umrechnen.
-      - type: true-false
+      - type: generated
         id: leistung-verdoppelt
-        text: Ein Kran hebt dieselbe Last in der halben Zeit. Seine Leistung ist dann doppelt so groß.
-        answer: true
-        explanation: Dieselbe Energie in der halben Zeit heißt P = E durch t mit halbem t, also doppeltes P.
+        given:
+          a: { int: [2, 5] }
+          b: { int: [2, 6] }
+          c: { int: [2, 10] }
+        where: ["a != c", "b != c", "decimals(a * b / c) <= 2"]
+        task:
+          text: "Kran B hebt eine {{a}}-mal so schwere Last wie Kran A, und zwar {{b}}-mal so hoch. Er braucht dafür {{c}}-mal so lange. Wievielmal so groß ist die Leistung von Kran B?"
+        answer: { value: "a * b / c", compare: { number: { format: decimal, decimals: 2, tolerance: 0.02 } } }
+        mistakes:
+          - value: "a * b * c"
+            message: Mehr Zeit heißt nicht mehr Leistung. Die Leistung ist die Energie geteilt durch die Zeit.
+          - value: "a * b"
+            message: Die Energie ist so viel größer. Die Leistung ist die Energie geteilt durch die Zeit, und die Zeit ist auch länger.
+        hint: "Wievielmal so groß ist die Lageenergie? Dann teile durch den Faktor der Zeit."
+        steps:
+          - "Die Energie ist {{a}} · {{b}}-mal so groß, die Zeit {{c}}-mal so lang. Die Leistung ist {{a}} · {{b}} : {{c}}, also {{answer}}-mal so groß."

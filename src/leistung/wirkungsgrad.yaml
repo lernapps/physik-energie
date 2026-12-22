@@ -56,7 +56,7 @@ blocks:
       - type: text
         text: |
           Bei der Glühlampe sind das $\frac{4}{60} \approx 7\,\%$, bei der LED $\frac{3}{9} \approx 33\,\%$. Beide leuchten etwa gleich hell, die LED braucht viel weniger elektrische Energie.
-          Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade: Hat das erste 50 % und das zweite 40 %, kommen $0{,}5 \cdot 0{,}4 = 0{,}2$, also 20 % an. Kennst du den Wirkungsgrad der ganzen Kette, findest du eine fehlende Stufe rückwärts: Bei 20 % im Ganzen und 50 % in der ersten Stufe bleibt für die zweite $0{,}2 : 0{,}5 = 0{,}4$, also 40 %. Den Aufwand findest du durch Umstellen: $P_{\text{zu}} = P_{\text{nutz}} : \eta$. Dabei ist $E_{\text{zu}}$ die zugeführte, $E_{\text{nutz}}$ die nützlich abgegebene Energie. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
+          Der Wirkungsgrad ist **höchstens 1**, also höchstens 100 %. Der Nutzen kann nie größer sein als das, was hineingeht. Hintereinander geschaltete Geräte **multiplizieren** ihre Wirkungsgrade: Hat das erste 50 % und das zweite 40 %, kommen $0{,}5 \cdot 0{,}4 = 0{,}2$, also 20 % an. Kennst du den Wirkungsgrad der ganzen Kette, findest du eine fehlende Stufe rückwärts: Bei 20 % im Ganzen und 50 % in der ersten Stufe bleibt für die zweite $0{,}2 : 0{,}5 = 0{,}4$, also 40 %. Den Aufwand findest du durch Umstellen: $P_{\text{zu}} = P_{\text{nutz}} : \eta$. Was nicht Nutzen ist, ist Abwärme: Bei 40 % Wirkungsgrad sind 60 % der Aufnahme Abwärme. Dabei ist $E_{\text{zu}}$ die zugeführte, $E_{\text{nutz}}$ die nützlich abgegebene Energie. Die Wärmepumpe scheint das zu verletzen: Sie liefert mehr Wärme, als sie Strom aufnimmt. Sie nimmt aber zusätzlich Wärme aus der Umgebung auf. Zählt man die ganze Energie, die hineingeht, bleibt der Wirkungsgrad unter 1.
       - type: note
         title: Merke
         blocks:
@@ -93,20 +93,20 @@ blocks:
       - type: generated
         id: aufnahme-aus-nutz
         given:
-          P: { oneOf: [3, 6, 9, 12] }
-          eta: { oneOf: [20, 25, 40, 50, 60] }
-        where: ["decimals(P * 100 / eta) <= 1"]
+          W: { int: [2, 30] }
+          eta: { oneOf: [20, 25, 40, 60, 75, 80, 90] }
+        where: ["decimals(W * 100 / (100 - eta)) <= 1", "W * 100 / (100 - eta) <= 200"]
         task:
-          text: "Ein Motor gibt {{P}} kW Nutzleistung ab und hat einen Wirkungsgrad von {{eta}} %. Wie viel Leistung nimmt er auf, in kW?"
-        answer: { value: "P * 100 / eta", compare: { number: { format: decimal, decimals: 1, unit: "kW" } } }
+          text: "Ein Motor hat einen Wirkungsgrad von {{eta}} %. Er gibt {{W}} kW als Abwärme ab. Wie viel Leistung nimmt er auf, in kW?"
+        answer: { value: "W * 100 / (100 - eta)", compare: { number: { format: decimal, decimals: 1, unit: "kW" } } }
         mistakes:
-          - value: "P * eta / 100"
-            message: Der Motor nimmt mehr auf, als er abgibt. Du hast den Wirkungsgrad mit dem Nutzen multipliziert statt geteilt.
-          - value: "P + P * eta / 100"
-            message: Der Wirkungsgrad ist ein Anteil der aufgenommenen Leistung. Löse η = Nutz durch Aufnahme nach der Aufnahme auf.
-        hint: "η = P_nutz : P_zu, also P_zu = P_nutz : η mit η als Bruch."
+          - value: "W * 100 / eta"
+            message: Die Abwärme ist nicht der Nutzen. Welcher Anteil der aufgenommenen Leistung wird zu Abwärme, wenn der Wirkungsgrad {{eta}} % ist?
+          - value: "W + W * eta / 100"
+            message: Der Wirkungsgrad ist ein Anteil der aufgenommenen Leistung, nicht der Abwärme. Überlege, welcher Anteil der Aufnahme die Abwärme ist.
+        hint: "Was nicht Nutzen ist, ist Abwärme. Bei {{eta}} % Wirkungsgrad ist die Abwärme ein Anteil von 100 % minus {{eta}} % der Aufnahme."
         steps:
-          - "$\\eta = \\frac{{{eta}}}{100}$, also $P_{\\text{zu}} = \\frac{P_{\\text{nutz}}}{\\eta} = \\frac{{{P}}\\ \\text{kW}}{{{eta}} : 100} = {{answer}}\\ \\text{kW}$"
+          - "Die Abwärme ist (100 − {{eta}}) % der Aufnahme. Die Aufnahme ist {{W}} kW geteilt durch diesen Anteil, also {{answer}} kW."
       - type: single-choice
         id: werbung-120
         text: Ein Hersteller wirbt für seinen Heizlüfter mit einem Wirkungsgrad von 120 %. Was ist davon zu halten?
