@@ -89,3 +89,19 @@ Ohne die Seite gelöst: „Thermometer ablesen“ Nr. 1 bis 3, `messbereich`, `t
 Behoben: Nach „Prüfen“ laufen Pendel, Tacho der Aufgabe `tempo` und Ausgleich nicht mehr ab (sie zeigten die Lösung auch nach falscher Antwort); nur das Rennen fährt. Rückmeldung bei gleicher Temperatur passt („Bei der Energie hast du dasselbe gewählt wie bei der Temperatur“). Der Ausgleich endet nach 12 s genau bei derselben Temperatur. Strichwert: die Säule steht „am k. kurzen Strich über der Zahl“, Zahlen passen zum Abstand, keine „1 Striche“. Geschichten für Pendel (Schaukel) und Wärmetransport (Löffel im Tee). Spiegel erklärt. Zuordnung `wort-verlust` ohne zwei fast gleiche rechte Seiten. Thermometer startet auf 20 °C (Regler in 5er-Schritten). Text der Entwertung ohne Wagen.
 
 Bewusst gelassen: `thermometer-lesen`, `messbereich`, `temperatur-unterschied` (Baustein `temperatur` 5-6 ist Ablesen und Rechnen mit Minusgraden; Skala, Bereich und Werte wechseln). `entwertung-verlust` prüft die Fehlvorstellung „verschwunden“, die Seite braucht man für „entwertet“; die Zahlaufgaben der Seite brauchen sie. Die Infos aller Optionen nach falscher Antwort sind Sache des Explainers (sie erklären jede Option); Thermoskanne und Bremsen sind dadurch leichter beim zweiten Versuch.
+
+## Kapitel 4 bis 6 (ein Laientest über neun Seiten)
+
+Ohne die Seite falsch: Tempo am Fuß und Wärme am Fuß (beide Nummern), `rutsche-waerme`, `bilanz-negativ` (wählte den Schnellsten, D), `speicher-form` (braucht 35 % aus der Tabelle). `bilanz-pfeil` zweimal mit geratenen 4 Kästchen getroffen, Nr. 3 nicht (Zufall; keine Antwort trifft bei mehr als 30 % der Seeds).
+
+Ohne die Seite gelöst, mit Begründung:
+- `lageenergie-wagen`, `hoehe-aus-energie`, `lageenergie-fehler`, `lageenergie-vergleich`, `lageenergie-doppelt`: Der Laie kennt die Gewichtskraft (Voraussetzung der Karte) und setzt „Gewichtskraft mal Höhe“ an; das ist genau der Baustein `lageenergie-berechnen` (Einsetzen). `hoehe-aus-energie` braucht zusätzlich die Bezugshöhe, die die Seite jetzt erklärt.
+- `bilanz-fehler`: folgt aus der Energieerhaltung (Kapitel 2); geprüft wird die Fehlvorstellung „Wärme kommt dazu“.
+- Seite `leistung`: Die richtige Option von `watt-bedeutung` nennt W = J/s; der Rest folgt daraus. Der Baustein `leistung` ist diese Definition; `watt-zuordnen`, `leistungen-ordnen` und `watt-insgesamt` verlangen das Rechnen mit kJ, min und h, an dem die alte Fassung scheiterte.
+- `einheiten-fehler`, `leistung-verdoppelt` (Verhältnisdenken), `werbung-120`, `wirkungsgrad-joule`, `besseres-geraet`, `kette-gesamt`, `aufnahme-aus-nutz`: Rechnen mit Anteilen der Klasse 9; die naiven Löser (Joule vergleichen, Verluste addieren, Abwärme als Nutzen) liegen auf mindestens 70 % falsch.
+- `quelle-einordnen`, `regenerativ-immer`, `regenerativ-auswahl`, `uran-regenerativ`, `kette-form`, `kraftwerk-quelle`, `kernkraft-kette`, `wasser-gas`: Allgemeinwissen eines Laien mit LLM-Wissen; die Bausteine sind „unterscheiden und Beispiele nennen“ und „Umwandlungskette beschreiben“. Torf und Wasserstoff stehen auf der Seite.
+- `speicher-kreis`, `speicher-rest`: Rechnen mit Anteilen; der naive Löser „mitteln“ liegt falsch.
+- `speicher-groesse`, `ziele-erfuellen`: durch Probieren lösbar (wie Runde 1 begründet: Modell mit mehreren richtigen Mixen).
+- `bester-mix`, `urteil-begruenden`: Tabelle lesen; der Gedanke „bei jedem Kriterium schlechter“ und „Kriterium, Zahl, was man in Kauf nimmt“ steht auf der Seite.
+
+Behoben: Bahn ohne Fahrt zeigt keinen Balken mehr (Legende „Bewegung“ blieb ungenutzt: Seite `lageenergie-berechnen`, Aufgaben `tempo`, `waerme`, `pendel`); Tacho mit Strichen jede 1 m/s; Motoren-Frage widerspricht der Rückmeldung nicht mehr; `ziele-gegensatz`: „viel selbst decken“ und „wenig wegwerfen“ stehen im Spannungsverhältnis (das Modell zeigt es), neue falsche Option CO2 und Selbstdeckung.

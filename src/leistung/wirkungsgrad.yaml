@@ -72,7 +72,7 @@ blocks:
         component: EnergieflussAufgabe
         props:
           art: vergleich
-          frage: Drei Motoren haben die Diagramme unter dieser Frage. Beachte, wie groß ein Kästchen jeweils ist. Wie gut nutzen Motor B und Motor C die aufgenommene Energie, verglichen mit Motor A?
+          frage: Drei Motoren haben die Diagramme unter dieser Frage. Ihre Kästchen sind verschieden groß. Wie gut nutzen Motor B und Motor C die aufgenommene Energie, verglichen mit Motor A?
         examples:
           accepted:
             - { answer: "besser,besser", seed: 1 }

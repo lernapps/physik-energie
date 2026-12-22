@@ -69,8 +69,11 @@ blocks:
             correct: false
             info: Der Netzstrom macht CO2. Weniger Zukauf bedeutet meist auch weniger CO2, die Ziele ziehen am gleichen Strang.
           - text: Möglichst viel Strom selbst decken und möglichst wenig Strom wegwerfen.
+            correct: true
+            info: Mehr Windräder und Solaranlagen decken mehr selbst, liefern mittags aber auch mehr, als gebraucht wird. Ohne großen Speicher wird mehr weggeworfen.
+          - text: Möglichst wenig CO2 und möglichst viel Strom selbst decken.
             correct: false
-            info: Beide Ziele verlangen ähnliches, nämlich passende Anlagen und genug Speicher. Sie ziehen am gleichen Strang.
+            info: Selbst gedeckter Strom kommt aus Wind und Sonne, nicht aus dem Netz. Mehr selbst decken heißt weniger CO2, die Ziele ziehen am gleichen Strang.
         explanation: Ziele, die um dieselbe Ressource konkurrieren, stehen im Spannungsverhältnis, etwa Fläche, Speicher und Anlagen.
       - type: single-choice
         id: urteil-begruenden

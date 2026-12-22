@@ -48,7 +48,8 @@ export interface Task {
 
 const strecke = (teil: Partial<Strecke> & Pick<Strecke, "name" | "form" | "hoehe" | "masse" | "titel">): Strecke => ({
   reibung: 0,
-  zeigen: ["balken", "tacho"],
+  // ohne Fahrt nach „Prüfen“ bliebe der Balken voll Lage: die Aufgaben zeigen nur den Tacho
+  zeigen: ["tacho"],
   hoeheMax: 20,
   dauer: 8,
   tachoMax: 30,
@@ -297,7 +298,7 @@ function pendel(seed: number): Task {
         masse: 1,
         reibung,
         titel: `Pendel: Start in ${zahl(h0, 0)} cm Höhe. Bei jedem halben Schwung werden ${verlust} % seiner Energie zu Wärme.`,
-        zeigen: ["balken"],
+        zeigen: [],
         dauer: Math.round(((ende?.t ?? n) + 0.02) * 100) / 100,
         hoeheMax: 1,
       }),

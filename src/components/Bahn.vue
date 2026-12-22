@@ -185,10 +185,11 @@ const tachoMarken = computed(() => {
     text: string;
     gross: boolean;
   }[] = [];
-  for (let v = 0; v <= TM.value + 1e-9; v += 5) {
+  // Striche jede 1 m/s, längere alle 5 m/s, Zahlen alle 10 m/s: der Zeiger lässt sich auf 1 m/s genau ablesen
+  for (let v = 0; v <= TM.value + 1e-9; v += 1) {
     const w = winkel(v);
     const gross = v % 10 === 0;
-    const r2 = gross ? 52 : 56;
+    const r2 = gross ? 52 : v % 5 === 0 ? 55 : 57;
     liste.push({
       x1: 160 + 60 * Math.cos(w),
       y1: tachoY.value - 60 * Math.sin(w),

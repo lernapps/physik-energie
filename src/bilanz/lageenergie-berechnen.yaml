@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du die Lageenergie eines Körpers ausrechnen. Du weißt, dass sie von Masse und Höhe abhängt, und du kannst die Gewichtskraft berechnen.
 
-          Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Der Balken zeigt nur Anteile und bleibt immer voll Lageenergie, solange der Wagen oben steht. Schätze zuerst, wie viele Joule der Wagen bei 400 kg und 10 m hat, und rechne es dann unten nach.
+          Im Bild steht ein Wagen auf einer Bahn, so hoch, wie du am Regler einstellst. Unter dem Bild stehen seine Masse und seine Höhe. Er rollt nicht los, er hat nur Lageenergie. Schätze zuerst, wie viele Joule der Wagen bei 400 kg und 10 m hat, und rechne es dann unten nach.
       - type: vue-component
         id: wagen-oben
         component: Bahn
@@ -22,7 +22,7 @@ blocks:
           masse: 400
           reibung: 0
           stellbar: [hoehe, masse]
-          zeigen: [balken, angaben]
+          zeigen: [angaben]
           hoeheMax: 21
           ohneKnopf: true
         nojs: |
