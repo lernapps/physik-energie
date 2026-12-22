@@ -12,6 +12,8 @@ blocks:
           Nach dieser Seite kannst du ein Thermometer ablesen und ein passendes auswählen. Du kennst warm und kalt aus dem Alltag.
 
           Versuch: Halte die linke Hand in kaltes, die rechte in warmes Wasser. Nach einer Minute hältst du beide in lauwarmes Wasser. Die linke Hand meldet „warm“, die rechte „kalt“. Das Wasser ist aber für beide gleich warm. Deine Haut misst keine Temperatur, sie spürt nur einen Unterschied. Darum braucht man ein Thermometer.
+
+          Stell dir vor, du hättest statt der Hand ein Glasröhrchen mit einer roten Flüssigkeit. Wird es warm, dehnt sich die Flüssigkeit aus und steigt. So arbeitet das Thermometer im Bild: Neben der Säule steht eine Skala in Grad Celsius. Mit dem Regler verschiebst du die Säule und siehst, wie man abliest.
       - type: vue-component
         id: thermometer-ansehen
         component: Teilchenfenster
@@ -31,7 +33,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Die Säule im Thermometer steigt, wenn es wärmer wird, und sinkt, wenn es kälter wird. Du liest an der Skala die **Temperatur** in **Grad Celsius** (°C) ab. Die langen Striche tragen Zahlen. Zwischen ihnen liegen kurze Striche: Zähle sie von der letzten Zahl aus. Unter 0 °C sind die Zahlen negativ. Bei 0 °C gefriert Wasser, bei 100 °C kocht es.
+          Die Säule im Thermometer steigt, wenn es wärmer wird, und sinkt, wenn es kälter wird. Du liest an der Skala die **Temperatur** in **Grad Celsius** (°C) ab. Die langen Striche tragen Zahlen. Zwischen ihnen liegen kurze Striche: Zähle sie von der letzten Zahl aus. Ein kurzer Strich ist nicht immer 1 Grad. Teile den Abstand zweier Zahlen durch die Zahl der Lücken: Liegen zwischen 0 und 10 vier kurze Striche, sind das fünf Lücken zu je 2 Grad. Unter 0 °C sind die Zahlen negativ. Bei 0 °C gefriert Wasser, bei 100 °C kocht es.
           Jedes Thermometer hat einen **Messbereich**. Misst du etwas, das heißer oder kälter ist, geht es kaputt oder zeigt Unsinn. Je kleiner der Bereich, desto feiner sind die Striche, und desto genauer liest du ab. Ein Fieberthermometer misst nur von etwa 35 bis 42 °C, ein Backofenthermometer von 0 bis 300 °C. Beim Messen wartest du, bis die Säule stillsteht, und hältst das Thermometer in den Stoff, nicht in die Sonne und nicht an die Wand.
       - type: note
         title: Merke
@@ -43,6 +45,9 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          In der ersten Übung hängt jedes Mal ein anderes Thermometer mit eigenem Messbereich. Du liest die Säule ab, tippst die Temperatur ein und drückst „Prüfen“.
       - type: vue-component
         id: thermometer-lesen
         component: TeilchenAufgabe
@@ -93,23 +98,37 @@ blocks:
           - "Von {{morgens}} °C bis {{mittags}} °C steigt die Säule um {{answer}} Grad."
       - type: multiple-choice
         id: richtig-messen
-        text: Wie misst du die Temperatur der Luft draußen richtig?
+        text: Welche Aussagen über Messbereich und Skala eines Thermometers stimmen?
         options:
-          - text: Das Thermometer im Schatten aufhängen und warten, bis die Säule stillsteht.
+          - text: Ein Thermometer mit kleinem Messbereich hat meist feinere Striche.
             correct: true
-            info: Im Schatten wärmt die Sonne das Thermometer nicht zusätzlich, und nach dem Warten zeigt es die Temperatur der Luft.
-          - text: Das Thermometer in die Sonne halten, damit es schnell ausschlägt.
+            info: Auf gleicher Länge verteilen sich weniger Grad, also liegen die Striche dichter. Du liest genauer ab.
+          - text: Ein großer Messbereich macht ein Thermometer immer genauer.
             correct: false
-            info: In der Sonne wird das Thermometer selbst wärmer als die Luft.
-          - text: Das Thermometer in der Hand halten und sofort ablesen.
-            correct: false
-            info: Deine Hand ist warm und wärmt das Thermometer. Die Säule hat auch noch nicht ihren Wert erreicht.
-          - text: Etwas Abstand zu Wänden und Boden halten.
+            info: Ein großer Bereich passt für mehr Temperaturen, aber die Striche liegen weiter auseinander. Fein ablesen kannst du dann schlechter.
+          - text: Steht die Säule ganz oben am Ende der Skala, ist die Temperatur vielleicht höher.
             correct: true
-            info: Eine sonnige Wand oder der warme Boden strahlen Wärme ab und verfälschen den Wert.
-        explanation: Das Thermometer soll die Temperatur der Luft zeigen, nicht die der Sonne, der Wand oder der Hand.
-      - type: true-false
+            info: Über dem Messbereich zeigt das Thermometer Unsinn oder geht kaputt. Mehr als „mindestens so warm“ weißt du nicht.
+          - text: Jeder kurze Strich zwischen zwei Zahlen ist ein Grad.
+            correct: false
+            info: Wie viel ein Strich ist, hängt von der Skala ab. Teile den Abstand zweier Zahlen durch die Zahl der Lücken.
+        explanation: Der Messbereich bestimmt, welche Temperaturen ein Thermometer messen kann, die Skala, wie fein du ablesen kannst.
+      - type: generated
         id: hand-misst
-        text: Mit der Hand misst du die Temperatur von Wasser so zuverlässig wie mit einem Thermometer.
-        answer: false
-        explanation: Die Haut spürt einen Unterschied zur Temperatur, an die sie sich gerade gewöhnt hat. Nur ein Thermometer misst die Temperatur.
+        given:
+          z: { oneOf: [10, 20, 50] }
+          n: { oneOf: [1, 3, 4, 9] }
+          k: { int: [1, 8] }
+          start: { oneOf: [-20, -10, 0, 10, 20, 30, 40] }
+        where: ["k <= n", "decimals(z / (n + 1)) <= 1", "z / (n + 1) != 1"]
+        task:
+          text: "Auf einem Thermometer stehen Zahlen im Abstand von {{z}} Grad. Zwischen zwei Zahlen liegen {{n}} kurze Striche. Die Säule steht {{k}} kurze Striche über der Zahl {{start}}. Welche Temperatur zeigt das Thermometer?"
+        answer: { value: "start + k * z / (n + 1)", compare: { number: { format: decimal, decimals: 1, unit: "°C" } } }
+        mistakes:
+          - value: "start + k"
+            message: Ein kurzer Strich ist hier nicht 1 Grad. Teile den Abstand zweier Zahlen durch die Zahl der Lücken zwischen den Strichen.
+          - value: "start + k * z / n"
+            message: Zähle die Lücken, nicht die Striche. Zwischen zwei Zahlen gibt es eine Lücke mehr als kurze Striche.
+        hint: "Wie viele Lücken liegen zwischen zwei Zahlen? Wie viel Grad ist eine Lücke?"
+        steps:
+          - "Zwischen zwei Zahlen liegen {{n}} Striche, also eine Lücke mehr. Eine Lücke ist {{z}} Grad geteilt durch die Zahl der Lücken. {{k}} Lücken über {{start}} ergeben {{answer}} °C."

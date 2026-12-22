@@ -175,7 +175,7 @@ Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`,
 - [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [x] Musterseite formen/lageenergie-bewegungsenergie: Bahn zeigt Wärme nur mit Reibung (Balken, Legende), Einführung von Bahn und BahnAufgabe mit Geschichte; Test; Laientest der Seite. Kein Sub-Agent (gemeinsame Komponente).
-- [ ] Kapitel 1 und 2: Einführung mit Geschichte für Energiefluss (energie-und-joule) und EnergieflussAufgabe (energieumwandlung); EnergieflussAufgabe kette: mehr Ketten, Eingang verdeckbar, Distraktoren aus der Kette, naiv-Test. Kein Sub-Agent.
+- [x] Kapitel 1 und 2: Einführung mit Geschichte für Energiefluss (energie-und-joule) und EnergieflussAufgabe (energieumwandlung); EnergieflussAufgabe kette: mehr Ketten, Eingang verdeckbar, Distraktoren aus der Kette, naiv-Test. Kein Sub-Agent.
 - [ ] Kapitel 3 waerme: Teilchenfenster und TeilchenAufgabe mit Geschichte (temperatur, thermische-energie), Modellzeit auf waermetransport; richtig-messen, hand-misst (Strichwert), weg-der-waerme (Datensatz), pendel-hoehe (mehrere halbe Schwünge); naive Löser; Laientest nach der ersten Seite. Kein Sub-Agent.
 - [ ] Kapitel 4 bilanz: hoehe-aus-energie (Bezugshöhe), bilanz-pfeil (EnergieflussAufgabe rechnen, verdeckter Bewegungspfeil), bilanz-negativ, Pools waerme-am-fuss und bewegungsenergie-auto mindestens 67; naive Löser; Laientest. Kein Sub-Agent.
 - [ ] Kapitel 5 leistung: watt-zuordnen, leistungen-ordnen, watt-insgesamt, leistung-verdoppelt (generated), kette-gesamt (Stufen 20-95 %, Umkehrung, mindestens 67), aufnahme-aus-nutz (Abwärme); naive Löser; Laientest. Kein Sub-Agent.

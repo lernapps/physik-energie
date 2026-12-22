@@ -11,6 +11,8 @@ const naiv: Record<string, Naiv> = {
           ? "Wärmemitführung"
           : "Wärmeleitung",
     ),
+  // „Jeder kurze Strich ist ein Grad“
+  "hand-misst": (w) => Number(w["start"]) + Number(w["k"]),
   // „Plus und minus fallen weg“: das Vorzeichen der Minusgrade ignoriert (Kälte zählt als Plus)
   "temperatur-unterschied": (w) => Number(w["mittags"]) - Math.abs(Number(w["morgens"])),
 };

@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du drei Wege der Wärme unterscheiden und Beispiele zuordnen. Du weißt, dass thermische Energie vom heißeren zum kälteren Körper fließt.
 
-          Im Bild berühren sich ein heißer und ein kalter Körper. Schiebe die Fenster zusammen und sieh zu: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben im eigenen Körper. Das ist nur einer von drei Wegen.
+          Im Bild berühren sich ein heißer und ein kalter Körper. Drücke „Fenster zusammenschieben“ und sieh zu, unter dem Bild läuft die Modellzeit in Sekunden mit: Die schnellen Teilchen stoßen die langsamen an. So wandert die Energie von Teilchen zu Teilchen, die Teilchen selbst bleiben im eigenen Körper. Das ist nur einer von drei Wegen.
       - type: vue-component
         id: leitung-sehen
         component: Teilchenfenster
