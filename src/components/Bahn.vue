@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Die Bahn: ein Wagen rollt eine Achterbahn hinunter oder ein Pendel schwingt. Die Höhe steht an einer Skala, die
-// Energie in einem Balken aus Lage, Bewegung und Wärme (die Summe bleibt gleich), das Tempo an einem Tacho mit Zeiger.
+// Energie in einem Balken aus Lage, Bewegung und, nur mit Reibung, Wärme (die Summe bleibt gleich), das Tempo an einem Tacho mit Zeiger.
 // Der Wagen fährt in Echtzeit: eine Sekunde der Fahrt dauert eine Sekunde auf der Uhr. Die Rechnung steht in Energie.ts,
 // dieselbe, mit der BahnAufgabe prüft.
 //
@@ -44,13 +44,15 @@ const props = defineProps<{
   titel?: string;
   /** Die größte Anzeige des Tachos in m/s. */
   tachoMax?: number;
-  /** Unter dem Bild die gesamte Energie des Wagens in kJ nennen (Lage plus Bewegung plus Wärme). */
+  /** Unter dem Bild die gesamte Energie des Wagens in kJ nennen (Lage plus Bewegung plus Wärme), mit Balken auch jede Form. */
   energieZeigen?: boolean;
 }>();
 
 const id = useId();
 const st = (k: Stell) => (props.stellbar ?? []).includes(k);
 const zg = (k: Zeige) => (props.zeigen ?? ["balken"]).includes(k);
+/** Wärme gibt es nur mit Reibung: ohne Reibung zeigen Balken und Legende nur Lage und Bewegung. */
+const mitWaerme = computed(() => (props.reibung ?? 0) > 0 || st("reibung"));
 
 const hoehe = ref(props.hoehe);
 const masse = ref(props.masse);
@@ -143,7 +145,7 @@ const einheitH = computed(() => (pendel.value ? "cm" : "m"));
 const faktorH = computed(() => (pendel.value ? 100 : 1));
 const schrittH = computed(() => {
   const bis = (pendel.value ? 0.8 : yTop.value) * faktorH.value;
-  const liste = [10, 20, 50, 5, 100];
+  const liste = [5, 10, 20, 50, 100];
   const s = pendel.value ? 20 : (liste.find((l) => bis / l <= 6 && l >= 5) ?? 5);
   return s;
 });
@@ -164,7 +166,9 @@ const waermeB = computed(() => bx(jetzt.value.waerme / gesamt.value));
 
 // Tacho: halber Kreis, links 0
 const TM = computed(() => props.tachoMax ?? 30);
-const tachoY = computed(() => 316);
+/** Mit Energie in kJ steht unter jedem Eintrag der Legende sein Wert: der Tacho rückt nach unten. */
+const werte = computed(() => props.energieZeigen === true && zg("balken"));
+const tachoY = computed(() => (werte.value ? 346 : 316));
 const winkel = (v: number) => Math.PI - (Math.min(v, TM.value) / TM.value) * Math.PI;
 const zeigerEnde = computed(() => {
   const w = winkel(zeiger.value);
@@ -181,10 +185,11 @@ const tachoMarken = computed(() => {
     text: string;
     gross: boolean;
   }[] = [];
-  for (let v = 0; v <= TM.value + 1e-9; v += 5) {
+  // Striche jede 1 m/s, längere alle 5 m/s, Zahlen alle 10 m/s: der Zeiger lässt sich auf 1 m/s genau ablesen
+  for (let v = 0; v <= TM.value + 1e-9; v += 1) {
     const w = winkel(v);
     const gross = v % 10 === 0;
-    const r2 = gross ? 52 : 56;
+    const r2 = gross ? 52 : v % 5 === 0 ? 55 : 57;
     liste.push({
       x1: 160 + 60 * Math.cos(w),
       y1: tachoY.value - 60 * Math.sin(w),
@@ -198,7 +203,8 @@ const tachoMarken = computed(() => {
   }
   return liste;
 });
-const hoeheSVG = computed(() => (zg("tacho") ? 336 : 244));
+const hoeheSVG = computed(() => (zg("tacho") ? tachoY.value + 20 : werte.value ? 262 : zg("balken") ? 244 : 186));
+const kJ = (j: number) => `${zahl(j / 1000, 1)} kJ`;
 
 const beschreibung = computed(
   () =>
@@ -256,12 +262,13 @@ const regR = (e: Event) => (mu.value = Number((e.target as HTMLInputElement).val
         <circle :cx="wagen.x + 5" :cy="wagen.y - 2" r="2.6" class="rad" />
       </g>
 
-      <!-- Balken der Energie: Lage, Bewegung, Wärme; die Summe bleibt gleich breit -->
+      <!-- Balken der Energie: Lage, Bewegung, mit Reibung auch Wärme; die Summe bleibt gleich breit -->
       <g v-if="zg('balken')">
         <rect :x="X0" :y="196" :width="X1 - X0" height="18" class="rahmen" />
         <rect :x="X0" :y="196" :width="lageB" height="18" class="lage" />
         <rect :x="X0 + lageB" :y="196" :width="bewB" height="18" :fill="`url(#${id}-schraeg)`" class="bew" />
         <rect
+          v-if="mitWaerme"
           :x="X0 + lageB + bewB"
           :y="196"
           :width="waermeB"
@@ -272,10 +279,15 @@ const regR = (e: Event) => (mu.value = Number((e.target as HTMLInputElement).val
         <g transform="translate(44 232)">
           <rect width="9" height="9" class="lage" />
           <text x="14" y="9" class="beschr">Lage</text>
+          <text v-if="werte" x="14" y="24" class="beschr">{{ kJ(jetzt.lage) }}</text>
           <rect x="70" width="9" height="9" :fill="`url(#${id}-schraeg)`" class="bew" />
           <text x="84" y="9" class="beschr">Bewegung</text>
-          <rect x="170" width="9" height="9" :fill="`url(#${id}-punkte)`" class="waerme" />
-          <text x="184" y="9" class="beschr">Wärme</text>
+          <text v-if="werte" x="84" y="24" class="beschr">{{ kJ(jetzt.bewegung) }}</text>
+          <template v-if="mitWaerme">
+            <rect x="170" width="9" height="9" :fill="`url(#${id}-punkte)`" class="waerme" />
+            <text x="184" y="9" class="beschr">Wärme</text>
+            <text v-if="werte" x="184" y="24" class="beschr">{{ kJ(jetzt.waerme) }}</text>
+          </template>
         </g>
       </g>
 
@@ -294,7 +306,7 @@ const regR = (e: Event) => (mu.value = Number((e.target as HTMLInputElement).val
     <figcaption v-if="zg('angaben')" class="angaben">
       Masse {{ zahl(masse, 0) }} kg · Start in {{ zahl(hoehe * faktorH, 0) }} {{ einheitH }} Höhe{{
         mu > 0 ? " · mit Reibung" : " · ohne Reibung"
-      }}<template v-if="energieZeigen"> · Energie des Wagens: {{ zahl(fahrt.gesamt / 1000, 1) }} kJ</template>
+      }}<template v-if="energieZeigen"> · Energie des Wagens zusammen: {{ zahl(fahrt.gesamt / 1000, 1) }} kJ </template>
     </figcaption>
 
     <div v-if="stellbar && stellbar.length > 0" class="regler">

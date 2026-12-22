@@ -1,10 +1,19 @@
-# Szenen und der Weg, auf dem Energie von einem Körper auf einen anderen übergeht (Seite energieuebertragung)
+# Szenen und der Weg, auf dem Energie von einem Körper auf einen anderen übergeht (Seite energieuebertragung).
+# Einige Szenen enthalten „warm“, obwohl die Energie durch Arbeit oder Strahlung kommt; die Seite erklärt das.
 - { text: "Du schiebst einen Einkaufswagen an.", weg: Arbeit }
-- { text: "Ein Hammer schlägt auf einen Nagel.", weg: Arbeit }
-- { text: "Du pumpst Luft in einen Fahrradreifen.", weg: Arbeit }
-- { text: "Eine heiße Herdplatte berührt den Topfboden und erhitzt ihn.", weg: Wärme }
+- { text: "Ein Hammer schlägt auf einen Nagel, und der Nagel wird warm.", weg: Arbeit }
+- { text: "Du drückst den Kolben einer Luftpumpe hinein.", weg: Arbeit }
+- { text: "Du reibst deine Hände aneinander, bis sie warm sind.", weg: Arbeit }
+- { text: "Ein Fuß tritt gegen einen ruhenden Fußball.", weg: Arbeit }
+- { text: "Eine heiße Herdplatte erhitzt den Topfboden, der sie berührt.", weg: Wärme }
 - { text: "Ein Löffel steht in heißem Tee, und sein Stiel wird warm.", weg: Wärme }
+- { text: "Eine kalte Flasche steht im warmen Zimmer und wird lauwarm.", weg: Wärme }
+- { text: "Eine Wärmflasche liegt an deinen kalten Füßen.", weg: Wärme }
 - { text: "Die Sonne wärmt dein Gesicht an einem klaren Tag.", weg: Strahlung }
-- { text: "Eine Wärmelampe wärmt deine Hände aus einem Meter Abstand.", weg: Strahlung }
+- { text: "Eine Lampe im Terrarium wärmt die Eidechse von oben.", weg: Strahlung }
+- { text: "Licht einer Lampe fällt auf eine kleine Solarzelle.", weg: Strahlung }
+- { text: "Ein Lagerfeuer wärmt dein Gesicht aus zwei Metern Abstand.", weg: Strahlung }
 - { text: "Ein Handy wird über das Ladekabel geladen.", weg: elektrischer Strom }
 - { text: "Die Waschmaschine bekommt ihre Energie aus der Steckdose.", weg: elektrischer Strom }
+- { text: "Ein Wasserkocher wird warm, sobald er am Netz hängt.", weg: elektrischer Strom }
+- { text: "Ein Fahrraddynamo versorgt über ein Kabel die Lampe.", weg: elektrischer Strom }

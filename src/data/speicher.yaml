@@ -1,0 +1,5 @@
+# Speicher und ihre Rückgabe in Prozent, wie in der Tabelle der Seite energiespeicherung (gerundet, Fraunhofer ISE, Umweltbundesamt).
+# Die Aufgabe nennt nur den Namen, die Rückgabe steht in der Tabelle.
+- { name: "Ein Pumpspeicher", rueck: 80 }
+- { name: "Ein Lithium-Akku", rueck: 90 }
+- { name: "Ein Speicher mit Wasserstoff aus Strom", rueck: 35 }

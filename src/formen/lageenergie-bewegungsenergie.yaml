@@ -11,7 +11,11 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wovon Lageenergie und Bewegungsenergie abhängen. Du kennst die Energieformen und das Joule.
 
-          Ein Wagen steht auf einer Bahn oben und rollt ohne Reibung ins Tal. Du siehst drei Dinge. An der Skala links liest du die Höhe ab. Der Balken unten zeigt, wie sich die Energie des Wagens aufteilt: in Lageenergie und Bewegungsenergie. Er zeigt nur Anteile, darum bleibt er immer gleich lang. Wie viel Energie der Wagen insgesamt hat, steht unter dem Bild in kJ. Der Tacho zeigt das Tempo in m/s mit einem Zeiger. Mit den Reglern änderst du die Starthöhe und die Masse. „Los“ lässt den Wagen in Echtzeit fahren und das Ende bleibt stehen. Sage vorher: Was ändert sich unten am Tacho, wenn du die Masse verdoppelst, und was an der Energie unter dem Bild? Probiere es dann aus.
+          Stell dir vor, du sitzt in einem Achterbahnwagen ganz oben. Kein Motor zieht, und doch wird der Wagen bis unten immer schneller. Woher kommt das Tempo?
+
+          Die Bahn im Bild hat keine Reibung, nichts bremst den Wagen. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Unter dem Bild steht die Energie zusammen. Gerechnet ist mit g = 10 N/kg, siehe [Lageenergie berechnen](/bilanz/lageenergie-berechnen/). Der Tacho zeigt das Tempo in m/s. Die Regler stellen Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
+
+          Sage vorher: Was ändert sich am Tacho, wenn du die Masse verdoppelst? Und was an der Energie?
       - type: vue-component
         id: wagen-ausprobieren
         component: Bahn
@@ -25,77 +29,88 @@ blocks:
           zeigen: [balken, tacho, angaben]
           energieZeigen: true
           hoeheMax: 21
+          tachoMax: 20
           dauer: 8
         nojs: |
-          Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho 14 m/s. Aus 20 m Höhe wären es 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe.
+          Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Die Energie des Wagens ist 40 kJ, oben alles Lageenergie, unten alles Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho etwa 14 m/s. Aus 20 m Höhe wären es 80 kJ und 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe, die Energie aber nur halb so groß.
   - type: section
     id: erklaerung
     title: Wovon die beiden Energien abhängen
     blocks:
       - type: text
         text: |
-          Oben hat der Wagen **Lageenergie**. Sie ist größer, wenn der Wagen **höher** startet und wenn er **schwerer** ist, und zwar im gleichen Verhältnis: Doppelte Masse heißt doppelte Energie, doppelte Höhe ebenfalls. Beim Rollen wird sie zu **Bewegungsenergie**. Der Balken zeigt es: Das Stück Lage schrumpft, das Stück Bewegung wächst. Zusammen bleiben sie gleich lang.
-          Bewegungsenergie hängt von der **Masse** und vom **Tempo** ab. Wer schneller ist, hat viel mehr Bewegungsenergie, nicht nur ein bisschen mehr.
-          Du hast es am Tacho gesehen: Das Tempo unten hängt hier **nur von der Starthöhe** ab, nicht von der Masse. Ein schwerer Wagen hat zwar mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen. Beides hebt sich auf.
+          Oben hat der Wagen **Lageenergie**. Sie wächst im gleichen Verhältnis wie die **Masse** und wie die **Höhe**: Doppelte Masse oder doppelte Höhe heißt doppelte Energie. Zwei Wagen vergleichst du darum mit **Masse mal Höhe**: 200 kg in 20 m Höhe haben so viel Lageenergie wie 400 kg in 10 m.
+          Beim Rollen wird sie zu **Bewegungsenergie**. Die Energie zusammen bleibt gleich, unten ist die Bewegungsenergie so groß wie oben die Lageenergie. Bewegungsenergie hängt von **Masse** und **Tempo** ab. Stelle oben im Abschnitt „Ausprobieren“ die Starthöhe von 5 m auf 20 m und vergleiche Tacho und Energie.
+          Das Tempo unten hängt ohne Reibung **nur von der Starthöhe** ab. Ein schwerer Wagen hat mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen.
       - type: note
         title: Merke
         blocks:
           - type: text
             text: |
-              Lageenergie: größer mit Masse und Höhe. Bewegungsenergie: größer mit Masse und Tempo. Ohne Reibung hängt das Tempo unten nur von der Starthöhe ab.
+              Lageenergie: im gleichen Verhältnis wie Masse und Höhe. Unten wird sie ohne Reibung ganz zu Bewegungsenergie. Bewegungsenergie: größer mit Masse und Tempo.
   - type: section
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Stell dir ein Rennen vor: Drei Wagen A, B und C rollen gleichzeitig ohne Reibung los. Über jeder Bahn steht die Masse, die Starthöhe liest du an der Skala ab. Wähle für B und C, wie ihre Bewegungsenergie unten im Vergleich zu A ist. Nach „Prüfen“ fahren die Wagen in Echtzeit.
       - type: vue-component
         id: wagen-vergleichen
         component: BahnAufgabe
         props:
           art: masse
-          frage: Zwei Wagen rollen ohne Reibung aus der Ruhe von verschiedenen Starthöhen ins Tal. Masse und Starthöhe stehen an den Bahnen.
+          frage: Drei Wagen rollen ohne Reibung aus der Ruhe ins Tal. Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala.
         examples:
           accepted:
-            - { answer: gleich, seed: 1 }
-            - { answer: B, seed: 2 }
+            - { answer: "weniger,mehr", seed: 1 }
+            - { answer: "mehr,gleich", seed: 2 }
           rejected:
-            - { answer: A, seed: 1 }
-            - { answer: gleich, seed: 2 }
+            - { answer: "mehr,weniger", seed: 1 }
+            - { answer: "mehr,mehr", seed: 2 }
       - type: single-choice
         id: lageenergie-abhaengig
-        text: Von welchen Größen hängt die Lageenergie eines Körpers ab?
+        text: Ein Kran hebt eine Kiste von 500 kg auf 4 m Höhe. Ein zweiter Kran hebt eine Kiste von 300 kg auf 7 m Höhe. Welche Kiste hat dann mehr Lageenergie?
         options:
-          - text: Von seiner Masse und seiner Höhe.
+          - text: Die Kiste mit 300 kg.
             correct: true
-            info: Je schwerer und je höher ein Körper liegt, desto mehr Lageenergie hat er.
-          - text: Von seiner Masse und seinem Tempo.
+            info: Masse mal Höhe ist bei ihr 2100, bei der schwereren Kiste 2000. Die größere Höhe wiegt die kleinere Masse mehr als auf.
+          - text: Die Kiste mit 500 kg.
             correct: false
-            info: Das gilt für die Bewegungsenergie. Die Lageenergie hängt vom Ort ab, nicht vom Tempo.
-          - text: Nur von seiner Höhe, die Masse spielt keine Rolle.
+            info: Die Masse zählt, aber nicht allein. Vergleiche Masse mal Höhe.
+          - text: Beide Kisten gleich viel.
             correct: false
-            info: Ein schwerer Körper in gleicher Höhe hat mehr Lageenergie als ein leichter.
-          - text: Von seiner Temperatur und seiner Farbe.
+            info: Die eine ist schwerer, die andere hängt höher. Ob sich das genau ausgleicht, zeigt erst Masse mal Höhe.
+          - text: Keine, die Kisten hängen still.
             correct: false
-            info: Temperatur gehört zur thermischen Energie. Die Farbe hat mit Energie nichts zu tun.
-        explanation: Lageenergie wächst mit Masse und Höhe.
+            info: Lageenergie hat ein Körper wegen seiner Höhe, auch wenn er sich nicht bewegt. Ohne Bewegung fehlt nur die Bewegungsenergie.
+        explanation: Lageenergie wächst im gleichen Verhältnis wie Masse und Höhe. Darum vergleicht man Masse mal Höhe.
       - type: multiple-choice
         id: beim-rollen
         text: Ein Wagen rollt ohne Reibung von oben nach unten. Was stimmt?
         options:
           - text: Die Lageenergie nimmt ab und die Bewegungsenergie nimmt zu.
             correct: true
-            info: Die Energie wechselt die Form. Der Balken zeigt, wie sich das Stück Lage in das Stück Bewegung verwandelt.
+            info: "Die Energie wechselt die Form: Aus Lageenergie wird beim Rollen Bewegungsenergie."
           - text: Die Summe aus Lage- und Bewegungsenergie bleibt gleich.
             correct: true
             info: Ohne Reibung geht keine Energie in Wärme. Der Balken bleibt gleich lang.
           - text: Ein schwererer Wagen ist unten schneller.
             correct: false
             info: Ein schwererer Wagen hat mehr Lageenergie, muss aber mehr Masse beschleunigen. Das Tempo unten ist gleich.
-          - text: Die Bewegungsenergie ist unten null, weil der Wagen unten ankommt.
+          - text: Unterwegs wird Energie verbraucht, unten hat der Wagen weniger als oben.
             correct: false
-            info: Unten ist der Wagen am schnellsten, seine Bewegungsenergie ist am größten.
+            info: Ohne Reibung wird keine Energie zu Wärme. Die Energie zusammen bleibt während der ganzen Fahrt gleich.
         explanation: Lage wird zu Bewegung, die Summe bleibt gleich, und das Tempo unten hängt nicht von der Masse ab.
-      - type: true-false
+      - type: number
         id: doppelt-so-schnell
-        text: Ein Wagen, der doppelt so schnell fährt, hat genau doppelt so viel Bewegungsenergie.
-        answer: false
-        explanation: Bewegungsenergie wächst stärker als das Tempo. Bei doppeltem Tempo hat der Wagen mehr als doppelt so viel Bewegungsenergie. Wie viel mehr, rechnest du in Kapitel 4.
+        text: Derselbe Wagen rollt ohne Reibung einmal aus 5 m und einmal aus 20 m Höhe ins Tal. Unten zeigt der Tacho beim ersten Mal 10 m/s, beim zweiten Mal 20 m/s. Wievielmal so groß ist seine Bewegungsenergie unten beim zweiten Mal?
+        answer: 4
+        tolerance: 0
+        mistakes:
+          - answer: 2
+            message: Das Tempo ist doppelt so groß, aber die Bewegungsenergie wächst stärker als das Tempo. Überlege, woher die Bewegungsenergie unten kommt.
+          - answer: 1
+            message: Es ist derselbe Wagen, aber er startet höher. Wie hängt die Energie oben von der Höhe ab?
+        hint: Unten ist die Bewegungsenergie so groß wie oben die Lageenergie.
+        explanation: Unten ist die Bewegungsenergie so groß wie oben die Lageenergie, und die wächst im gleichen Verhältnis wie die Höhe. Viermal so hoch heißt viermal so viel Energie, obwohl das Tempo nur doppelt so groß ist.

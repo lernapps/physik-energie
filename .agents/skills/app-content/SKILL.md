@@ -69,16 +69,29 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
   `naiv` in ihrer `.ts`; ihr Test verlangt dasselbe.
 - Laientest: frische Sub-Agenten, die den Code nicht geschrieben haben, nur Karten-Voraussetzungen; Bericht
   `.vibe/laientest.md`.
+- Runde 2 (gemeinsame Regeln aller Physik-Apps): Jede Aufgabenkomponente exportiert `naiveLoeser(task)` mit zwei
+  Alltagsregeln; jede liegt einzeln auf mindestens 70 % der Seeds 1 bis 67 falsch. Keine feste Antwort und nicht „die
+  größte Zahl“ trifft bei mehr als 30 % (Tests in `test/naiv.test.ts` und je Komponente). Jeder Vorrat hat mindestens 67
+  verschiedene Aufgaben, wo der Generator mehr hergibt.
+- Auswahl mit nur drei Antworten gibt es nicht mehr: Sie wird eine Auswahl aus Teilen (je Wagen, je Motor, Temperatur und
+  Energie getrennt: `eingabe: "teile"`) oder eine Zuordnung von drei Szenen mit verschiedenen Antworten (`compare: pairs`,
+  drei einzelne `pick: 1` mit `where`).
+- Jede Falle lehrt die Seite vorher (Heizkörper und Kerze, Sonne hinter Glas, Torf, Höchstleistung in MW, Bezugshöhe,
+  Rückgabe eines Speichers, gestrichener Mix). Fehlt der Gedanke, kommt ein kurzer Satz auf die Seite.
+- Rückmeldungen nennen den Gedanken der Seite, nie die Lösung, auch nicht als Gegenantwort. Abschnitte heißen mit ihrem
+  Titel („Ausprobieren“), Bilder außerhalb der Übung werden nicht genannt.
+- Zahlenfelder lesen „6 m/s“, „+6“, „−2“ und das Komma (`lesen` in `Energie.ts`).
 
 | Muster | Form | Fest | Variabel |
 |---|---|---|---|
 | Pfeil ergänzen, Fehler im Diagramm | `EnergieflussAufgabe` art `bilanz`, `fehler` | Kette aus `Energie`-Daten (Kohle, Gas, Holz, Wasser, E-Auto), Kästchen an den Pfeilen | Kette, Maßstab (kJ, MJ), welcher Pfeil fehlt oder falsch ist |
-| Form in der Kette, Wirkungsgrad | `EnergieflussAufgabe` art `kette`, `vergleich`, `gesamt` | Pfeile mit Kästchen (Breite = Energie) oder nur Formen (`schematisch`) | Geräte, Kästchengröße |
-| Vorhersage an der Bahn | `BahnAufgabe` art `masse`, `tempo`, `waerme`, `pendel` | Bahn und Pendel aus `Energie.ts`, Zahlen in der Zeichnung (Titel, Skala, Zeiger) | Höhe, Masse, Reibung |
-| Teilchenfenster, Thermometer | `TeilchenAufgabe` art `ablesen`, `vergleich`, `ausgleich` | Fenster, Thermometer mit Skala | Zahl und Temperatur der Körper, Messbereich |
+| Form in der Kette, Wirkungsgrad | `EnergieflussAufgabe` art `kette` (22 Ketten, auch Eingang verdeckt), `vergleich` (drei Motoren, Teile), `gesamt` (auch rückwärts) | Pfeile mit Kästchen (Breite = Energie) oder nur Formen (`schematisch`) | Geräte, Kästchengröße |
+| Bilanz mit Rechnung | `EnergieflussAufgabe` art `rechnen` | Pfeil Bewegung verdeckt, Masse am Kasten, Tempo am Pfeil | Rutsche, Achterbahn, Halfpipe; Masse, Tempo, Kästchengröße |
+| Vorhersage an der Bahn | `BahnAufgabe` art `masse` (drei Wagen, Teile), `tempo`, `waerme`, `pendel` (2 bis 3 halbe Schwünge) | Bahn und Pendel aus `Energie.ts`, Zahlen in der Zeichnung (Titel, Skala, Zeiger) | Höhe, Masse, Reibung, Zahl der Schwünge |
+| Teilchenfenster, Thermometer | `TeilchenAufgabe` art `ablesen`, `vergleich` (Temperatur und Energie als Teile), `ausgleich` | Fenster, Thermometer mit Skala | Zahl und Temperatur der Körper, Messbereich |
 | Tagesmix einstellen | `MixAufgabe` art `kriterium`, `speicher` | Gemeinde, Anlagen (`Gemeinde.ts`) | gewürfelter Tag, Ziele; mehrere Mixe sind richtig |
 | Rechnen mit Einheit | `generated` | Formel, Einheit | Werte aus nahen Bereichen, `mistakes`; Datendateien in `src/data/` |
-| Zuordnen aus Daten | `generated` mit `compare: choice` | Frage, Wahl der Kategorien | Datensatz (`formen-szenen`, `umwandlungen`, `uebertragungen`, `waermewege`, `energiequellen`) |
+| Zuordnen aus Daten | `generated` mit drei Datensätzen und `compare: pairs` | Frage, Kategorien | Datensatz (`formen-szenen`, `umwandlungen`, `uebertragungen`, `waermewege`, `energiequellen`); Werte aus einer Tabelle der Seite (`speicher`) |
 | Fehlvorstellung | `single-choice`, `multiple-choice`, `true-false`, `matching`, `ordering` | Frage der Stufe | Optionen mit `info` |
 
 ## Figures
@@ -88,10 +101,10 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
 - Rechenkerne in `src/components/`: `Energie.ts` (Zufall je Seed, Energien, Bahn und Pendel mit festem Zeitschritt, Bilanz der
   Pfeile), `Teilchen.ts` (Teilchen, Temperatur, Ausgleich), `Gemeinde.ts` (Tag, Wetter, Mix, Speicher, Kriterien). Anzeige und
   Prüfung rechnen mit demselben Code.
-- Anzeigekomponenten (mit `nojs`): `Energiefluss` (Pfeile mit Breite in Kästchen, Regler, `schematisch` für Ketten ohne Breite),
+- Anzeigekomponenten (mit `nojs`): `Energiefluss` (Pfeile mit Breite in Kästchen, Regler, `schematisch` für Ketten ohne Breite, `verdeckt` für einen Pfeil mit „?“),
   `Bahn` (Wagen auf Achterbahn oder Pendel, Höhenskala, Energiebalken, Tacho mit Zeiger), `Teilchenfenster` (Fenster mit Teilchen
   und Thermometern, Berühren und Ausgleich in Echtzeit, einzelnes Thermometer), `GemeindeMix` (Tag mit Wetter, Säulen je Stunde,
-  Regler, Tabelle der Kriterien ohne Punkte). Aufgabenkomponenten (senden `answer`): `EnergieflussAufgabe`, `BahnAufgabe`,
+  Regler, Tabelle der Kriterien ohne Punkte, `ohneSpeicher` auf der Seite energiequellen). Aufgabenkomponenten (senden `answer`): `EnergieflussAufgabe`, `BahnAufgabe`,
   `TeilchenAufgabe`, `MixAufgabe`; jede Art hat einen `naiv`-Löser, der im Test auf mindestens 70 % der Seeds 1 bis 67 falsch liegt.
 - Das Bild des Teilchenfensters übertreibt den Tempounterschied (Hinweis im Kopfkommentar von `Teilchen.ts`); die Zahlen des
   Gemeinde-Modells sind gerundete Richtwerte (Windrad 3 MW, Netzstrom 0,4 t CO2 je MWh, 0,5 ha je Windrad, 1,2 ha je MWp,
@@ -100,6 +113,24 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
   bis die Lernenden weitergehen; bei `prefers-reduced-motion` steht das Standbild. Test: `Energie.test.ts`.
 - Die Werte einer Aufgabe mit Zeichnung stehen in der Zeichnung (Skala, Zahlen an den Pfeilen), nicht im Aufgabentext.
 - Jede Komponente bleibt unter 20 kB gzip.
+
+## Komponenten: Bedienung, Begriffe, Beschriftung
+
+Jede Komponente wird auf der Seite ihres ersten Einsatzes mit einer kleinen Geschichte eingeführt („Stell dir vor …“), dann
+sagt der Text, was man sieht und was man bedient. Auf späteren Seiten genügt ein Satz zu dem, was dort neu ist. Eine
+Komponente zeigt nur, was ihre Seite nutzt (Regel des Owners, Runde 2): keine Legende, kein Regler, keine Größe, kein Wort,
+das die Seite nicht braucht.
+
+| Komponente | Bedienung | Begriffe | Beschriftung | Einführung |
+|---|---|---|---|---|
+| Bahn | Regler „Starthöhe: … m“, „Masse: … kg“, „Reibung: keine/klein/mittel/groß“; Knopf „Los“, „Noch einmal“; Fahrt in Echtzeit, am Ende der Strecke hält das Bild an | Lageenergie, Bewegungsenergie, Wärme (nur mit Reibung), Tempo, Starthöhe | Skala „m“ über dem tiefsten Punkt (Striche alle 5 m), beim Pendel „cm“; Balken und Legende „Lage“, „Bewegung“, mit Reibung „Wärme“; mit `energieZeigen` die Werte in kJ in der Legende und „Energie des Wagens zusammen … kJ“; Tacho „Tempo in m/s“ mit Zeiger | formen/lageenergie-bewegungsenergie (Achterbahnwagen) |
+| BahnAufgabe | `masse`: je Wagen B und C eine Auswahl „mehr als A / gleich viel wie A / weniger als A“; sonst Zahlenfeld „Deine Antwort in …“; nach „Prüfen“ fahren die Bahnen in Echtzeit | wie Bahn | Titel über der Bahn: `masse` „Wagen A · 300 kg“ (Höhe an der Skala); `tempo`, `waerme` mit Masse und Starthöhe; `pendel` mit Starthöhe und Anteil Wärme je halbem Schwung | formen/lageenergie-bewegungsenergie (Rennen) |
+| Energiefluss | Regler „Pfeil „Wärme“ aus …“ (nur wo `stellbar`), sonst nur ansehen | Kasten, Pfeil, Breite, Kästchen, Wärme (grauer, gestrichelter Pfeil nach rechts), Energieform am Pfeil | „1 Kästchen = … J/kJ/MJ/W“ unten links; am Pfeil Form und Wert oder Kästchen; `schematisch` ohne Kästchen und Maßstab; verdeckter Pfeil: gestrichelter Umriss mit „?“ | formen/energie-und-joule (Energie fließt wie Wasser in Rohren) |
+| EnergieflussAufgabe | Regler „… Breite in Kästchen einstellen“ (`bilanz`, `rechnen`), Auswahl (`fehler`, `kette`), Auswahl je Motor B und C „besser als A / gleich gut wie A / schlechter als A“ (`vergleich`), Zahlenfeld (`wirkungsgrad`, `gesamt`) | wie Energiefluss, Wirkungsgrad | Titel über dem Bild: Name der Kette, „Motor A“, „Die ganze Kette: … %“; bei `rechnen` Masse am Kasten, Tempo am verdeckten Pfeil | wandlung/energieumwandlung (abgedecktes Schild) |
+| Teilchenfenster | Regler „Temperatur: … °C“ (Thermometer), „Temperatur A“, „Teilchen in B“; Knopf „Fenster zusammenschieben“; Ausgleich in Echtzeit | Teilchen, Temperatur, thermische Energie, Modellzeit | Thermometer mit Skala in °C (Zahlen an langen Strichen); „Fenster A/B“ oder Titel, „… Teilchen“ darunter; „Modellzeit … s“ | waerme/temperatur (Glasröhrchen statt Hand); Kontakt: waerme/thermische-energie (Mikroskop) |
+| TeilchenAufgabe | Zahlenfeld (`ablesen`, `ausgleich`); `vergleich`: zwei Auswahlen „Die höhere Temperatur hat …“ und „Mehr thermische Energie hat …“ (Körper A / Körper B / Beide gleich); nach „Prüfen“ läuft der Ausgleich | wie Teilchenfenster | wie Teilchenfenster | waerme/temperatur (wechselnde Thermometer) |
+| GemeindeMix | Regler „Windräder (je 3 MW)“, „Solaranlagen: … MW“, „Speicher: … MWh“ (nicht mit `ohneSpeicher`, nur Speicher mit `festWindSolar`); Knopf „Anderen Tag würfeln“ | Leistung in MW, Bedarf, Zukauf aus dem Netz, Speicher, Höchstleistung, Kriterien | „Tag …: Wind …, Sonne …, mittlerer Bedarf … MW“; Achsen „MW“, „Uhrzeit“; Legende „Wind“, „Sonne“, „Speicher“ (nicht mit `ohneSpeicher`), „Zukauf aus dem Netz“, „Bedarf“; Tabelle „Kriterien dieses Mixes an diesem Tag“ | versorgung/energiequellen (Gemeinde will eigenen Strom), ohne Speicher |
+| MixAufgabe | Regler wie GemeindeMix (bei `speicher` nur der Speicher); „Prüfen“; mehrere Mixe sind richtig | wie GemeindeMix | wie GemeindeMix, Ziele als Text unter dem Bild | versorgung/energiespeicherung (Speicher planen) |
 
 ## Sources
 
@@ -121,3 +152,8 @@ Seite steht, woher die Zahl kommt. Keine Fremdbilder, keine Zitate.
 - Von lernapps/physik-bewegung-kraft übernommen (Laientest Runde 3 bis 5): Ablese- und Divisionsaufgaben aus dem Alltag
   löst ein Laie ohne die Seite; Aufgaben prüfen daher Darstellung und Fehlvorstellungen. Zahlen in Aufgabentexten mit Zeichnung
   verraten den Lösungsweg. Rückmeldungen nennen nie das Ergebnis. Beschriftungen überlappen bei 360 px; Schrift mindestens 11 px.
+- Runde 2 (Laientests in `.vibe/laientest.md`): Eine Animation nach „Prüfen“ darf die Lösung nicht zeigen, auch nicht
+  nach falscher Antwort (Tacho, Pendelhöhe, Ausgleich laufen darum nicht mehr ab; nur das Rennen ohne Zahlen fährt).
+  Ein Balken, der sich ohne Fahrt nie ändert, zeigt nichts und fehlt. Wärme steht in der Bahn nur mit Reibung (Befund
+  des Owners). Werte, die eine Skala zeigt, stehen nicht noch im Titel. Zahlen, die nur eine Tabelle der Seite nennt
+  (Rückgabe der Speicher), machen eine Aufgabe von der Seite abhängig.

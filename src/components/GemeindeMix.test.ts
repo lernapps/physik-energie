@@ -43,3 +43,11 @@ test("Regler gibt es nur, wenn stellbar; bei festem Wind und fester Sonne nur de
   expect(fest).not.toContain("Windräder (je");
   expect(fest).toContain("Speicher: 20 MWh");
 });
+
+test("ohneSpeicher: kein Speicher-Regler und keine Legende Speicher, Zukauf und Bedarf bleiben", async () => {
+  const html = await render({ ...grund, ohneSpeicher: true, stellbar: true });
+  expect(html).not.toContain(">Speicher<");
+  expect(html).not.toContain("Speicher:");
+  expect(html).toContain(">Zukauf aus dem Netz<");
+  expect(html).toContain("Windräder");
+});

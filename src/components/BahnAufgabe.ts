@@ -36,8 +36,11 @@ export interface Task {
   /** Die Frage dieser Aufgabe, zusätzlich zur Frage der Seite. */
   frage: string;
   richtig: Answer;
-  eingabe: "wahl" | "zahl";
+  /** wahl: eine Auswahl; zahl: ein Feld; teile: je Wagen in `teile` eine Auswahl aus `optionen`. */
+  eingabe: "wahl" | "zahl" | "teile";
   optionen: { wert: string; text: string }[];
+  /** Die Wagen, zu denen je eine Auswahl gehört (nur bei `teile`). */
+  teile?: string[];
   einheit: string;
   daten: Record<string, number | string>;
   fall: string;
@@ -45,7 +48,8 @@ export interface Task {
 
 const strecke = (teil: Partial<Strecke> & Pick<Strecke, "name" | "form" | "hoehe" | "masse" | "titel">): Strecke => ({
   reibung: 0,
-  zeigen: ["balken", "tacho"],
+  // ohne Fahrt nach „Prüfen“ bliebe der Balken voll Lage: die Aufgaben zeigen nur den Tacho
+  zeigen: ["tacho"],
   hoeheMax: 20,
   dauer: 8,
   tachoMax: 30,
@@ -56,91 +60,82 @@ const strecke = (teil: Partial<Strecke> & Pick<Strecke, "name" | "form" | "hoehe
 const auffahrt = (h: number): number => (Math.floor(h / 20) + 1) * 20;
 
 // ---------------------------------------------------------------------------------------------------------------
-// Zwei Wagen: Wer ist unten schneller, wer hat mehr Bewegungsenergie?
+// Drei Wagen: Hat Wagen B, hat Wagen C am Fuß der Bahn mehr, gleich viel oder weniger Bewegungsenergie als Wagen A?
 
-/** [Masse A, Höhe A, Masse B, Höhe B] in kg und m. */
-type Paar = readonly [number, number, number, number];
-const FAELLE: Record<string, readonly Paar[]> = {
-  // gleiche Höhe, verschiedene Masse: gleich schnell
-  "tempo-gleich": [
-    [200, 10, 400, 10],
-    [400, 5, 200, 5],
-    [300, 15, 600, 15],
-    [600, 20, 200, 20],
-    [200, 5, 600, 5],
-  ],
-  // der schwerere Wagen startet tiefer: der höhere ist schneller
-  "tempo-hoch": [
-    [400, 5, 200, 20],
-    [600, 10, 200, 20],
-    [200, 15, 400, 5],
-    [300, 10, 200, 20],
-    [200, 20, 600, 10],
-  ],
-  // Masse mal Höhe gleich: gleiche Bewegungsenergie unten
-  "energie-gleich": [
-    [400, 5, 200, 10],
-    [200, 20, 400, 10],
-    [600, 5, 300, 10],
-    [300, 20, 600, 10],
-    [200, 10, 400, 5],
-  ],
-  // der leichtere Wagen startet viel höher und hat mehr Bewegungsenergie unten
-  "energie-leicht": [
-    [200, 20, 400, 5],
-    [200, 20, 600, 5],
-    [300, 20, 600, 5],
-    [400, 5, 200, 20],
-    [200, 15, 400, 5],
-  ],
-  // der schwerere Wagen startet auch höher: er hat mehr Bewegungsenergie
-  "energie-schwer": [
-    [400, 15, 200, 5],
-    [600, 10, 200, 10],
-    [200, 5, 400, 10],
-    [400, 20, 200, 10],
-    [300, 15, 200, 5],
-  ],
+/** Wie die Bewegungsenergie eines Wagens am Fuß im Vergleich zu Wagen A ist. */
+export type Vergleich = "mehr" | "gleich" | "weniger";
+const VERGLEICHE: readonly Vergleich[] = ["mehr", "gleich", "weniger"];
+const MASSEN = [100, 200, 300, 400, 500, 600, 800] as const;
+const HOEHEN = [5, 10, 15, 20] as const;
+const VERGLEICH_TEXT: Record<Vergleich, string> = {
+  mehr: "mehr als A",
+  gleich: "gleich viel wie A",
+  weniger: "weniger als A",
 };
-const ABLAUF = ["tempo-gleich", "tempo-hoch", "energie-gleich", "energie-leicht", "tempo-gleich", "energie-schwer"];
+
+const vergleiche = (a: number, b: number): Vergleich => (a > b ? "mehr" : a < b ? "weniger" : "gleich");
+
+/**
+ * Ein Wagen [Masse, Höhe] mit der verlangten Bewegungsenergie im Vergleich zu A. Gleich viel heißt: Masse mal Höhe gleich, aber
+ * andere Masse. Mehr oder weniger: entweder zeigen Masse und Höhe in verschiedene Richtungen, oder die Höhe ist gleich und
+ * nur die Masse entscheidet. So liegen „schwerer gewinnt“ und „höher gewinnt“ nie beide richtig.
+ */
+function wagen(
+  next: () => number,
+  mA: number,
+  hA: number,
+  ziel: Vergleich,
+  nicht: readonly number[][],
+): [number, number] {
+  const alle: [number, number][] = [];
+  for (const m of MASSEN) for (const h of HOEHEN) if (!nicht.some(([x, y]) => x === m && y === h)) alle.push([m, h]);
+  const passt = alle.filter(([m, h]) => vergleiche(m * h, mA * hA) === ziel && m !== mA);
+  const gegen = passt.filter(([m, h]) => Math.sign(m - mA) === -Math.sign(h - hA) && h !== hA);
+  const hoehe = passt.filter(([, h]) => h === hA);
+  const art = ziel === "gleich" ? passt : next() < 0.6 && gegen.length > 0 ? gegen : hoehe.length > 0 ? hoehe : gegen;
+  return wahl(next, art.length > 0 ? art : passt);
+}
 
 function masse(seed: number): Task {
   const next = zufall(seed);
-  const fall = ABLAUF[(seed - 1) % ABLAUF.length] as string;
-  const [mA, hA, mB, hB] = wahl(next, FAELLE[fall] as readonly Paar[]);
-  const tempo = fall.startsWith("tempo");
-  const eA = mA * hA;
-  const eB = mB * hB;
-  const vA = hA;
-  const vB = hB;
-  const wert = tempo ? [vA, vB] : [eA, eB];
-  const richtig = wert[0] === wert[1] ? "gleich" : (wert[0] as number) > (wert[1] as number) ? "A" : "B";
+  // A liegt in der Mitte: zu jedem A gibt es Wagen mit mehr, gleich viel und weniger Masse mal Höhe
+  const [mA, hA] = wahl(next, [
+    [300, 10],
+    [400, 10],
+    [400, 15],
+    [300, 20],
+  ] as const);
+  const zielB = wahl(next, VERGLEICHE);
+  const zielC = wahl(next, VERGLEICHE);
+  const [mB, hB] = wagen(next, mA, hA, zielB, [[mA, hA]]);
+  const [mC, hC] = wagen(next, mA, hA, zielC, [
+    [mA, hA],
+    [mB, hB],
+  ]);
   const mach = (n: string, m: number, h: number) =>
     strecke({
       name: `Wagen ${n} rollt ohne Reibung ins Tal`,
       form: "tal",
       hoehe: h,
       masse: m,
-      titel: `Wagen ${n}: ${zahl(m, 0)} kg, Start in ${zahl(h, 0)} m Höhe`,
-      hoeheMax: 20,
-      tachoMax: 30,
+      // die Starthöhe liest man an der Skala ab (Striche alle 5 m), die Masse steht über der Bahn
+      titel: `Wagen ${n} · ${zahl(m, 0)} kg`,
+      zeigen: [],
+      hoeheMax: 21,
+      tachoMax: 20,
     });
   return {
     art: "masse",
-    strecken: [mach("A", mA, hA), mach("B", mB, hB)],
-    frage: tempo
-      ? "Welcher Wagen ist am Fuß der Bahn schneller?"
-      : "Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie?",
-    richtig,
-    eingabe: "wahl",
-    optionen: [
-      { wert: "A", text: "Wagen A" },
-      { wert: "B", text: "Wagen B" },
-      { wert: "gleich", text: "Beide gleich" },
-    ],
+    strecken: [mach("A", mA, hA), mach("B", mB, hB), mach("C", mC, hC)],
+    frage:
+      "Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A?",
+    richtig: `${vergleiche(mB * hB, mA * hA)},${vergleiche(mC * hC, mA * hA)}`,
+    eingabe: "teile",
+    optionen: VERGLEICHE.map((v) => ({ wert: v, text: VERGLEICH_TEXT[v] })),
+    teile: ["B", "C"],
     einheit: "",
-    daten: { mA, hA, mB, hB, frageArt: tempo ? "tempo" : "energie" },
-    fall,
+    daten: { mA, hA, mB, hB, mC, hC },
+    fall: `${zielB},${zielC}`,
   };
 }
 
@@ -201,8 +196,8 @@ function reibungFuerTempo(h: number, m: number, v: number): number {
 
 function waerme(seed: number): Task {
   const next = zufall(seed);
-  const m = wahl(next, [200, 400, 600]);
-  const h = wahl(next, [10, 15, 20, 25]);
+  const m = wahl(next, [200, 300, 400, 500, 600, 700, 800]);
+  const h = 8 + Math.floor(next() * 18);
   const vMin = Math.ceil(tempoMitReibung(h, m));
   const vMax = Math.max(vMin, Math.floor(Math.sqrt(18 * h)));
   const v = vMin + Math.floor(next() * (vMax - vMin + 1));
@@ -236,50 +231,85 @@ function waerme(seed: number): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // Pendel mit Reibung: wie hoch kommt es auf der anderen Seite?
 
-/** Die Reibungszahl, bei der das Pendel nach einem halben Schwung noch die Höhe `ziel` (m) erreicht. */
-function reibungFuerPendel(h0: number, ziel: number): number {
+/** Die Höhen der Umkehrpunkte einer Pendelfahrt in m, in ihrer Reihenfolge (ohne den Start), mit ihrer Zeit in s. */
+export function umkehr(f: ReturnType<typeof fahre>): { y: number; t: number }[] {
+  const z = f.zustaende;
+  const liste: { y: number; t: number }[] = [];
+  for (let i = 1; i < z.length - 1; i++) {
+    const a = z[i - 1] as (typeof z)[number];
+    const b = z[i] as (typeof z)[number];
+    const c = z[i + 1] as (typeof z)[number];
+    if (b.t > 0.2 && b.y >= a.y && b.y > c.y) liste.push({ y: b.y, t: b.t });
+  }
+  return liste;
+}
+
+/** Die Reibungszahl, bei der das Pendel nach `n` halben Schwüngen noch die Höhe `ziel` (m) erreicht. */
+function reibungFuerPendel(h0: number, ziel: number, n: number): number {
   let lo = 0;
   let hi = 0.2;
   const bahn = pendelBahn(1);
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 26; i++) {
     const mid = (lo + hi) / 2;
-    const f = fahre({ bahn, hoehe: h0, masse: 1, mu: mid, dauer: 1.4 });
-    // die größte Höhe nach dem tiefsten Punkt
-    const ab = f.zustaende.filter((z) => z.t > 0.5);
-    const hoechst = Math.max(...ab.map((z) => z.y));
+    const punkte = umkehr(fahre({ bahn, hoehe: h0, masse: 1, mu: mid, dauer: 1.5 * n + 0.5 }));
+    const hoechst = punkte[n - 1]?.y ?? 0;
     if (hoechst > ziel) lo = mid;
     else hi = mid;
   }
   return (lo + hi) / 2;
 }
 
+/** Ein Fall des Pendels: Starthöhe in cm, Anteil Wärme je halbem Schwung in %, Zahl der halben Schwünge. */
+type Pendelfall = readonly [number, number, number];
+const ZAHLWORT: Record<number, string> = { 2: "zwei", 3: "drei" };
+/**
+ * Die Fälle, in denen die Rechnung „jedes Mal ein Anteil der Energie, die das Pendel noch hat“ (Produkt) deutlich von
+ * „die Anteile zusammenzählen“ und von „nur ein halber Schwung“ abweicht.
+ */
+const PENDELFAELLE: readonly Pendelfall[] = (() => {
+  const liste: Pendelfall[] = [];
+  for (let h0 = 30; h0 <= 60; h0 += 2)
+    for (const p of [10, 15, 20, 25, 30, 40])
+      for (const n of [2, 3]) {
+        const genau = h0 * (1 - p / 100) ** n;
+        const summe = h0 * (1 - (n * p) / 100);
+        const einmal = h0 * (1 - p / 100);
+        if (Math.abs(genau - summe) >= 1.5 && Math.abs(genau - einmal) >= 1.5 && summe > 0 && genau >= 5)
+          liste.push([h0, p, n]);
+      }
+  return liste;
+})();
+
 function pendel(seed: number): Task {
   const next = zufall(seed);
-  const h0 = wahl(next, [30, 40, 50]);
-  const verlust = wahl(next, [10, 20, 25]);
-  const richtig = (h0 * (100 - verlust)) / 100;
+  const [h0, verlust, n] = wahl(next, PENDELFAELLE);
+  const richtig = Math.round(h0 * (1 - verlust / 100) ** n * 10) / 10;
+  const reibung = reibungFuerPendel(h0 / 100, richtig / 100, n);
+  const ende = umkehr(fahre({ bahn: pendelBahn(1), hoehe: h0 / 100, masse: 1, mu: reibung, dauer: 1.5 * n + 0.5 }))[
+    n - 1
+  ];
   return {
     art: "pendel",
     strecken: [
       strecke({
-        name: "Ein Pendel mit Reibung schwingt nach rechts",
+        name: "Ein Pendel mit Reibung schwingt hin und her",
         form: "pendel",
         hoehe: h0 / 100,
         masse: 1,
-        reibung: reibungFuerPendel(h0 / 100, richtig / 100),
-        titel: `Pendel: Start in ${zahl(h0, 0)} cm Höhe. Bei jedem halben Schwung werden ${verlust} % der Energie zu Wärme.`,
-        zeigen: ["balken"],
-        dauer: 1.2,
+        reibung,
+        titel: `Pendel: Start in ${zahl(h0, 0)} cm Höhe. Bei jedem halben Schwung werden ${verlust} % seiner Energie zu Wärme.`,
+        zeigen: [],
+        dauer: Math.round(((ende?.t ?? n) + 0.02) * 100) / 100,
         hoeheMax: 1,
       }),
     ],
-    frage: "Wie hoch kommt das Pendel auf der anderen Seite, in cm über dem tiefsten Punkt?",
+    frage: `Wie hoch kommt das Pendel nach ${ZAHLWORT[n] ?? "zwei"} halben Schwüngen, in cm über dem tiefsten Punkt?`,
     richtig,
     eingabe: "zahl",
     optionen: [],
     einheit: "cm",
-    daten: { h0, verlust },
-    fall: "reibung",
+    daten: { h0, verlust, n },
+    fall: String(n),
   };
 }
 
@@ -306,7 +336,7 @@ export function check(task: Task, answer: Answer): boolean {
     case "waerme":
       return Math.abs(answer - task.richtig) <= 0.5;
     default:
-      return Math.abs(answer - task.richtig) <= 1.5;
+      return Math.abs(answer - task.richtig) <= 0.6;
   }
 }
 
@@ -314,58 +344,80 @@ export const solution = (task: Task): Answer => task.richtig;
 
 export function wrong(task: Task): Answer {
   if (typeof task.richtig === "number") return task.richtig + 7;
+  if (task.eingabe === "teile")
+    return String(task.richtig)
+      .split(",")
+      .map((v) => (v === "mehr" ? "weniger" : "mehr"))
+      .join(",");
   return (task.optionen.map((o) => o.wert).find((w) => w !== task.richtig) ?? "A") as Answer;
 }
 
+/** Die Antwort für B und C, wenn man je Wagen eine Größe mit der von A vergleicht. */
+const jeWagen = (d: Task["daten"], groesse: (m: number, h: number) => number): string =>
+  ["B", "C"]
+    .map((n) => vergleiche(groesse(Number(d[`m${n}`]), Number(d[`h${n}`])), groesse(Number(d["mA"]), Number(d["hA"]))))
+    .join(",");
+
 /**
- * Die Antwort, die ein Mensch nach einer Alltagsregel gibt, ohne die Seite: der schwerere Wagen ist schneller und hat mehr
- * Energie; das Tempo aus dem Alltag ohne den Faktor 2 (v² = g·h); die Reibung macht keine Wärme (die Bewegungsenergie unten
- * ist so groß wie die Lageenergie oben); das Pendel schwingt gleich hoch zurück.
+ * Die Antworten, die ein Mensch nach einer Alltagsregel gibt, ohne die Seite. Je Art zwei:
+ * masse: „der schwerere Wagen hat mehr Energie“, „der höhere Wagen hat mehr Energie“;
+ * tempo: das Tempo ohne den Faktor 2 (v² = g·h), „so schnell wie hoch“ (v = h);
+ * waerme: „die Reibung macht keine Wärme“, die Bewegungsenergie ohne den Faktor ½;
+ * pendel: „das Pendel schwingt gleich hoch zurück“, „die Anteile zusammenzählen“.
  */
-export function naiv(task: Task): Answer {
+export function naiveLoeser(task: Task): Answer[] {
   const d = task.daten;
   switch (task.art) {
-    case "masse": {
-      const [a, b] = [Number(d["mA"]), Number(d["mB"])];
-      return a === b ? "gleich" : a > b ? "A" : "B";
-    }
+    case "masse":
+      return [jeWagen(d, (m) => m), jeWagen(d, (_m, h) => h)];
     case "tempo":
-      return Math.sqrt(G * Number(d["h"]));
-    case "waerme":
-      return 0;
-    default:
-      return Number(d["h0"]);
+      return [Math.sqrt(G * Number(d["h"])), Number(d["h"])];
+    case "waerme": {
+      const [m, h, v] = [Number(d["m"]), Number(d["h"]), Number(d["v"])];
+      return [0, (m * G * h - m * v * v) / 1000];
+    }
+    default: {
+      const [h0, p, n] = [Number(d["h0"]), Number(d["verlust"]), Number(d["n"])];
+      return [h0, Math.round(h0 * (1 - (n * p) / 100) * 10) / 10];
+    }
   }
 }
 
+/** Die erste Alltagsregel (für die Tutor-Tabelle und den Test). */
+export const naiv = (task: Task): Answer => naiveLoeser(task)[0] as Answer;
+
 export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
   if (check(task, answer)) return undefined;
-  const falsch = answer === naiv(task);
+  const [erste, zweite] = naiveLoeser(task);
   switch (task.art) {
     case "masse":
-      return task.daten["frageArt"] === "tempo"
-        ? falsch
-          ? "Du hast den schwereren Wagen gewählt. Prüfe oben im Bild, ob die Masse das Tempo unten ändert, und wovon es abhängt."
-          : "Prüfe oben im Bild, wovon das Tempo unten abhängt: von der Höhe, von der Masse oder von beiden."
-        : "Die Bewegungsenergie unten ist so groß wie die Lageenergie oben, und die wächst mit Masse und Höhe im gleichen Verhältnis. Vergleiche, um welchen Faktor sich beide Größen bei den Wagen unterscheiden.";
+      if (answer === erste)
+        return "Du hast nur die Massen verglichen. Die Bewegungsenergie unten ist so groß wie die Lageenergie oben, und die hängt von Masse und Höhe ab. Vergleiche für jeden Wagen Masse mal Höhe.";
+      if (answer === zweite)
+        return "Du hast nur die Starthöhen verglichen. Die Lageenergie oben hängt auch von der Masse ab. Vergleiche für jeden Wagen Masse mal Höhe.";
+      return "Die Bewegungsenergie unten ist so groß wie die Lageenergie oben. Rechne für jeden Wagen Masse mal Höhe und vergleiche mit Wagen A.";
     case "tempo": {
       const h = Number(task.daten["h"]);
       if (typeof answer === "number" && Math.abs(answer - 2 * G * h) <= 1)
         return "Das ist v im Quadrat. Ziehe noch die Wurzel, um v zu bekommen.";
-      return falsch
+      return answer === erste
         ? "Du hast die Bewegungsenergie als m · v² gesetzt. Prüfe die Formel für die Bewegungsenergie noch einmal."
         : "Setze die Lageenergie oben gleich der Bewegungsenergie unten (ohne Reibung) und löse nach v auf. Die Masse kürzt sich.";
     }
     case "waerme":
-      return falsch
-        ? "Ohne Wärme wäre die Bewegungsenergie unten so groß wie die Lageenergie oben. Vergleiche beide Werte: Das Tempo am Zeiger gehört zu einer kleineren Bewegungsenergie."
-        : "Rechne die Lageenergie oben und die Bewegungsenergie unten aus. Was von der Lageenergie nicht als Bewegungsenergie ankommt, ist Wärme geworden.";
+      if (answer === erste)
+        return "Ohne Wärme wäre die Bewegungsenergie unten so groß wie die Lageenergie oben. Vergleiche beide Werte: Das Tempo am Zeiger gehört zu einer kleineren Bewegungsenergie.";
+      if (typeof answer === "number" && typeof zweite === "number" && Math.abs(answer - zweite) <= 0.5)
+        return "In der Bewegungsenergie fehlt der Faktor ½.";
+      return "Rechne die Lageenergie oben und die Bewegungsenergie unten aus. Was von der Lageenergie nicht als Bewegungsenergie ankommt, ist Wärme geworden.";
     default:
       if (typeof answer === "number" && answer === Number(task.daten["verlust"]))
         return "Das ist der Anteil, der zu Wärme wird, in Prozent. Gesucht ist die Höhe in cm.";
-      return falsch
-        ? "Ohne Reibung käme das Pendel gleich hoch. Hier wird bei jedem halben Schwung ein Teil der Energie zu Wärme, die Zeichnung nennt den Anteil. Am höchsten Punkt ist nur Lageenergie, und sie ist zur Höhe proportional."
-        : "Am höchsten Punkt hat das Pendel nur Lageenergie. Sie ist proportional zur Höhe. Nach dem halben Schwung ist ein Teil der Energie Wärme geworden.";
+      if (answer === erste)
+        return "Ohne Reibung käme das Pendel gleich hoch. Hier wird bei jedem halben Schwung ein Teil der Energie zu Wärme, die Zeichnung nennt den Anteil. Am höchsten Punkt ist nur Lageenergie, und sie ist zur Höhe proportional.";
+      if (typeof answer === "number" && typeof zweite === "number" && Math.abs(answer - zweite) <= 0.6)
+        return "Du hast die Anteile zusammengezählt. Der Anteil gilt aber bei jedem halben Schwung von der Energie, die das Pendel dann noch hat.";
+      return "Am höchsten Punkt hat das Pendel nur Lageenergie, und sie ist zur Höhe proportional. Rechne halben Schwung für halben Schwung.";
   }
 }
 
@@ -375,6 +427,11 @@ const lang = (task: Task): string =>
 
 export const show = (answer: Answer, task?: Task, _props?: Props, _lang?: string): string => {
   if (typeof answer === "number") return `${zahl(answer, 1)} ${task?.einheit ?? ""}`.trim();
+  if (task?.eingabe === "teile")
+    return String(answer)
+      .split(",")
+      .map((v, i) => `${task.teile?.[i] ?? ""}: ${task.optionen.find((o) => o.wert === v)?.text ?? v}`)
+      .join(", ");
   const option = task?.optionen.find((o) => o.wert === answer);
   return option ? option.text : String(answer);
 };
@@ -403,11 +460,11 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, { task: string; mistake: string }> = {
   masse: {
-    task: "Zwei Wagen rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Masse und Höhe stehen an den Bahnen. Das Kind wählt, wer unten schneller ist oder mehr Bewegungsenergie hat, oder „gleich“.",
-    mistake: "Den schwereren Wagen gewählt: schwerer heißt schneller und mehr Energie.",
+    task: "Drei Wagen A, B und C rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala. Das Kind wählt für Wagen B und für Wagen C, ob er am Fuß mehr, gleich viel oder weniger Bewegungsenergie hat als Wagen A.",
+    mistake: "Nur die Massen verglichen: der schwerere Wagen hat mehr Energie.",
   },
   tempo: {
-    task: "Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an; danach fährt der Wagen in Echtzeit.",
+    task: "Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an.",
     mistake: "Den Faktor ½ der Bewegungsenergie vergessen: v² = g·h statt v² = 2·g·h.",
   },
   waerme: {
@@ -415,7 +472,7 @@ const ABOUT: Record<Art, { task: string; mistake: string }> = {
     mistake: "Wärme null: als bliebe die Lageenergie vollständig als Bewegungsenergie erhalten.",
   },
   pendel: {
-    task: "Ein Pendel mit Reibung; Starthöhe und der Anteil Wärme je Schwung stehen an der Zeichnung. Das Kind gibt die Höhe auf der anderen Seite in cm an.",
+    task: "Ein Pendel mit Reibung; Starthöhe und der Anteil Wärme je halbem Schwung stehen an der Zeichnung. Das Kind gibt die Höhe nach zwei oder drei halben Schwüngen in cm an.",
     mistake: "Das Pendel kommt gleich hoch zurück: als gäbe es keine Reibung.",
   },
 };
@@ -424,7 +481,7 @@ export const about = {
   task: Object.values(ABOUT)
     .map((a) => a.task)
     .join(" Oder: "),
-  answer: "Eine Auswahl oder eine Zahl; danach „Prüfen“, und die Bahn fährt in Echtzeit.",
+  answer: "Eine Auswahl je Wagen oder eine Zahl; danach „Prüfen“. Beim Rennen fahren die Wagen danach in Echtzeit.",
   correct:
     "Richtig ist, was die Rechnung aus Energie.ts für die gezeigte Bahn ergibt: Lageenergie wird zu Bewegungsenergie und Wärme, die Summe bleibt gleich.",
   mistakes: Object.values(ABOUT).map((a) => a.mistake),

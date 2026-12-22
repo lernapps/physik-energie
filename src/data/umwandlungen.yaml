@@ -6,7 +6,7 @@
 - { name: "Ein Wasserkocher", ein: elektrische Energie, aus: thermische Energie }
 - { name: "Ein Akku beim Laden", ein: elektrische Energie, aus: chemische Energie }
 - { name: "Ein Holzofen", ein: chemische Energie, aus: thermische Energie }
-- { name: "Eine Wasserturbine am Stausee", ein: Lageenergie, aus: Bewegungsenergie }
+- { name: "Herabstürzendes Wasser am Stausee", ein: Lageenergie, aus: Bewegungsenergie }
 - { name: "Eine Autobremse", ein: Bewegungsenergie, aus: thermische Energie }
 - { name: "Ein Lautsprecher", ein: elektrische Energie, aus: Bewegungsenergie }
 - { name: "Eine Batterie in der Taschenlampe", ein: chemische Energie, aus: elektrische Energie }

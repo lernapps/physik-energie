@@ -31,7 +31,9 @@ export function temperaturBei(
   s: number,
 ): { ta: number; tb: number } {
   const ende = mischTemperatur(a.n, a.t, b.n, b.t);
-  const f = Math.exp(-Math.max(0, s) / TAU);
+  // der Ausgleich endet genau nach KONTAKT_DAUER: dann haben beide dieselbe Temperatur
+  const rest = Math.exp(-KONTAKT_DAUER / TAU);
+  const f = Math.max(0, (Math.exp(-Math.max(0, s) / TAU) - rest) / (1 - rest));
   return { ta: ende + (a.t - ende) * f, tb: ende + (b.t - ende) * f };
 }
 

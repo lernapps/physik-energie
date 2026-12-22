@@ -34,6 +34,7 @@ blocks:
         text: |
           Im Bild wandelt die Herdplatte elektrische in thermische Energie um. Über dem Pfeil in den Topf steht dasselbe Wort wie über dem Pfeil, der aus dem Topf kommt: **thermisch**. Die Form ändert sich nicht, nur der Körper wechselt. Das nennt man **Übertragung**.
           Energie kommt auf vier Wegen von einem Körper zum anderen. Bei **Arbeit** wirkt eine Kraft über eine Strecke, zum Beispiel beim Anschieben oder Hämmern. Bei **Wärme** geht thermische Energie von einem heißeren zu einem kälteren Körper. Bei **Strahlung** reist die Energie als Licht oder Wärmestrahlung durch die Luft oder den leeren Raum. Beim **elektrischen Strom** fließt sie durch ein Kabel.
+          Dass etwas warm wird, sagt noch nicht, auf welchem Weg die Energie kam. Frage, wie sie hineinkam: Reibst du die Hände, wirkt eine Kraft über eine Strecke, das ist Arbeit, auch wenn die Hände dabei warm werden. Die Lampe über einem Terrarium wärmt die Eidechse durch Strahlung, ohne sie zu berühren. Wärme heißt: Ein heißerer Körper gibt thermische Energie an einen kälteren ab.
       - type: definition
         term: Energieübertragung
         explanation: Bei einer Übertragung geht Energie von einem Körper auf einen anderen über. Das geschieht durch Arbeit, Wärme, Strahlung oder elektrischen Strom.
@@ -50,15 +51,20 @@ blocks:
       - type: generated
         id: weg-erkennen
         given:
-          s: { pick: 1, from: { data: uebertragungen } }
+          a: { pick: 1, from: { data: uebertragungen } }
+          b: { pick: 1, from: { data: uebertragungen } }
+          c: { pick: 1, from: { data: uebertragungen } }
+        where: ["a.weg != b.weg", "a.weg != c.weg", "b.weg != c.weg"]
         task:
-          text: "{{s.text}} Auf welchem Weg geht hier Energie auf den anderen Körper über?"
+          text: "Ordne jeder Szene den Weg zu, auf dem hier Energie auf den anderen Körper übergeht."
         answer:
-          value: "s.weg"
-          compare: { choice: ["Arbeit", "Wärme", "Strahlung", "elektrischer Strom"] }
+          value: "[[a.text, a.weg], [b.text, b.weg], [c.text, c.weg]]"
+          compare: pairs
         hint: "Frage dich: Wirkt eine Kraft über eine Strecke? Berühren sich ein heißer und ein kalter Körper? Reist Licht durch die Luft? Fließt Strom durch ein Kabel?"
         steps:
-          - "{{s.text}} Die Energie geht hier auf dem Weg „{{s.weg}}“ über."
+          - "{{a.text}} Die Energie geht hier auf dem Weg „{{a.weg}}“ über."
+          - "{{b.text}} Die Energie geht hier auf dem Weg „{{b.weg}}“ über."
+          - "{{c.text}} Die Energie geht hier auf dem Weg „{{c.weg}}“ über."
       - type: single-choice
         id: billard
         text: Beim Billard stößt eine rollende weiße Kugel eine ruhende rote an. Die rote rollt los, die weiße bleibt stehen. Was geschieht mit der Energie?

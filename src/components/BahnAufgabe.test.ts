@@ -7,6 +7,8 @@ import {
   generate,
   mistakes,
   naiv,
+  naiveLoeser,
+  umkehr,
   params,
   reason,
   show,
@@ -14,7 +16,7 @@ import {
   template,
   wrong,
 } from "./BahnAufgabe.ts";
-import type { Art } from "./BahnAufgabe.ts";
+import type { Answer, Art } from "./BahnAufgabe.ts";
 
 const ARTEN: Art[] = ["masse", "tempo", "waerme", "pendel"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
@@ -34,6 +36,29 @@ for (const art of ARTEN) {
     const falsch = seeds.filter((seed) => !check(generate(seed, props(art)), naiv(generate(seed, props(art))))).length;
     expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
   });
+
+  test(`${art}: jeder naive Löser einzeln liegt meistens falsch`, () => {
+    const zahl = naiveLoeser(generate(1, props(art))).length;
+    for (let k = 0; k < zahl; k++) {
+      const falsch = seeds.filter((seed) => {
+        const task = generate(seed, props(art));
+        return !check(task, naiveLoeser(task)[k] as Answer);
+      }).length;
+      expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+    }
+  });
+
+  test(`${art}: keine feste Antwort trifft bei mehr als 30 % der Aufgaben, mindestens 67 verschiedene Aufgaben`, () => {
+    const loesungen = seeds.map((seed) => solution(generate(seed, props(art))));
+    for (const l of new Set(loesungen)) {
+      const treffer = seeds.filter((seed) => check(generate(seed, props(art)), l)).length;
+      expect(treffer / seeds.length).toBeLessThanOrEqual(0.3);
+    }
+    const verschieden = new Set(
+      Array.from({ length: 300 }, (_, i) => JSON.stringify(generate(i + 1, props(art)).daten)),
+    );
+    expect(verschieden.size).toBeGreaterThanOrEqual(67);
+  }, 120_000);
 
   test(`${art}: Rückmeldung nennt die Lösung nicht, Tutor-Tabelle passt zur Prüfung`, () => {
     for (const seed of seeds) {
@@ -60,11 +85,14 @@ for (const art of ARTEN) {
   });
 }
 
-test("masse: alle drei Antworten kommen vor und beide Fragearten", () => {
-  const lösungen = new Set(seeds.map((s) => solution(generate(s, props("masse")))));
-  expect(lösungen).toEqual(new Set(["A", "B", "gleich"]));
-  const arten = new Set(seeds.map((s) => generate(s, props("masse")).daten["frageArt"]));
-  expect(arten).toEqual(new Set(["tempo", "energie"]));
+test("masse: jede Antwort je Wagen kommt vor, und B und C sind andere Wagen als A", () => {
+  const teile = seeds.flatMap((s) => String(solution(generate(s, props("masse")))).split(","));
+  expect(new Set(teile)).toEqual(new Set(["mehr", "gleich", "weniger"]));
+  for (const seed of seeds) {
+    const d = generate(seed, props("masse")).daten;
+    expect(`${d["mB"]}/${d["hB"]}`).not.toBe(`${d["mA"]}/${d["hA"]}`);
+    expect(`${d["mC"]}/${d["hC"]}`).not.toBe(`${d["mB"]}/${d["hB"]}`);
+  }
 });
 
 test("tempo: die Lösung ist die Rechnung der Bahn, auch mit der Fahrt des Wagens", () => {
@@ -89,13 +117,15 @@ test("waerme: die Reibung der Bahn führt zum Tempo am Zeiger, die Wärme ist di
   }
 });
 
-test("pendel: mit der Reibung der Zeichnung erreicht die Rechnung die Höhe der Lösung, nicht die Starthöhe", () => {
-  for (const seed of seeds.slice(0, 10)) {
+test("pendel: mit der Reibung der Zeichnung erreicht die Rechnung nach n halben Schwüngen die Höhe der Lösung", () => {
+  for (const seed of seeds.slice(0, 8)) {
     const t = generate(seed, props("pendel"));
     const s = t.strecken[0]!;
-    const f = fahre({ bahn: pendelBahn(1), hoehe: s.hoehe, masse: 1, mu: s.reibung, dauer: 1.4 });
-    const hoechst = Math.max(...f.zustaende.filter((z) => z.t > 0.5).map((z) => z.y)) * 100;
-    expect(Math.abs(hoechst - (solution(t) as number))).toBeLessThan(0.8);
-    expect(solution(t)).toBeLessThan(s.hoehe * 100);
+    const n = Number(t.daten["n"]);
+    const punkte = umkehr(
+      fahre({ bahn: pendelBahn(1), hoehe: s.hoehe, masse: 1, mu: s.reibung, dauer: s.dauer + 0.2 }),
+    );
+    expect(Math.abs((punkte[n - 1]?.y ?? 0) * 100 - (solution(t) as number))).toBeLessThan(0.5);
+    expect(punkte[n - 1]?.t ?? 99).toBeLessThanOrEqual(s.dauer);
   }
 });

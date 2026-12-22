@@ -50,26 +50,23 @@ blocks:
       - type: generated
         id: umwandlung-erkennen
         given:
-          g: { pick: 1, from: { data: umwandlungen } }
+          a: { pick: 1, from: { data: umwandlungen } }
+          b: { pick: 1, from: { data: umwandlungen } }
+          c: { pick: 1, from: { data: umwandlungen } }
+        where: ["a.aus != b.aus", "a.aus != c.aus", "b.aus != c.aus"]
         task:
-          text: "{{g.name}} wandelt Energie um. Hinein geht {{g.ein}}. Welche Form soll als Nutzenergie herauskommen?"
+          text: "Ordne jedem Gerät die Form zu, die als Nutzenergie herauskommen soll."
         answer:
-          value: "g.aus"
-          compare:
-            {
-              choice:
-                [
-                  "Bewegungsenergie",
-                  "Lageenergie",
-                  "thermische Energie",
-                  "elektrische Energie",
-                  "Strahlungsenergie",
-                  "chemische Energie",
-                ],
-            }
-        hint: "Frage dich: Was soll das Gerät nützlich tun? Bewegen, leuchten, heizen, Strom liefern, laden?"
+          value: "[[a.name, a.aus], [b.name, b.aus], [c.name, c.aus]]"
+          compare: pairs
+        hint: "Frage dich bei jedem Gerät: Was soll es nützlich tun? Bewegen, heben, leuchten, heizen, Strom liefern, laden?"
         steps:
-          - "{{g.name}} wandelt {{g.ein}} in {{g.aus}} um."
+          - "{{a.name}} wandelt {{a.ein}} in {{a.aus}} um."
+          - "{{b.name}} wandelt {{b.ein}} in {{b.aus}} um."
+          - "{{c.name}} wandelt {{c.ein}} in {{c.aus}} um."
+      - type: text
+        text: |
+          Stell dir vor, an einer Kette von Kästen und Pfeilen hat jemand ein Schild abgedeckt: An einem Pfeil steht nur „?“. Darüber steht, welches Gerät oder Kraftwerk es ist. Du wählst die Energieform, die an diese Stelle gehört, und drückst „Prüfen“. „Neue Aufgabe“ zeigt eine andere Kette.
       - type: vue-component
         id: form-fehlt
         component: EnergieflussAufgabe
@@ -78,9 +75,9 @@ blocks:
           frage: In der Kette ist eine Energieform verdeckt. Die Wärme ist hier weggelassen. Welche Form passt an die Stelle des Fragezeichens?
         examples:
           accepted:
-            - { answer: elektrisch, seed: 1 }
+            - { answer: Strahlung, seed: 1 }
           rejected:
-            - { answer: thermisch, seed: 1 }
+            - { answer: elektrisch, seed: 1 }
       - type: matching
         id: geraet-umwandlung
         text: Ordne jedem Gerät seine Umwandlung zu.
@@ -91,7 +88,7 @@ blocks:
             right: Strahlung zu elektrisch
           - left: Akku beim Laden
             right: elektrisch zu chemisch
-          - left: Wasserturbine
+          - left: Wasser, das vom Stausee herabfällt
             right: Lage zu Bewegung
         distractors:
           - chemisch zu Lage

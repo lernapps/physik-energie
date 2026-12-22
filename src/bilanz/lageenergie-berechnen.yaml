@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du die Lageenergie eines Körpers ausrechnen. Du weißt, dass sie von Masse und Höhe abhängt, und du kannst die Gewichtskraft berechnen.
 
-          Im Bild steht ein Wagen oben auf einer Bahn. Unter dem Bild stehen seine Masse und seine Höhe. Stelle beide mit den Reglern ein. Der Balken zeigt nur Anteile und bleibt immer voll Lageenergie, solange der Wagen oben steht. Schätze zuerst, wie viele Joule der Wagen bei 400 kg und 10 m hat, und rechne es dann unten nach.
+          Im Bild steht ein Wagen auf einer Bahn, so hoch, wie du am Regler einstellst. Unter dem Bild stehen seine Masse und seine Höhe. Er rollt nicht los, er hat nur Lageenergie. Schätze zuerst, wie viele Joule der Wagen bei 400 kg und 10 m hat, und rechne es dann unten nach.
       - type: vue-component
         id: wagen-oben
         component: Bahn
@@ -22,7 +22,7 @@ blocks:
           masse: 400
           reibung: 0
           stellbar: [hoehe, masse]
-          zeigen: [balken, angaben]
+          zeigen: [angaben]
           hoeheMax: 21
           ohneKnopf: true
         nojs: |
@@ -38,7 +38,7 @@ blocks:
         formula: 'E_{\text{Lage}} = m \cdot g \cdot h'
       - type: text
         text: |
-          Mit $g = 10\ \text{N/kg}$ rechnet man in Joule, wenn $m$ in kg und $h$ in m steht. Beispiel: 400 kg in 10 m Höhe haben $400 \cdot 10 \cdot 10\ \text{J} = 40\,000\ \text{J} = 40\ \text{kJ}$. Die Lageenergie wächst im gleichen Verhältnis wie die Masse und wie die Höhe: Doppelte Höhe heißt doppelte Energie. Als Höhe zählt der Abstand von der Stelle, ab der du die Energie zählst, zum Beispiel vom Boden.
+          Mit $g = 10\ \text{N/kg}$ rechnet man in Joule, wenn $m$ in kg und $h$ in m steht. Beispiel: 400 kg in 10 m Höhe haben $400 \cdot 10 \cdot 10\ \text{J} = 40\,000\ \text{J} = 40\ \text{kJ}$. Die Lageenergie wächst im gleichen Verhältnis wie die Masse und wie die Höhe: Doppelte Höhe heißt doppelte Energie. Als Höhe zählt der Abstand von der Stelle, ab der du die Energie zählst. Ein Buch auf dem Tisch hat gegenüber der Tischplatte keine Lageenergie, gegenüber dem Boden schon. Sagt eine Aufgabe „gegenüber dem Balkon“, rechnest du die Höhe ab dem Balkon und zählst für die Höhe über dem Boden die Höhe des Balkons dazu.
       - type: note
         title: Merke
         blocks:
@@ -52,7 +52,7 @@ blocks:
       - type: generated
         id: lageenergie-wagen
         given:
-          m: { int: [200, 800], step: 100 }
+          m: { int: [150, 900], step: 50 }
           h: { int: [5, 40], step: 5 }
         where: ["decimals(m * h / 100) <= 1"]
         task:
@@ -69,20 +69,21 @@ blocks:
       - type: generated
         id: hoehe-aus-energie
         given:
-          m: { oneOf: [200, 400, 500, 800] }
-          E: { int: [10, 400], step: 10 }
-        where: ["decimals(E * 100 / m) == 0", "E * 100 / m >= 2", "E * 100 / m <= 40"]
+          m: { oneOf: [50, 60, 75, 80, 100] }
+          h1: { int: [4, 30] }
+          E: { int: [2, 24] }
+        where: ["decimals(E * 100 / m) == 0", "E * 100 / m >= 3", "E * 100 / m <= 30", "E * 100 / m != h1"]
         task:
-          text: "Ein Körper von {{m}} kg hat {{E}} kJ Lageenergie gegenüber dem Boden. Wie hoch ist er über dem Boden, in m?"
-        answer: { value: "E * 100 / m", compare: { number: { decimals: 0, unit: "m" } } }
+          text: "Ein Kletterer von {{m}} kg steht auf einem Felsabsatz {{h1}} m über dem Boden. Er steigt weiter, bis er gegenüber dem Absatz {{E}} kJ Lageenergie hat. Wie hoch über dem Boden ist er dann, in m?"
+        answer: { value: "h1 + E * 100 / m", compare: { number: { decimals: 0, unit: "m" } } }
         mistakes:
-          - value: "E * 1000 / m"
+          - value: "E * 100 / m"
+            message: Das ist die Höhe über dem Felsabsatz. Die Energie ist gegenüber dem Absatz angegeben, gefragt ist die Höhe über dem Boden.
+          - value: "h1 + E * 1000 / m"
             message: Du hast den Ortsfaktor vergessen. Löse E = m · g · h nach h auf, also h = E durch (m mal g).
-          - value: "E / m"
-            message: Du hast die kJ nicht in J umgerechnet und g vergessen. Rechne E in J und teile durch m und g.
-        hint: "Stelle die Formel um: h = E durch (m · g). Rechne E in J."
+        hint: "Rechne erst aus, wie hoch er über dem Absatz ist: h = E durch (m · g), mit E in J. Von wo aus zählt die Frage?"
         steps:
-          - "$h = \\frac{E}{m \\cdot g} = \\frac{{{E}} \\cdot 1000}{{{m}} \\cdot 10}\\ \\text{m} = {{answer}}\\ \\text{m}$"
+          - "Über dem Absatz: $h = \\frac{{{E}} \\cdot 1000}{{{m}} \\cdot 10}\\ \\text{m}$. Der Absatz liegt {{h1}} m über dem Boden, zusammen {{answer}} m."
       - type: single-choice
         id: lageenergie-fehler
         text: "Mia soll die Lageenergie eines Kindes von 40 kg auf einem 3 m hohen Sprungbrett ausrechnen. Sie schreibt: 40 · 3 = 120 J. Was ist falsch?"
@@ -116,7 +117,7 @@ blocks:
           - text: A hat mehr, aber nur etwas mehr, denn B ist schwerer.
             correct: false
             info: Vergleiche die Produkte aus Masse und Höhe noch einmal genau.
-        explanation: Es zählt das Produkt aus Masse und Höhe. A hat 4000, B hat 2000 (mal g).
+        explanation: Es zählt das Produkt aus Masse und Höhe.
       - type: true-false
         id: lageenergie-doppelt
         text: Hebt man denselben Körper auf die doppelte Höhe, hat er doppelt so viel Lageenergie.

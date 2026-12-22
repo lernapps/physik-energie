@@ -11,6 +11,8 @@ blocks:
         text: |
           Nach dieser Seite kannst du sagen, was an einem Körper die Temperatur und was die thermische Energie bestimmt. Du kannst Temperaturen messen.
 
+          Stell dir vor, du hättest ein Mikroskop, das so stark vergrößert, dass du einzelne Teilchen eines Stoffs siehst. Im warmen Tee sausen sie umher, im kalten Wasser sind sie langsamer. Solche Fenster zeigt das Bild.
+
           Im Teilchenfenster siehst du, woraus ein Körper besteht: aus Teilchen, die ständig herumfliegen. Der Strich hinter jedem Teilchen zeigt sein Tempo. Das Bild übertreibt den Unterschied, damit man ihn sieht. Zwei Körper A und B liegen nebeneinander, B hat 20 °C. Mit den Reglern änderst du die Temperatur von A und die Zahl der Teilchen von B. Unter dem Bild steht die Modellzeit in Sekunden seit dem Zusammenschieben. „Fenster zusammenschieben“ lässt beide sich berühren: Die Thermometer zeigen dann den Ausgleich in Echtzeit, eine Sekunde im Bild ist eine Sekunde auf der Uhr. Sage vorher: Welche Temperatur haben beide am Ende, wenn B viel mehr Teilchen hat als A?
       - type: vue-component
         id: fenster-ausprobieren
@@ -57,12 +59,13 @@ blocks:
         component: TeilchenAufgabe
         props:
           art: vergleich
-          frage: Zwei Körper A und B bestehen aus demselben Stoff. Die Zahl ihrer Teilchen steht unter den Fenstern, die Temperatur lesen die Thermometer an.
+          frage: Zwei Körper A und B bestehen aus demselben Stoff. Die Zahl ihrer Teilchen steht unter den Fenstern, die Temperatur zeigen die Thermometer.
         examples:
           accepted:
-            - { answer: B, seed: 1 }
+            - { answer: "gleich,A", seed: 1 }
           rejected:
-            - { answer: A, seed: 1 }
+            - { answer: "gleich,gleich", seed: 1 }
+            - { answer: "A,A", seed: 1 }
       - type: vue-component
         id: endtemperatur
         component: TeilchenAufgabe

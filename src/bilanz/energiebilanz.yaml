@@ -59,16 +59,16 @@ blocks:
           frage: Ein Wagen rollt mit Reibung ins Tal. Der Zeiger zeigt sein Tempo am Fuß der Bahn. Rechne mit g = 10 N/kg.
         examples:
           accepted:
-            - { answer: 17.7, seed: 1 }
+            - { answer: 24, seed: 1 }
           rejected:
             - { answer: 0, seed: 1 }
       - type: generated
         id: rutsche-waerme
         given:
-          m: { oneOf: [30, 40, 50, 60] }
-          h: { oneOf: [2, 3, 4] }
-          v: { int: [3, 7], step: 1 }
-        where: ["v * v <= 14 * h", "v * v >= 6 * h"]
+          m: { int: [25, 70], step: 5 }
+          h: { oneOf: [2, 3, 4, 5] }
+          v: { int: [3, 9], step: 1 }
+        where: ["v * v <= 14 * h", "v * v >= 6 * h", "decimals(m * v * v / 2) == 0"]
         task:
           text: "Ein Kind von {{m}} kg rutscht aus {{h}} m Höhe und kommt unten mit {{v}} m/s an. Wie viel Energie wird dabei zu Wärme, in J?"
         answer: { value: "m * 10 * h - m * v * v / 2", compare: { number: { decimals: 0, unit: "J" } } }
@@ -82,17 +82,21 @@ blocks:
         hint: "Wärme = Lageenergie oben minus Bewegungsenergie unten."
         steps:
           - "$E_{\\text{Lage}} = {{m}} \\cdot 10 \\cdot {{h}}\\ \\text{J}$, $E_{\\text{Bew}} = \\frac{1}{2} \\cdot {{m}} \\cdot {{v}}^2\\ \\text{J}$. Der Rest ist die Wärme: {{answer}} J."
+      - type: text
+        text: |
+          Im nächsten Diagramm ist der Pfeil Bewegung abgedeckt, wie ein Kasten mit „?“. Masse und Tempo unten stehen am Bild. Rechne die Bewegungsenergie aus, stelle mit dem Regler den Wärmepfeil ein und drücke „Prüfen“.
       - type: vue-component
         id: bilanz-pfeil
         component: EnergieflussAufgabe
         props:
-          art: bilanz
-          frage: In diesem Diagramm fehlt ein Pfeil. Stelle ihn so ein, wie die Energiebilanz es verlangt.
+          art: rechnen
+          frage: Ein Körper rutscht oder rollt mit Reibung nach unten. Der Pfeil Bewegung ist verdeckt, Masse und Tempo unten stehen im Bild. Stelle den Wärmepfeil so ein, wie die Energiebilanz es verlangt.
         examples:
           accepted:
-            - { answer: 2, seed: 1 }
+            - { answer: 4, seed: 1 }
           rejected:
             - { answer: 0, seed: 1 }
+            - { answer: 8, seed: 1 }
       - type: single-choice
         id: bilanz-fehler
         text: "Jonas rechnet für den Wagen aus 5 m Höhe, der unten 8 m/s hat: Wärme = Lageenergie plus Bewegungsenergie. Was ist falsch an seiner Bilanz?"
@@ -110,8 +114,29 @@ blocks:
             correct: false
             info: Wärme und Bewegung teilen sich dieselbe Energie. Sie kommen nicht noch dazu.
         explanation: Lage oben gleich Bewegung unten plus Wärme, also Wärme gleich Lage minus Bewegung.
-      - type: true-false
+      - type: single-choice
         id: bilanz-negativ
-        text: Rechnet jemand eine Wärme von minus 50 J aus, dann hat der Vorgang Energie erzeugt.
-        answer: false
-        explanation: Eine negative Wärme zeigt einen Rechenfehler. Unten kann nicht mehr Bewegungsenergie sein als oben Lageenergie, wenn gerieben wird.
+        text: Vier Gruppen messen an Rutschen, wie schnell ein Kind unten ankommt. Bei einer Messung käme in der Bilanz eine negative Wärme heraus. Welche Messung kann nicht stimmen?
+        material:
+          - type: table
+            caption: Messungen an vier Rutschen
+            header: [Gruppe, Messung]
+            rows:
+              - ["A", "40 kg, 2 m hoch, unten 6 m/s"]
+              - ["B", "30 kg, 3 m hoch, unten 7 m/s"]
+              - ["C", "50 kg, 4 m hoch, unten 9 m/s"]
+              - ["D", "60 kg, 5 m hoch, unten 9,5 m/s"]
+        options:
+          - text: Die Messung der Gruppe C.
+            correct: true
+            info: Oben hat das Kind 50 · 10 · 4 = 2000 J, unten ½ · 50 · 81 = 2025 J. Unten wäre mehr Bewegungsenergie als oben Lageenergie.
+          - text: Die Messung der Gruppe D.
+            correct: false
+            info: D ist am schnellsten, startet aber auch am höchsten. Rechne Lageenergie oben und Bewegungsenergie unten aus und vergleiche.
+          - text: Die Messung der Gruppe A.
+            correct: false
+            info: Rechne für A Lageenergie oben und Bewegungsenergie unten aus. Bleibt ein Rest für die Wärme?
+          - text: Die Messung der Gruppe B.
+            correct: false
+            info: Das Kind in B ist das leichteste, aber die Masse allein entscheidet nicht. Vergleiche Lageenergie oben und Bewegungsenergie unten.
+        explanation: Die Wärme ist Lageenergie oben minus Bewegungsenergie unten. Sie kann nicht negativ sein. Nur bei C ist die Bewegungsenergie unten größer als die Lageenergie oben.

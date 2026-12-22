@@ -1,12 +1,19 @@
 import type { Naiv } from "./typ.ts";
+import { paare } from "./typ.ts";
 
 const naiv: Record<string, Naiv> = {
-  // „Wärme geht durch Berühren“: jeder Weg der Wärme heißt Wärmeleitung
-  "weg-der-waerme": () => "Wärmeleitung",
-  // „Plus und minus fallen weg“: mittags plus morgens, das Vorzeichen ignoriert (Kälte zählt als Plus)
-  "temperatur-unterschied": (w) => {
-    const e = w["e"] as { morgens: number; mittags: number };
-    return e.mittags - Math.abs(e.morgens);
-  },
+  // „Wo es heiß ist oder leuchtet, ist es Strahlung; wo Luft oder Wasser vorkommt, Mitführung; sonst Leitung“
+  "weg-der-waerme": (w) =>
+    paare(w, "weg", (text) =>
+      /Sonne|Feuer|Kerze|Lampe|glüh/.test(text)
+        ? "Wärmestrahlung"
+        : /Luft|Wasser|strömt|fließt|bläst/.test(text)
+          ? "Wärmemitführung"
+          : "Wärmeleitung",
+    ),
+  // „Jeder kurze Strich ist ein Grad“
+  "hand-misst": (w) => Number(w["start"]) + Number(w["k"]),
+  // „Plus und minus fallen weg“: das Vorzeichen der Minusgrade ignoriert (Kälte zählt als Plus)
+  "temperatur-unterschied": (w) => Number(w["mittags"]) - Math.abs(Number(w["morgens"])),
 };
 export default naiv;

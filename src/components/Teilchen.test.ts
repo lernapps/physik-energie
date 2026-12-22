@@ -34,15 +34,16 @@ test("die thermische Energie bleibt beim Ausgleich gleich", () => {
   }
 });
 
-test("Echtzeit: nach τ ist der Unterschied auf 1/e gefallen, nach 12 s fast ausgeglichen, vorher nie schneller", () => {
+test("Echtzeit: nach τ ist der Unterschied fast auf 1/e gefallen, nach 12 s genau ausgeglichen", () => {
   const a = { n: 12, t: 80 };
   const b = { n: 12, t: 20 };
   expect(temperaturBei(a, b, 0).ta).toBe(80);
   // nach τ = 3 s (3000 ms der Uhr): Unterschied 60 · e^(−1)
   const dann = temperaturBei(a, b, TAU);
-  expect(dann.ta - dann.tb).toBeCloseTo(60 * Math.exp(-1), 9);
+  const rest = Math.exp(-KONTAKT_DAUER / TAU);
+  expect(dann.ta - dann.tb).toBeCloseTo((60 * (Math.exp(-1) - rest)) / (1 - rest), 9);
   const ende = temperaturBei(a, b, KONTAKT_DAUER);
-  expect(Math.abs(ende.ta - ende.tb)).toBeLessThan(0.02 * 60 + 1e-9);
+  expect(ende.ta).toBeCloseTo(ende.tb, 9);
 });
 
 test("Teilchen: dieselbe Zahl und derselbe Seed geben dieselben Teilchen, sie bleiben im Fenster", () => {

@@ -6,6 +6,7 @@ import {
   generate,
   mistakes,
   naiv,
+  naiveLoeser,
   params,
   reason,
   show,
@@ -13,7 +14,7 @@ import {
   template,
   wrong,
 } from "./TeilchenAufgabe.ts";
-import type { Art } from "./TeilchenAufgabe.ts";
+import type { Answer, Art } from "./TeilchenAufgabe.ts";
 import { mischTemperatur, thermischeEnergie } from "./Teilchen.ts";
 
 const ARTEN: Art[] = ["ablesen", "vergleich", "ausgleich"];
@@ -56,19 +57,36 @@ for (const art of ARTEN) {
   });
 }
 
-test("vergleich: alle drei Antworten kommen vor, beide Fragearten, die Lösung folgt der Rechnung", () => {
-  const lösungen = new Set(seeds.map((s) => solution(generate(s, props("vergleich")))));
-  expect(lösungen).toEqual(new Set(["A", "B", "gleich"]));
+test("vergleich: Temperatur und Energie folgen der Rechnung, alle Antworten kommen vor", () => {
+  const teile = seeds.flatMap((s) => String(solution(generate(s, props("vergleich")))).split(","));
+  expect(new Set(teile)).toEqual(new Set(["A", "B", "gleich"]));
   for (const seed of seeds) {
     const t = generate(seed, props("vergleich"));
     const b = t.bild;
-    const wert =
-      t.daten["frageArt"] === "energie" ? [thermischeEnergie(b.nA, b.tA), thermischeEnergie(b.nB, b.tB)] : [b.tA, b.tB];
-    const soll = wert[0] === wert[1] ? "gleich" : (wert[0] as number) > (wert[1] as number) ? "A" : "B";
-    expect(solution(t)).toBe(soll);
+    const v = (x: number, y: number) => (x === y ? "gleich" : x > y ? "A" : "B");
+    expect(solution(t)).toBe(`${v(b.tA, b.tB)},${v(thermischeEnergie(b.nA, b.tA), thermischeEnergie(b.nB, b.tB))}`);
   }
-  const arten = new Set(seeds.map((s) => generate(s, props("vergleich")).daten["frageArt"]));
-  expect(arten).toEqual(new Set(["energie", "temperatur"]));
+});
+
+test("vergleich und ausgleich: jeder naive Löser liegt einzeln meistens falsch, keine feste Antwort über 30 %", () => {
+  for (const art of ["vergleich", "ausgleich"] as Art[]) {
+    const zahl = naiveLoeser(generate(1, props(art))).length;
+    for (let k = 0; k < zahl; k++) {
+      const falsch = seeds.filter((seed) => {
+        const task = generate(seed, props(art));
+        return !check(task, naiveLoeser(task)[k] as Answer);
+      }).length;
+      expect(falsch / seeds.length).toBeGreaterThanOrEqual(0.7);
+    }
+    for (const l of new Set(seeds.map((seed) => solution(generate(seed, props(art)))))) {
+      const treffer = seeds.filter((seed) => check(generate(seed, props(art)), l)).length;
+      expect(treffer / seeds.length).toBeLessThanOrEqual(0.3);
+    }
+    const verschieden = new Set(
+      Array.from({ length: 400 }, (_, i) => JSON.stringify(generate(i + 1, props(art)).daten)),
+    );
+    expect(verschieden.size).toBeGreaterThanOrEqual(67);
+  }
 });
 
 test("ausgleich: die Lösung ist die Mischtemperatur, bei gleicher Teilchenzahl der Mittelwert, nie über der heißeren", () => {
@@ -97,9 +115,8 @@ test("ablesen: der Messbereich wechselt, der Wert liegt im Bereich", () => {
 test("vergleich: Die Lösung der Energiefrage ist dieselbe, ob man mit °C oder mit Kelvin rechnet (die Seite nennt Kelvin nicht)", () => {
   for (const seed of seeds) {
     const t = generate(seed, props("vergleich"));
-    if (t.daten["frageArt"] !== "energie") continue;
     const b = t.bild;
     const celsius = b.nA * b.tA === b.nB * b.tB ? "gleich" : b.nA * b.tA > b.nB * b.tB ? "A" : "B";
-    expect(celsius).toBe(solution(t));
+    expect(celsius).toBe(String(solution(t)).split(",")[1]);
   }
 });

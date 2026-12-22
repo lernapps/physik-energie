@@ -18,6 +18,8 @@ const dateien = import.meta.glob(["./naiv/*.ts", "!./naiv/_*.ts", "!./naiv/typ.t
 const NAIV: Record<string, Naiv> = Object.assign({}, ...Object.values(dateien));
 
 const SCHWELLE = 0.7;
+/** Keine feste Antwort und nicht „die größte Zahl“ darf bei mehr als diesem Anteil der Seeds richtig sein. */
+const KONSTANT = 0.3;
 const SEEDS = Array.from({ length: 67 }, (_, i) => i + 1);
 
 // @ts-expect-error -- vp check kennt import.meta.glob nicht; Vite ersetzt den Aufruf beim Testlauf
@@ -68,8 +70,37 @@ for (const block of alle) {
       );
       const richtig = einfach(task.answer);
       const werte = einfach(task.values) as Record<string, Wert>;
-      if (naiv(werte) !== richtig) falsch++;
+      if (JSON.stringify(naiv(werte)) !== JSON.stringify(richtig)) falsch++;
     }
     expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
+  });
+}
+
+/** Alle Zahlen unter den gezogenen Werten, auch in Datensätzen. */
+function zahlen(w: Wert): number[] {
+  if (typeof w === "number") return [w];
+  if (Array.isArray(w)) return w.flatMap(zahlen);
+  if (w !== null && typeof w === "object") return Object.values(w).flatMap(zahlen);
+  return [];
+}
+
+for (const block of alle) {
+  test(`keine feste Antwort und nicht die größte Zahl trifft bei ${String(block.id)} zu oft`, () => {
+    const haeufig = new Map<string, number>();
+    let groesste = 0;
+    for (const seed of SEEDS) {
+      const task = generate(
+        block as unknown as Parameters<typeof generate>[0],
+        seed,
+        daten as unknown as Parameters<typeof generate>[2],
+      );
+      const richtig = einfach(task.answer);
+      const schluessel = JSON.stringify(richtig);
+      haeufig.set(schluessel, (haeufig.get(schluessel) ?? 0) + 1);
+      const alleZahlen = zahlen(einfach(task.values));
+      if (typeof richtig === "number" && alleZahlen.length > 0 && Math.max(...alleZahlen) === richtig) groesste++;
+    }
+    expect(Math.max(...haeufig.values()) / SEEDS.length).toBeLessThanOrEqual(KONSTANT);
+    expect(groesste / SEEDS.length).toBeLessThanOrEqual(KONSTANT);
   });
 }

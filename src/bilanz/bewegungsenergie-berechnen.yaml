@@ -64,8 +64,9 @@ blocks:
       - type: generated
         id: bewegungsenergie-auto
         given:
-          m: { oneOf: [800, 1000, 1200, 1500] }
-          vk: { oneOf: [36, 72, 108, 144] }
+          m: { oneOf: [600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1800, 2000] }
+          vk: { oneOf: [18, 36, 54, 72, 90, 108, 126, 144] }
+        where: ["decimals(m * (vk / 3.6) * (vk / 3.6) / 2000) <= 1"]
         task:
           text: "Ein Auto von {{m}} kg fährt mit {{vk}} km/h. Wie groß ist seine Bewegungsenergie, in kJ?"
         answer:
@@ -88,8 +89,8 @@ blocks:
       - type: generated
         id: bewegungsenergie-vergleich
         given:
-          m: { oneOf: [2, 4, 6, 8] }
-          v: { oneOf: [3, 4, 5, 6] }
+          m: { int: [1, 10] }
+          v: { int: [2, 9] }
         task:
           text: "Ein Ball von {{m}} kg rollt mit {{v}} m/s. Wie viel Bewegungsenergie hat er, in J?"
         answer: { value: "m * v * v / 2", compare: { number: { format: decimal, decimals: 1, unit: "J" } } }
