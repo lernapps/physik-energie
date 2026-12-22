@@ -39,26 +39,20 @@ blocks:
       - type: generated
         id: form-erkennen
         given:
-          s: { pick: 1, from: { data: formen-szenen } }
+          a: { pick: 1, from: { data: formen-szenen } }
+          b: { pick: 1, from: { data: formen-szenen } }
+          c: { pick: 1, from: { data: formen-szenen } }
+        where: ["a.form != b.form", "a.form != c.form", "b.form != c.form"]
         task:
-          text: "{{s.text}} In welcher Form steckt hier die Energie hauptsächlich?"
+          text: "Ordne jeder Szene die Form zu, in der die Energie hier hauptsächlich steckt."
         answer:
-          value: "s.form"
-          compare:
-            {
-              choice:
-                [
-                  "Bewegungsenergie",
-                  "Lageenergie",
-                  "thermische Energie",
-                  "elektrische Energie",
-                  "Strahlungsenergie",
-                  "chemische Energie",
-                ],
-            }
-        hint: "Frage dich: Bewegt sich etwas? Liegt etwas hoch? Ist etwas heiß? Fließt Strom? Ist es Licht? Oder ist es ein Stoff, der reagieren kann?"
+          value: "[[a.text, a.form], [b.text, b.form], [c.text, c.form]]"
+          compare: pairs
+        hint: "Frage dich bei jeder Szene: Bewegt sich etwas? Liegt etwas hoch? Ist etwas heiß? Fließt Strom? Ist es Licht? Oder ist es ein Stoff, der reagieren kann?"
         steps:
-          - "{{s.text}} Die Energie steckt hier in der Form „{{s.form}}“."
+          - "{{a.text}} Die Energie steckt hier in der Form „{{a.form}}“."
+          - "{{b.text}} Die Energie steckt hier in der Form „{{b.form}}“."
+          - "{{c.text}} Die Energie steckt hier in der Form „{{c.form}}“."
       - type: multiple-choice
         id: ruhe-und-batterie
         text: Welche Aussagen stimmen?
