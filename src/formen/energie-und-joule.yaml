@@ -60,7 +60,7 @@ blocks:
       - type: generated
         id: wh-in-kj
         given:
-          w: { oneOf: [5, 10, 15, 20, 25, 30, 40] }
+          w: { int: [2, 80] }
         task:
           text: "Ein Akku speichert {{w}} Wh. Wie viele kJ sind das?"
         answer: { value: "w * 3.6", compare: { number: { format: decimal, decimals: 1, unit: "kJ" } } }

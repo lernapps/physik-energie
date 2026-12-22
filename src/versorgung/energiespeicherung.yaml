@@ -64,7 +64,7 @@ blocks:
       - type: generated
         id: speicher-kreis
         given:
-          E: { oneOf: [100, 200, 400, 500] }
+          E: { int: [50, 500], step: 50 }
           laden: { oneOf: [80, 90, 95] }
           entladen: { oneOf: [70, 80, 90] }
         where: ["decimals(E * laden * entladen / 10000) <= 1"]
