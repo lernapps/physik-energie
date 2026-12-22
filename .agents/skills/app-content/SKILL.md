@@ -101,10 +101,10 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
 - Rechenkerne in `src/components/`: `Energie.ts` (Zufall je Seed, Energien, Bahn und Pendel mit festem Zeitschritt, Bilanz der
   Pfeile), `Teilchen.ts` (Teilchen, Temperatur, Ausgleich), `Gemeinde.ts` (Tag, Wetter, Mix, Speicher, Kriterien). Anzeige und
   Prüfung rechnen mit demselben Code.
-- Anzeigekomponenten (mit `nojs`): `Energiefluss` (Pfeile mit Breite in Kästchen, Regler, `schematisch` für Ketten ohne Breite),
+- Anzeigekomponenten (mit `nojs`): `Energiefluss` (Pfeile mit Breite in Kästchen, Regler, `schematisch` für Ketten ohne Breite, `verdeckt` für einen Pfeil mit „?“),
   `Bahn` (Wagen auf Achterbahn oder Pendel, Höhenskala, Energiebalken, Tacho mit Zeiger), `Teilchenfenster` (Fenster mit Teilchen
   und Thermometern, Berühren und Ausgleich in Echtzeit, einzelnes Thermometer), `GemeindeMix` (Tag mit Wetter, Säulen je Stunde,
-  Regler, Tabelle der Kriterien ohne Punkte). Aufgabenkomponenten (senden `answer`): `EnergieflussAufgabe`, `BahnAufgabe`,
+  Regler, Tabelle der Kriterien ohne Punkte, `ohneSpeicher` auf der Seite energiequellen). Aufgabenkomponenten (senden `answer`): `EnergieflussAufgabe`, `BahnAufgabe`,
   `TeilchenAufgabe`, `MixAufgabe`; jede Art hat einen `naiv`-Löser, der im Test auf mindestens 70 % der Seeds 1 bis 67 falsch liegt.
 - Das Bild des Teilchenfensters übertreibt den Tempounterschied (Hinweis im Kopfkommentar von `Teilchen.ts`); die Zahlen des
   Gemeinde-Modells sind gerundete Richtwerte (Windrad 3 MW, Netzstrom 0,4 t CO2 je MWh, 0,5 ha je Windrad, 1,2 ha je MWp,
@@ -152,3 +152,8 @@ Seite steht, woher die Zahl kommt. Keine Fremdbilder, keine Zitate.
 - Von lernapps/physik-bewegung-kraft übernommen (Laientest Runde 3 bis 5): Ablese- und Divisionsaufgaben aus dem Alltag
   löst ein Laie ohne die Seite; Aufgaben prüfen daher Darstellung und Fehlvorstellungen. Zahlen in Aufgabentexten mit Zeichnung
   verraten den Lösungsweg. Rückmeldungen nennen nie das Ergebnis. Beschriftungen überlappen bei 360 px; Schrift mindestens 11 px.
+- Runde 2 (Laientests in `.vibe/laientest.md`): Eine Animation nach „Prüfen“ darf die Lösung nicht zeigen, auch nicht
+  nach falscher Antwort (Tacho, Pendelhöhe, Ausgleich laufen darum nicht mehr ab; nur das Rennen ohne Zahlen fährt).
+  Ein Balken, der sich ohne Fahrt nie ändert, zeigt nichts und fehlt. Wärme steht in der Bahn nur mit Reibung (Befund
+  des Owners). Werte, die eine Skala zeigt, stehen nicht noch im Titel. Zahlen, die nur eine Tabelle der Seite nennt
+  (Rückgabe der Speicher), machen eine Aufgabe von der Seite abhängig.

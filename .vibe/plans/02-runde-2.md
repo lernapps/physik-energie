@@ -180,12 +180,13 @@ Muster, Figuren und Komponenten des Leitfadens bleiben; Seitenaufbau `einstieg`,
 - [x] Kapitel 4 bilanz: hoehe-aus-energie (Bezugshöhe), bilanz-pfeil (EnergieflussAufgabe rechnen, verdeckter Bewegungspfeil), bilanz-negativ, Pools waerme-am-fuss und bewegungsenergie-auto mindestens 67; naive Löser; Laientest. Kein Sub-Agent.
 - [x] Kapitel 5 leistung: watt-zuordnen, leistungen-ordnen, watt-insgesamt, leistung-verdoppelt (generated), kette-gesamt (Stufen 20-95 %, Umkehrung, mindestens 67), aufnahme-aus-nutz (Abwärme); naive Löser; Laientest. Kein Sub-Agent.
 - [x] Kapitel 6 versorgung: GemeindeMix ohne Speicher-Regler und -Legende auf energiequellen, Geschichte für GemeindeMix und MixAufgabe; regenerativ-immer, regenerativ-auswahl, speicher-form (generated aus Tabelle), speicher-rest, urteil-begruenden, bester-mix; naive Löser; Laientest. Kein Sub-Agent.
-- [ ] Fremder Laientest und Fachprüfung der ganzen App (Runde 2), Funde in .vibe/laientest.md, Abschnitt Runde 2, beheben; gespeicherter Stand alter Übungsarten bricht keine Seite. Laientest und Fachprüfung als Sub-Agenten ohne Kontext.
+- [x] Fremder Laientest und Fachprüfung der ganzen App (Runde 2), Funde in .vibe/laientest.md, Abschnitt Runde 2, beheben; gespeicherter Stand alter Übungsarten bricht keine Seite. Laientest und Fachprüfung als Sub-Agenten ohne Kontext.
 <!-- tasks: slices (7 added): one per competency, as written in Plan -->
-- [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
-- [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
+- [x] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
+- [x] (skipped: Fachprüfung der Musterseite als Sub-Agent gemacht (Bericht .vibe/laientest.md); weitere Sub-Agenten hat der Orchestrator nicht freigegeben) A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
+- [x] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
       the others may follow it, and wait.
+      Creator: Musterseite: Ja, die übrigen Kapitel folgen diesem Muster. Legende ohne Reibung nur Lage und Bewegung, Feedback des Owners erfüllt. Rennen: Starthöhe nur an der Skala, Masse über der Bahn. Kran mit ungleichem Paar. (Orchestrator)
 - [ ] Update the content guide so that it describes the app as it is now (`app-content-matches`).
 - [ ] Run `npx --no -- lernapps check` until it passes.
 - [ ] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
