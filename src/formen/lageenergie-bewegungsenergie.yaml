@@ -13,7 +13,7 @@ blocks:
 
           Stell dir vor, du sitzt in einem Achterbahnwagen ganz oben. Kein Motor zieht, und doch wird der Wagen bis unten immer schneller. Woher kommt das Tempo?
 
-          Das Bild zeigt so einen Wagen. Die Bahn hat keine Reibung, nichts bremst ihn. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Unter dem Bild steht die Energie zusammen. Der Tacho zeigt das Tempo in m/s. Mit den Reglern stellst du Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
+          Das Bild zeigt so einen Wagen. Die Bahn hat keine Reibung, nichts bremst ihn. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Unter dem Bild steht die Energie zusammen. Die Werte sind mit g = 10 N/kg gerechnet; was das ist, erklärt die Seite [Lageenergie berechnen](/bilanz/lageenergie-berechnen/). Der Tacho zeigt das Tempo in m/s. Mit den Reglern stellst du Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
 
           Sage vorher: Was ändert sich am Tacho, wenn du die Masse verdoppelst? Und was an der Energie?
       - type: vue-component
