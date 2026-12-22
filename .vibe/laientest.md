@@ -105,3 +105,9 @@ Ohne die Seite gelöst, mit Begründung:
 - `bester-mix`, `urteil-begruenden`: Tabelle lesen; der Gedanke „bei jedem Kriterium schlechter“ und „Kriterium, Zahl, was man in Kauf nimmt“ steht auf der Seite.
 
 Behoben: Bahn ohne Fahrt zeigt keinen Balken mehr (Legende „Bewegung“ blieb ungenutzt: Seite `lageenergie-berechnen`, Aufgaben `tempo`, `waerme`, `pendel`); Tacho mit Strichen jede 1 m/s; Motoren-Frage widerspricht der Rückmeldung nicht mehr; `ziele-gegensatz`: „viel selbst decken“ und „wenig wegwerfen“ stehen im Spannungsverhältnis (das Modell zeigt es), neue falsche Option CO2 und Selbstdeckung.
+
+## Gespeicherter Stand und Fachprüfung
+
+Gespeicherter Stand: Der Explainer speichert keine Antworten von Übungen (nur Wahl des Tutors, Videos, Ergebnis der Selbsteinschätzung; diese App hat keine Selbsteinschätzung). Eine Übung, deren Art wechselt (`hand-misst`, `doppelt-so-schnell`, `leistung-verdoppelt`, `speicher-form`, `bilanz-negativ`, `watt-insgesamt`), findet also keinen alten Stand vor. Die Adresse `?<id>=<n>` gibt nur die Aufgabennummer; jede Nummer von 1 bis 67 gibt eine gültige Aufgabe (Tests je Komponente).
+
+Fachprüfung: als Sub-Agent auf der Musterseite (oben). Für die übrigen Seiten hat der Orchestrator keine weiteren Sub-Agenten freigegeben; die neuen Zahlen sind von Hand und durch Tests geprüft: Rutschen-Messungen (C: 2000 J oben, 2025 J unten), Kran 2000 gegen 2100, Heizlüfter und Fernseher je 720 000 J, Mixe der Tabellen (C wird von A dominiert, B, A und D nicht), Speicher 0,9 · 0,9 = 0,81, Rückgaben aus der Tabelle der Seite, Torf etwa 1 mm im Jahr (Universität Oldenburg, Klimaquiz Moor, geöffnet).
