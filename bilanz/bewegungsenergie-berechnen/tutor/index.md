@@ -76,12 +76,12 @@ Das Quadrat gehört nur zum Tempo, der Faktor ½ gehört zur Formel. km/h rechne
 
 ### Aufgabe tempo-am-fuss
 
-- Was zu tun ist: Zwei Wagen rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Masse und Höhe stehen an den Bahnen. Das Kind wählt, wer unten schneller ist oder mehr Bewegungsenergie hat, oder „gleich“. Oder: Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an; danach fährt der Wagen in Echtzeit. Oder: Ein Wagen rollt mit Reibung ins Tal; Masse, Starthöhe und das Tempo am Fuß (Zeiger) stehen an der Bahn. Das Kind gibt die Wärme in kJ an. Oder: Ein Pendel mit Reibung; Starthöhe und der Anteil Wärme je Schwung stehen an der Zeichnung. Das Kind gibt die Höhe auf der anderen Seite in cm an.
+- Was zu tun ist: Drei Wagen A, B und C rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala. Das Kind wählt für Wagen B und für Wagen C, ob er am Fuß mehr, gleich viel oder weniger Bewegungsenergie hat als Wagen A. Oder: Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an. Oder: Ein Wagen rollt mit Reibung ins Tal; Masse, Starthöhe und das Tempo am Fuß (Zeiger) stehen an der Bahn. Das Kind gibt die Wärme in kJ an. Oder: Ein Pendel mit Reibung; Starthöhe und der Anteil Wärme je halbem Schwung stehen an der Zeichnung. Das Kind gibt die Höhe nach zwei oder drei halben Schwüngen in cm an.
 - Aufgabe: „Ein Wagen rollt ohne Reibung aus der Ruhe ins Tal. Seine Masse und die Starthöhe stehen an der Bahn. Rechne mit g = 10 N/kg. {angaben} {frage}“
-- Antwortformat: Eine Auswahl oder eine Zahl; danach „Prüfen“, und die Bahn fährt in Echtzeit.
+- Antwortformat: Eine Auswahl je Wagen oder eine Zahl; danach „Prüfen“. Beim Rennen fahren die Wagen danach in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Energie.ts für die gezeigte Bahn ergibt: Lageenergie wird zu Bewegungsenergie und Wärme, die Summe bleibt gleich.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Den schwereren Wagen gewählt: schwerer heißt schneller und mehr Energie.
+  - F1: Nur die Massen verglichen: der schwerere Wagen hat mehr Energie.
   - F2: Den Faktor ½ der Bewegungsenergie vergessen: v² = g·h statt v² = 2·g·h.
   - F3: Wärme null: als bliebe die Lageenergie vollständig als Bewegungsenergie erhalten.
   - F4: Das Pendel kommt gleich hoch zurück: als gäbe es keine Reibung.
@@ -176,22 +176,73 @@ Nr. | angaben | frage | Lösung | F2
 
 ```
 Nr. | m | vk | Lösung | F1 | F2 | F3 | F4
-1 | 1200 | 36 | 60 kJ | 777,6 | 120 | 60 000 | 6
-2 | 1500 | 72 | 300 kJ | 3888 | 600 | 300 000 | 15
-3 | 800 | 36 | 40 kJ | 518,4 | 80 | 40 000 | 4
-4 | 800 | 72 | 160 kJ | 2073,6 | 320 | 160 000 | 8
-5 | 1000 | 144 | 800 kJ | 10 368 | 1600 | 800 000 | 20
-6 | 1500 | 108 | 675 kJ | 8748 | 1350 | 675 000 | 22,5
-7 | 800 | 144 | 640 kJ | 8294,4 | 1280 | 640 000 | 16
-8 | 1000 | 72 | 200 kJ | 2592 | 400 | 200 000 | 10
-9 | 1200 | 144 | 960 kJ | 12 441,6 | 1920 | 960 000 | 24
-10 | 1200 | 72 | 240 kJ | 3110,4 | 480 | 240 000 | 12
-11 | 1500 | 36 | 75 kJ | 972 | 150 | 75 000 | 7,5
-12 | 1000 | 108 | 450 kJ | 5832 | 900 | 450 000 | 15
-13 | 1000 | 36 | 50 kJ | 648 | 100 | 50 000 | 5
-14 | 1500 | 144 | 1200 kJ | 15 552 | 2400 | 1 200 000 | 30
+1 | 1400 | 36 | 70 kJ | 907,2 | 140 | 70 000 | 7
+2 | 2000 | 54 | 225 kJ | 2916 | 450 | 225 000 | 15
+3 | 1800 | 126 | 1102,5 kJ | 14 288,4 | 2205 | 1 102 500 | 31,5
+4 | 700 | 72 | 140 kJ | 1814,4 | 280 | 140 000 | 7
+5 | 900 | 144 | 720 kJ | 9331,2 | 1440 | 720 000 | 18
+6 | 2000 | 108 | 900 kJ | 11 664 | 1800 | 900 000 | 30
+7 | 1500 | 72 | 300 kJ | 3888 | 600 | 300 000 | 15
+8 | 1200 | 72 | 240 kJ | 3110,4 | 480 | 240 000 | 12
+9 | 1200 | 126 | 735 kJ | 9525,6 | 1470 | 735 000 | 21
+10 | 1600 | 90 | 500 kJ | 6480 | 1000 | 500 000 | 20
+11 | 1400 | 54 | 157,5 kJ | 2041,2 | 315 | 157 500 | 10,5
+12 | 1800 | 18 | 22,5 kJ | 291,6 | 45 | 22 500 | 4,5
+13 | 800 | 126 | 490 kJ | 6350,4 | 980 | 490 000 | 14
+14 | 1400 | 144 | 1120 kJ | 14 515,2 | 2240 | 1 120 000 | 28
 15 | 1200 | 108 | 540 kJ | 6998,4 | 1080 | 540 000 | 18
-16 | 800 | 108 | 360 kJ | 4665,6 | 720 | 360 000 | 12
+16 | 1400 | 126 | 857,5 kJ | 11 113,2 | 1715 | 857 500 | 24,5
+17 | 1200 | 36 | 60 kJ | 777,6 | 120 | 60 000 | 6
+18 | 1800 | 144 | 1440 kJ | 18 662,4 | 2880 | 1 440 000 | 36
+19 | 1200 | 144 | 960 kJ | 12 441,6 | 1920 | 960 000 | 24
+20 | 1300 | 108 | 585 kJ | 7581,6 | 1170 | 585 000 | 19,5
+21 | 1500 | 108 | 675 kJ | 8748 | 1350 | 675 000 | 22,5
+22 | 1300 | 36 | 65 kJ | 842,4 | 130 | 65 000 | 6,5
+23 | 900 | 36 | 45 kJ | 583,2 | 90 | 45 000 | 4,5
+24 | 800 | 108 | 360 kJ | 4665,6 | 720 | 360 000 | 12
+25 | 600 | 18 | 7,5 kJ | 97,2 | 15 | 7500 | 1,5
+26 | 1000 | 18 | 12,5 kJ | 162 | 25 | 12 500 | 2,5
+27 | 1000 | 126 | 612,5 kJ | 7938 | 1225 | 612 500 | 17,5
+28 | 1000 | 54 | 112,5 kJ | 1458 | 225 | 112 500 | 7,5
+29 | 1600 | 126 | 980 kJ | 12 700,8 | 1960 | 980 000 | 28
+30 | 600 | 108 | 270 kJ | 3499,2 | 540 | 270 000 | 9
+31 | 800 | 36 | 40 kJ | 518,4 | 80 | 40 000 | 4
+32 | 800 | 90 | 250 kJ | 3240 | 500 | 250 000 | 10
+33 | 1600 | 54 | 180 kJ | 2332,8 | 360 | 180 000 | 12
+34 | 1500 | 36 | 75 kJ | 972 | 150 | 75 000 | 7,5
+35 | 1600 | 36 | 80 kJ | 1036,8 | 160 | 80 000 | 8
+36 | 1200 | 54 | 135 kJ | 1749,6 | 270 | 135 000 | 9
+37 | 1100 | 36 | 55 kJ | 712,8 | 110 | 55 000 | 5,5
+38 | 2000 | 18 | 25 kJ | 324 | 50 | 25 000 | 5
+39 | 1600 | 144 | 1280 kJ | 16 588,8 | 2560 | 1 280 000 | 32
+40 | 600 | 90 | 187,5 kJ | 2430 | 375 | 187 500 | 7,5
+41 | 700 | 108 | 315 kJ | 4082,4 | 630 | 315 000 | 10,5
+42 | 1400 | 72 | 280 kJ | 3628,8 | 560 | 280 000 | 14
+43 | 900 | 108 | 405 kJ | 5248,8 | 810 | 405 000 | 13,5
+44 | 1800 | 36 | 90 kJ | 1166,4 | 180 | 90 000 | 9
+45 | 600 | 54 | 67,5 kJ | 874,8 | 135 | 67 500 | 4,5
+46 | 1600 | 108 | 720 kJ | 9331,2 | 1440 | 720 000 | 24
+47 | 2000 | 72 | 400 kJ | 5184 | 800 | 400 000 | 20
+48 | 1800 | 90 | 562,5 kJ | 7290 | 1125 | 562 500 | 22,5
+49 | 1400 | 108 | 630 kJ | 8164,8 | 1260 | 630 000 | 21
+50 | 700 | 144 | 560 kJ | 7257,6 | 1120 | 560 000 | 14
+51 | 1000 | 90 | 312,5 kJ | 4050 | 625 | 312 500 | 12,5
+52 | 1800 | 72 | 360 kJ | 4665,6 | 720 | 360 000 | 18
+53 | 1000 | 72 | 200 kJ | 2592 | 400 | 200 000 | 10
+54 | 800 | 54 | 90 kJ | 1166,4 | 180 | 90 000 | 6
+55 | 1300 | 144 | 1040 kJ | 13 478,4 | 2080 | 1 040 000 | 26
+56 | 2000 | 126 | 1225 kJ | 15 876 | 2450 | 1 225 000 | 35
+57 | 2000 | 90 | 625 kJ | 8100 | 1250 | 625 000 | 25
+58 | 1100 | 108 | 495 kJ | 6415,2 | 990 | 495 000 | 16,5
+59 | 1200 | 18 | 15 kJ | 194,4 | 30 | 15 000 | 3
+60 | 600 | 126 | 367,5 kJ | 4762,8 | 735 | 367 500 | 10,5
+61 | 900 | 72 | 180 kJ | 2332,8 | 360 | 180 000 | 9
+62 | 700 | 36 | 35 kJ | 453,6 | 70 | 35 000 | 3,5
+63 | 800 | 18 | 10 kJ | 129,6 | 20 | 10 000 | 2
+64 | 1600 | 18 | 20 kJ | 259,2 | 40 | 20 000 | 4
+65 | 800 | 72 | 160 kJ | 2073,6 | 320 | 160 000 | 8
+66 | 1100 | 72 | 220 kJ | 2851,2 | 440 | 220 000 | 11
+67 | 2000 | 144 | 1600 kJ | 20 736 | 3200 | 1 600 000 | 40
 ```
 
 ### Aufgabe bewegungsenergie-vergleich
@@ -209,22 +260,73 @@ Nr. | m | vk | Lösung | F1 | F2 | F3 | F4
 
 ```
 Nr. | m | v | Lösung | F1 | F2
-1 | 6 | 6 | 108 J | 216 | 18
-2 | 4 | 5 | 50 J | 100 | 10
-3 | 4 | 4 | 32 J | 64 | 8
-4 | 6 | 5 | 75 J | 150 | 15
-5 | 6 | 3 | 27 J | 54 | 9
-6 | 2 | 4 | 16 J | 32 | 4
-7 | 8 | 4 | 64 J | 128 | 16
-8 | 2 | 5 | 25 J | 50 | 5
-9 | 2 | 6 | 36 J | 72 | 6
-10 | 8 | 5 | 100 J | 200 | 20
-11 | 8 | 6 | 144 J | 288 | 24
-12 | 4 | 3 | 18 J | 36 | 6
-13 | 6 | 4 | 48 J | 96 | 12
-14 | 4 | 6 | 72 J | 144 | 12
-15 | 2 | 3 | 9 J | 18 | 3
+1 | 7 | 8 | 224 J | 448 | 28
+2 | 4 | 7 | 98 J | 196 | 14
+3 | 4 | 5 | 50 J | 100 | 10
+4 | 6 | 9 | 243 J | 486 | 27
+5 | 6 | 6 | 108 J | 216 | 18
+6 | 7 | 2 | 14 J | 28 | 7
+7 | 7 | 7 | 171,5 J | 343 | 24,5
+8 | 3 | 5 | 37,5 J | 75 | 7,5
+9 | 10 | 5 | 125 J | 250 | 25
+10 | 3 | 7 | 73,5 J | 147 | 10,5
+11 | 2 | 6 | 36 J | 72 | 6
+12 | 5 | 4 | 40 J | 80 | 10
+13 | 9 | 5 | 112,5 J | 225 | 22,5
+14 | 6 | 3 | 27 J | 54 | 9
+15 | 1 | 9 | 40,5 J | 81 | 4,5
 16 | 8 | 3 | 36 J | 72 | 12
+17 | 10 | 6 | 180 J | 360 | 30
+18 | 1 | 8 | 32 J | 64 | 4
+19 | 7 | 9 | 283,5 J | 567 | 31,5
+20 | 10 | 8 | 320 J | 640 | 40
+21 | 1 | 4 | 8 J | 16 | 2
+22 | 8 | 6 | 144 J | 288 | 24
+23 | 6 | 8 | 192 J | 384 | 24
+24 | 9 | 7 | 220,5 J | 441 | 31,5
+25 | 5 | 2 | 10 J | 20 | 5
+26 | 7 | 3 | 31,5 J | 63 | 10,5
+27 | 6 | 5 | 75 J | 150 | 15
+28 | 5 | 7 | 122,5 J | 245 | 17,5
+29 | 4 | 6 | 72 J | 144 | 12
+30 | 6 | 2 | 12 J | 24 | 6
+31 | 5 | 8 | 160 J | 320 | 20
+32 | 9 | 9 | 364,5 J | 729 | 40,5
+33 | 3 | 9 | 121,5 J | 243 | 13,5
+34 | 8 | 8 | 256 J | 512 | 32
+35 | 1 | 5 | 12,5 J | 25 | 2,5
+36 | 3 | 4 | 24 J | 48 | 6
+37 | 8 | 5 | 100 J | 200 | 20
+38 | 4 | 2 | 8 J | 16 | 4
+39 | 5 | 9 | 202,5 J | 405 | 22,5
+40 | 8 | 4 | 64 J | 128 | 16
+41 | 2 | 2 | 4 J | 8 | 2
+42 | 7 | 5 | 87,5 J | 175 | 17,5
+43 | 3 | 2 | 6 J | 12 | 3
+44 | 2 | 3 | 9 J | 18 | 3
+45 | 10 | 3 | 45 J | 90 | 15
+46 | 5 | 3 | 22,5 J | 45 | 7,5
+47 | 7 | 4 | 56 J | 112 | 14
+48 | 8 | 2 | 16 J | 32 | 8
+49 | 2 | 5 | 25 J | 50 | 5
+50 | 9 | 6 | 162 J | 324 | 27
+51 | 6 | 7 | 147 J | 294 | 21
+52 | 7 | 6 | 126 J | 252 | 21
+53 | 3 | 6 | 54 J | 108 | 9
+54 | 2 | 9 | 81 J | 162 | 9
+55 | 10 | 4 | 80 J | 160 | 20
+56 | 2 | 4 | 16 J | 32 | 4
+57 | 3 | 3 | 13,5 J | 27 | 4,5
+58 | 3 | 8 | 96 J | 192 | 12
+59 | 4 | 4 | 32 J | 64 | 8
+60 | 9 | 4 | 72 J | 144 | 18
+61 | 10 | 7 | 245 J | 490 | 35
+62 | 8 | 7 | 196 J | 392 | 28
+63 | 6 | 4 | 48 J | 96 | 12
+64 | 10 | 9 | 405 J | 810 | 45
+65 | 10 | 2 | 20 J | 40 | 10
+66 | 9 | 2 | 18 J | 36 | 9
+67 | 5 | 6 | 90 J | 180 | 15
 ```
 
 ### Aufgabe tempo-verdoppelt

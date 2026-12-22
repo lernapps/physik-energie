@@ -47,12 +47,12 @@ Nach dieser Seite kannst du eine Energieversorgung nach Kriterien vergleichen un
 
 Eine Gemeinde plant ihre Versorgung. Stelle Windräder, Solaranlagen und Speicher ein. Die Tabelle zeigt, was der Mix an diesem Tag bringt, ohne Punkte. Würfle auch andere Tage. Beobachte: Was ein Kriterium verbessert, verschlechtert oft ein anderes.
 
-Interaktiv: Ein Balkenbild mit 24 Stunden und eine Tabelle. Die Gemeinde stellt Windräder, Solaranlagen und einen Speicher ein. Die Tabelle nennt für den gewürfelten Tag den Zukauf aus dem Netz in MWh, den selbst gedeckten Bedarf in Prozent, den weggeworfenen Strom in MWh, das CO2 in Tonnen und die Fläche in Hektar. Mehr Windräder und Solaranlagen verbessern den Zukauf und das CO2, brauchen aber mehr Fläche. Ein größerer Speicher senkt den Zukauf, wenn Strom überschüssig ist. An windstillen, bedeckten Tagen reicht auch der größte Mix nicht.
+Interaktiv: Ein Balkenbild mit 24 Stunden und eine Tabelle. Die Gemeinde stellt Windräder, Solaranlagen und einen Speicher ein. Die Tabelle nennt für den gewürfelten Tag den Zukauf aus dem Netz in MWh, den selbst gedeckten Bedarf in Prozent, den weggeworfenen Strom in MWh, das CO2 in Tonnen und die Fläche in Hektar. Mehr Windräder und Solaranlagen verbessern den Zukauf und das CO2, brauchen aber mehr Fläche. Ein größerer Speicher senkt den Zukauf, wenn Strom überschüssig ist. An Tagen mit schwachem Wind und Wolken reicht auch der größte Mix nicht.
 
 ### Kriterien offenlegen
 
 Eine Versorgung ist **nachhaltig**, wenn sie die Bedürfnisse von heute deckt, ohne künftigen Generationen die Grundlagen zu nehmen. Was das konkret heißt, hängt von **Kriterien** ab. Die Tabelle unter dem Bild zeigt vier: die **Verfügbarkeit** (liefert die Anlage, wenn man den Strom braucht: Zukauf aus dem Netz und selbst gedeckter Bedarf), das **CO2** (wie stark belastet es das Klima), die **Fläche** und der **Speicherbedarf** (wie viel Strom weggeworfen wird, weil kein Platz im Speicher ist). **Weggeworfen** heißt: weder gebraucht noch gespeichert. Auch Kosten spielen eine Rolle, die diese Tabelle nicht zeigt.
-Die Kriterien widersprechen sich oft. Ein Mix mit sehr wenig CO2 kann viel Fläche brauchen oder viel Speicher. Es gibt darum **nicht den einen besten Mix**. Verschiedene Gemeinden, die verschiedene Kriterien wichtig finden, kommen zu verschiedenen, vertretbaren Ergebnissen. Ein Urteil ist gut, wenn es sagt, welche Kriterien es zugrunde legt, und Zahlen nennt. Die Zahlen sind gerundete Modellwerte, kein Fahrplan: ein Windrad mit 3 MW, Netzstrom mit 0,4 t CO2 je MWh (Umweltbundesamt), 0,5 ha je Windrad, 1,2 ha je MW Solar, ein Speicher mit 0,9 beim Laden und beim Entladen. Das Modell kennt nur Wind, Sonne, Speicher und das Netz.
+Die Kriterien widersprechen sich oft. Ein Mix mit sehr wenig CO2 kann viel Fläche brauchen oder viel Speicher. Es gibt darum **nicht den einen besten Mix**. Streichen kannst du nur einen Mix, der bei **jedem** Kriterium schlechter oder gleich ist wie ein anderer: Den will niemand. Zwischen den übrigen entscheidet, welches Kriterium dir wichtiger ist. Verschiedene Gemeinden, die verschiedene Kriterien wichtig finden, kommen zu verschiedenen, vertretbaren Ergebnissen. Ein Urteil ist gut, wenn es sagt, welche Kriterien es zugrunde legt, und Zahlen nennt. Die Zahlen sind gerundete Modellwerte, kein Fahrplan: ein Windrad mit 3 MW, Netzstrom mit 0,4 t CO2 je MWh (Umweltbundesamt), für Bau und Betrieb der Anlagen 0,02 t je MWh Windstrom und 0,05 t je MWh Solarstrom, 0,5 ha je Windrad, 1,2 ha je MW Solar, ein Speicher mit 0,9 beim Laden und beim Entladen. Das Modell kennt nur Wind, Sonne, Speicher und das Netz.
 
 **Merke: Merke**
 
@@ -159,28 +159,34 @@ Nr. | angaben | frage | Lösung | F1
   - ✓ Möglichst wenig Fläche und möglichst wenig Zukauf aus dem Netz. – Weniger Zukauf braucht meist mehr Anlagen, und die brauchen Fläche.
   - ✓ Möglichst wenig Strom wegwerfen und möglichst kleine Speicher. – Überschüssigen Strom hebt man im Speicher auf. Ein kleiner Speicher läuft schneller voll, dann geht Strom verloren.
   - ✗ Möglichst wenig CO2 und möglichst wenig Zukauf aus dem Netz. – Der Netzstrom macht CO2. Weniger Zukauf bedeutet meist auch weniger CO2, die Ziele ziehen am gleichen Strang.
-  - ✗ Möglichst viel Strom selbst decken und möglichst wenig Strom wegwerfen. – Beide Ziele verlangen ähnliches, nämlich passende Anlagen und genug Speicher. Sie ziehen am gleichen Strang.
-- Lösung: Möglichst wenig Fläche und möglichst wenig Zukauf aus dem Netz.; Möglichst wenig Strom wegwerfen und möglichst kleine Speicher.
+  - ✓ Möglichst viel Strom selbst decken und möglichst wenig Strom wegwerfen. – Mehr Windräder und Solaranlagen decken mehr selbst, liefern mittags aber auch mehr, als gebraucht wird. Ohne großen Speicher wird mehr weggeworfen.
+  - ✗ Möglichst wenig CO2 und möglichst viel Strom selbst decken. – Selbst gedeckter Strom kommt aus Wind und Sonne, nicht aus dem Netz. Mehr selbst decken heißt weniger CO2, die Ziele ziehen am gleichen Strang.
+- Lösung: Möglichst wenig Fläche und möglichst wenig Zukauf aus dem Netz.; Möglichst wenig Strom wegwerfen und möglichst kleine Speicher.; Möglichst viel Strom selbst decken und möglichst wenig Strom wegwerfen.
 - Erklärung: Ziele, die um dieselbe Ressource konkurrieren, stehen im Spannungsverhältnis, etwa Fläche, Speicher und Anlagen.
 - Link: [../?via=tutor#ziele-gegensatz](../?via=tutor#ziele-gegensatz)
 
 ### Aufgabe urteil-begruenden
 
-- Aufgabe: Zwei Schülerinnen bewerten denselben Mix. Mia sagt, er sei „gut“, weil er fast keinen Strom zukauft. Lena sagt, er sei „schlecht“, weil er viel Fläche braucht. Was stimmt?
+- Aufgabe: Zwei Mixe einer Gemeinde stehen in der Tabelle. Welches Urteil ist so begründet, wie es die Seite verlangt?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Beide können recht haben, denn sie legen verschiedene Kriterien zugrunde. – Ein Urteil hängt von den Kriterien ab. Gut ist, wenn man sie nennt und sagt, was man dafür in Kauf nimmt.
-  - ✗ Mia hat recht, denn der Zukauf ist das einzige Kriterium, das zählt. – Kein Kriterium gilt für alle. Fläche, CO2 und Kosten sind ebenso berechtigt.
-  - ✗ Lena hat recht, denn Fläche ist wichtiger als alles andere. – Auch hier wird ein Kriterium über die anderen gestellt, ohne es zu begründen.
-  - ✗ Beide irren sich, denn man kann einen Mix nicht beurteilen. – Man kann ihn beurteilen, wenn man die Kriterien offenlegt.
-- Lösung: Beide können recht haben, denn sie legen verschiedene Kriterien zugrunde.
-- Erklärung: Verschiedene Kriterien führen zu verschiedenen Urteilen. Ein gutes Urteil sagt, welche es nutzt.
+  - ✓ B ist für uns besser, weil er 11 t weniger CO2 macht; dafür braucht er 11 ha mehr Fläche. – Das Urteil nennt sein Kriterium, Zahlen aus der Tabelle und was es dafür in Kauf nimmt.
+  - ✗ B ist besser, weil er nachhaltiger ist und die Gemeinde damit gut versorgt ist. – Das Urteil nennt kein Kriterium und keine Zahl. „Nachhaltiger“ ist hier nur ein anderes Wort für „besser“.
+  - ✗ A ist besser, weil er weniger aus dem Netz zukaufen muss als B. – Lies die Tabelle noch einmal. Beim Zukauf liegt A nicht vorn.
+  - ✗ B ist besser, weil er bei allen Kriterien vor A liegt. – Lies die Tabelle noch einmal. Bei Fläche und weggeworfenem Strom liegt B hinten.
+- Lösung: B ist für uns besser, weil er 11 t weniger CO2 macht; dafür braucht er 11 ha mehr Fläche.
+- Erklärung: Ein gutes Urteil nennt das Kriterium, belegt es mit Zahlen und sagt, was es dafür in Kauf nimmt.
 - Link: [../?via=tutor#urteil-begruenden](../?via=tutor#urteil-begruenden)
 
 ### Aufgabe bester-mix
 
-- Aufgabe: Es gibt immer einen Mix, der bei jedem Kriterium zugleich der beste ist.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Die Kriterien widersprechen sich. Was bei CO2 am besten ist, kann bei der Fläche oder beim Speicher schlechter sein.
+- Aufgabe: Eine Gemeinde vergleicht vier Mixe. Welchen Mix kann sie streichen, egal welches Kriterium ihr am wichtigsten ist?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Mix C – C hat mehr Zukauf, mehr CO2 und mehr Fläche als A. Bei keinem Kriterium ist C besser als A.
+  - ✗ Mix D – D braucht die meiste Fläche, hat aber den kleinsten Zukauf und das wenigste CO2. Wem das wichtig ist, der wählt D.
+  - ✗ Mix A – A macht viel CO2, braucht aber die kleinste Fläche. Wem Fläche wichtig ist, der wählt A.
+  - ✗ Mix B – B liegt bei jedem Kriterium in der Mitte. Ein anderer Mix ist nicht bei allen Kriterien besser.
+- Lösung: Mix C
+- Erklärung: Streichen kann man nur einen Mix, der bei jedem Kriterium schlechter ist als ein anderer. Zwischen den übrigen entscheidet die Gewichtung der Kriterien.
 - Link: [../?via=tutor#bester-mix](../?via=tutor#bester-mix)

@@ -48,7 +48,7 @@
 <p>Erklären, wie Energie gespeichert werden kann, und Speicher wie Pumpspeicher oder Akku vergleichen.</p>
 <h3>Ausprobieren</h3>
 <p>Nach dieser Seite kannst du erklären, wie ein Speicher Energie aufbewahrt, und zwei Speicher vergleichen. Du kennst Energieformen und Umwandlungen.</p>
-<p>Die Gemeinde hat 2 Windräder und 14 MW Solaranlagen. Mit dem Regler stellst du einen Speicher ein. Am Tag liefern die Anlagen mehr, als gebraucht wird: Das Überschüssige lädt den Speicher. Abends fehlt Strom: Der Speicher gibt ab. Die gepunkteten Säulen zeigen, was der Speicher liefert, die gestrichelten, was zugekauft werden muss. Sage vorher: Wie groß muss der Speicher sein, damit die gestrichelten Säulen verschwinden?</p>
+<p>Die Gemeinde aus dem Kapitel hat jetzt 2 Windräder und 14 MW Solaranlagen. Mittags liefern sie mehr, als gebraucht wird, abends zu wenig. Neu ist der Regler „Speicher“: Das Überschüssige lädt den Speicher, abends gibt er ab. In der Legende heißen diese Säulen „Speicher“, das Fehlende heißt wie vorher „Zukauf aus dem Netz“. Sage vorher: Wie groß muss der Speicher sein, damit kein Zukauf mehr nötig ist?</p>
 <p>Interaktiv: Ein Balkenbild mit 24 Stunden. Die Gemeinde hat 2 Windräder und 14 MW Solaranlagen. Am Tag liefern die Anlagen mehr, als gebraucht wird, abends fehlt der Strom. Ohne Speicher muss die Gemeinde das Fehlende zukaufen. Mit einem Speicher von etwa 20 MWh wird der Überschuss des Tages gespeichert und abends abgegeben, und der Zukauf verschwindet. Ein Regler stellt den Speicher ein.</p>
 <h3>Wie ein Speicher arbeitet</h3>
 <p>Ein <strong>Speicher</strong> nimmt Energie auf, wenn zu viel da ist, und gibt sie ab, wenn sie fehlt. Dazu wandelt er sie in eine Form um, die sich aufbewahren lässt. Beim <strong>Pumpspeicher</strong> pumpt Strom Wasser den Berg hinauf: Es wird zu Lageenergie. Zum Entladen fließt das Wasser durch eine Turbine zurück. Ein <strong>Akku</strong> wandelt elektrische in chemische Energie um und zurück. Ein <strong>Warmwasserspeicher</strong> hält thermische Energie. Bei <strong>Wasserstoff</strong> spaltet Strom Wasser, der Wasserstoff wird später verbrannt oder in einer Brennstoffzelle wieder zu Strom.
@@ -63,6 +63,7 @@ Bei jedem Umwandeln entsteht Abwärme. Darum kommt aus dem Speicher weniger hera
 <p><strong>Merke: Merke</strong></p>
 <p>Ein Speicher erzeugt keine Energie, er verschiebt sie in die Zeit, in der sie gebraucht wird. Dabei gibt er weniger ab, als er aufnahm.</p>
 <h3>Übung</h3>
+<p>Stell dir vor, du planst für die Gemeinde den Speicher. Wind und Sonne sind gebaut, nur die Größe des Speichers stellst du mit dem Regler ein. Jede Aufgabe hat einen anderen Tag. Drücke „Prüfen“, wenn du meinst, dass die Gemeinde nichts mehr zukaufen muss.</p>
 <ul>
 <li><p>Aufgabe <code>speicher-groesse</code> (unten)</p>
 </li>
@@ -174,64 +175,163 @@ Bei jedem Umwandeln entsteht Abwärme. Darum kommt aus dem Speicher weniger hera
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
 </ul>
 <pre><code>Nr. | E | laden | entladen | Lösung | F1 | F2
-1 | 400 | 80 | 90 | 288 kWh | 340 | 360
+1 | 300 | 80 | 90 | 216 kWh | 255 | 270
 2 | 500 | 95 | 80 | 380 kWh | 437,5 | 400
-3 | 200 | 80 | 80 | 128 kWh | 160 | 160
-4 | 200 | 90 | 80 | 144 kWh | 170 | 160
-5 | 200 | 95 | 80 | 152 kWh | 175 | 160
-6 | 500 | 95 | 70 | 332,5 kWh | 412,5 | 350
-7 | 500 | 80 | 80 | 320 kWh | 400 | 400
-8 | 500 | 90 | 90 | 405 kWh | 450 | 450
-9 | 400 | 80 | 70 | 224 kWh | 300 | 280
+3 | 150 | 80 | 80 | 96 kWh | 120 | 120
+4 | 150 | 90 | 80 | 108 kWh | 127,5 | 120
+5 | 250 | 95 | 80 | 190 kWh | 218,75 | 200
+6 | 50 | 80 | 80 | 32 kWh | 40 | 40
+7 | 450 | 80 | 80 | 288 kWh | 360 | 360
+8 | 450 | 90 | 90 | 364,5 kWh | 405 | 405
+9 | 300 | 80 | 70 | 168 kWh | 225 | 210
 10 | 200 | 95 | 90 | 171 kWh | 185 | 180
-11 | 100 | 80 | 90 | 72 kWh | 85 | 90
-12 | 100 | 95 | 70 | 66,5 kWh | 82,5 | 70
-13 | 100 | 90 | 90 | 81 kWh | 90 | 90
-14 | 200 | 80 | 70 | 112 kWh | 150 | 140
-15 | 400 | 90 | 70 | 252 kWh | 320 | 280
-16 | 500 | 80 | 70 | 280 kWh | 375 | 350
-17 | 400 | 90 | 90 | 324 kWh | 360 | 360
-18 | 400 | 95 | 80 | 304 kWh | 350 | 320
-19 | 500 | 90 | 70 | 315 kWh | 400 | 350
-20 | 200 | 90 | 70 | 126 kWh | 160 | 140
-21 | 400 | 80 | 80 | 256 kWh | 320 | 320
-22 | 400 | 90 | 80 | 288 kWh | 340 | 320
-23 | 100 | 95 | 90 | 85,5 kWh | 92,5 | 90
-24 | 500 | 95 | 90 | 427,5 kWh | 462,5 | 450
-25 | 200 | 95 | 70 | 133 kWh | 165 | 140
-26 | 100 | 95 | 80 | 76 kWh | 87,5 | 80
-27 | 100 | 80 | 80 | 64 kWh | 80 | 80
-28 | 400 | 95 | 90 | 342 kWh | 370 | 360
-29 | 500 | 90 | 80 | 360 kWh | 425 | 400
-30 | 500 | 80 | 90 | 360 kWh | 425 | 450
-31 | 100 | 90 | 80 | 72 kWh | 85 | 80
-32 | 100 | 80 | 70 | 56 kWh | 75 | 70
-33 | 400 | 95 | 70 | 266 kWh | 330 | 280
-34 | 100 | 90 | 70 | 63 kWh | 80 | 70
-35 | 200 | 90 | 90 | 162 kWh | 180 | 180
-36 | 200 | 80 | 90 | 144 kWh | 170 | 180
+11 | 150 | 80 | 90 | 108 kWh | 127,5 | 135
+12 | 200 | 95 | 80 | 152 kWh | 175 | 160
+13 | 100 | 95 | 80 | 76 kWh | 87,5 | 80
+14 | 100 | 90 | 90 | 81 kWh | 90 | 90
+15 | 250 | 80 | 70 | 140 kWh | 187,5 | 175
+16 | 200 | 90 | 80 | 144 kWh | 170 | 160
+17 | 350 | 90 | 70 | 220,5 kWh | 280 | 245
+18 | 500 | 80 | 80 | 320 kWh | 400 | 400
+19 | 450 | 80 | 70 | 252 kWh | 337,5 | 315
+20 | 350 | 90 | 90 | 283,5 kWh | 315 | 315
+21 | 350 | 95 | 80 | 266 kWh | 306,25 | 280
+22 | 500 | 95 | 70 | 332,5 kWh | 412,5 | 350
+23 | 450 | 90 | 70 | 283,5 kWh | 360 | 315
+24 | 300 | 90 | 90 | 243 kWh | 270 | 270
+25 | 300 | 95 | 80 | 228 kWh | 262,5 | 240
+26 | 250 | 90 | 70 | 157,5 kWh | 200 | 175
+27 | 300 | 80 | 80 | 192 kWh | 240 | 240
+28 | 350 | 90 | 80 | 252 kWh | 297,5 | 280
+29 | 500 | 80 | 70 | 280 kWh | 375 | 350
+30 | 150 | 90 | 70 | 94,5 kWh | 120 | 105
+31 | 350 | 80 | 80 | 224 kWh | 280 | 280
+32 | 50 | 80 | 90 | 36 kWh | 42,5 | 45
+33 | 500 | 90 | 90 | 405 kWh | 450 | 450
+34 | 50 | 90 | 80 | 36 kWh | 42,5 | 40
+35 | 300 | 95 | 90 | 256,5 kWh | 277,5 | 270
+36 | 500 | 90 | 80 | 360 kWh | 425 | 400
+37 | 500 | 80 | 90 | 360 kWh | 425 | 450
+38 | 200 | 90 | 70 | 126 kWh | 160 | 140
+39 | 100 | 90 | 80 | 72 kWh | 85 | 80
+40 | 100 | 80 | 90 | 72 kWh | 85 | 90
+41 | 450 | 95 | 80 | 342 kWh | 393,75 | 360
+42 | 250 | 90 | 80 | 180 kWh | 212,5 | 200
+43 | 100 | 80 | 70 | 56 kWh | 75 | 70
+44 | 350 | 80 | 90 | 252 kWh | 297,5 | 315
+45 | 250 | 90 | 90 | 202,5 kWh | 225 | 225
+46 | 400 | 90 | 70 | 252 kWh | 320 | 280
+47 | 300 | 90 | 80 | 216 kWh | 255 | 240
+48 | 400 | 95 | 70 | 266 kWh | 330 | 280
+49 | 150 | 80 | 70 | 84 kWh | 112,5 | 105
+50 | 500 | 90 | 70 | 315 kWh | 400 | 350
+51 | 200 | 90 | 90 | 162 kWh | 180 | 180
+52 | 100 | 95 | 90 | 85,5 kWh | 92,5 | 90
+53 | 400 | 95 | 90 | 342 kWh | 370 | 360
+54 | 350 | 80 | 70 | 196 kWh | 262,5 | 245
+55 | 200 | 80 | 80 | 128 kWh | 160 | 160
+56 | 500 | 95 | 90 | 427,5 kWh | 462,5 | 450
+57 | 400 | 80 | 70 | 224 kWh | 300 | 280
+58 | 450 | 80 | 90 | 324 kWh | 382,5 | 405
+59 | 100 | 95 | 70 | 66,5 kWh | 82,5 | 70
+60 | 250 | 80 | 80 | 160 kWh | 200 | 200
+61 | 50 | 90 | 70 | 31,5 kWh | 40 | 35
+62 | 250 | 80 | 90 | 180 kWh | 212,5 | 225
+63 | 450 | 90 | 80 | 324 kWh | 382,5 | 360
+64 | 400 | 80 | 90 | 288 kWh | 340 | 360
+65 | 300 | 90 | 70 | 189 kWh | 240 | 210
+66 | 100 | 90 | 70 | 63 kWh | 80 | 70
+67 | 50 | 80 | 70 | 28 kWh | 37,5 | 35
 </code></pre>
 <h3>Aufgabe speicher-form</h3>
 <ul>
-<li>Aufgabe: Ordne jedem Speicher die Energieform zu, in der er die Energie aufbewahrt.</li>
-<li>Antwortformat: jedem Eintrag links den passenden rechts zuordnen</li>
-<li>Lösung: Pumpspeicher mit gefülltem Becken – Lageenergie; Akku eines Elektroautos – chemische Energie; Warmwasserspeicher – thermische Energie; Schwungrad – Bewegungsenergie</li>
-<li>Erklärung: Jeder Speicher wandelt die Energie in eine Form um, die sich halten lässt. Beim Entladen wird sie zurückgewandelt.</li>
-<li>Link: <a href="../?via=tutor#speicher-form">../?via=tutor#speicher-form</a></li>
-</ul>
-<h3>Aufgabe speicher-rest</h3>
-<ul>
-<li>Aufgabe: Ein Pumpspeicher nimmt 100 kWh Strom auf und gibt 80 kWh wieder ab. Was ist mit den übrigen 20 kWh geschehen?</li>
-<li>Antwortformat: eine Antwort wählen</li>
-<li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
-<li>✓ Sie sind als Wärme in Pumpen, Turbinen und Wasser gelandet. – Beim Pumpen und beim Turbinenlauf wird ein Teil der Energie zu Wärme. Die Summe bleibt gleich, der Teil ist entwertet.</li>
-<li>✗ Sie sind verschwunden, weil jeder Speicher Energie verbraucht. – Energie wird nicht verbraucht. Sie ist in der Umgebung als Wärme.</li>
-<li>✗ Sie bleiben im Becken und stehen beim nächsten Mal zusätzlich bereit. – Das Becken speichert Lageenergie des Wassers, nicht die Wärme der Verluste.</li>
-<li>✗ Sie wurden zu Strom, der nicht gemessen wurde. – Dann wäre er im Netz zu finden. Er steckt als Wärme in der Anlage und der Umgebung.</li>
+<li>Aufgabe: „{sp.name} soll abends {E} kWh abgeben. Wie viel Energie muss tagsüber hineingehen, in kWh? Die Rückgabe steht in der Tabelle der Seite.“</li>
+<li>Antwortformat: eine Zahl eintippen (kWh)</li>
+<li>Tipp der App: „Herauskommen = Rückgabe mal Hineingehen. Löse nach dem auf, was hineingeht.“</li>
+<li>Lösungsweg:<ul>
+<li>{sp.name} gibt {sp.rueck} % zurück. Hinein müssen {E} kWh geteilt durch {sp.rueck} %, also {answer} kWh.</li>
 </ul>
 </li>
-<li>Lösung: Sie sind als Wärme in Pumpen, Turbinen und Wasser gelandet.</li>
-<li>Erklärung: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber kaum noch nutzbar.</li>
+<li>Typische Fehler und was die App sagt:<ul>
+<li>F1: „Ein Speicher gibt weniger ab, als hineinging. Sieh in der Tabelle nach, welchen Anteil er zurückgibt.“</li>
+<li>F2: „Du hast den Rest auf die Abgabe aufgeschlagen. Die Rückgabe ist ein Anteil von dem, was hineinging, nicht von dem, was herauskommt.“</li>
+</ul>
+</li>
+<li>Link zu Nummer n: <code>../?speicher-form=n&amp;via=tutor#speicher-form</code></li>
+<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
+</ul>
+<pre><code>Nr. | sp.name | E | sp.rueck | Lösung | F1 | F2
+1 | Ein Speicher mit Wasserstoff aus Strom | 63 | 35 | 180 kWh | 63 | 103,95
+2 | Ein Speicher mit Wasserstoff aus Strom | 105 | 35 | 300 kWh | 105 | 173,25
+3 | Ein Lithium-Akku | 72 | 90 | 80 kWh | 72 | 79,2
+4 | Ein Pumpspeicher | 76 | 80 | 95 kWh | 76 | 91,2
+5 | Ein Pumpspeicher | 36 | 80 | 45 kWh | 36 | 43,2
+6 | Ein Speicher mit Wasserstoff aus Strom | 14 | 35 | 40 kWh | 14 | 23,1
+7 | Ein Lithium-Akku | 45 | 90 | 50 kWh | 45 | 49,5
+8 | Ein Pumpspeicher | 20 | 80 | 25 kWh | 20 | 24
+9 | Ein Speicher mit Wasserstoff aus Strom | 42 | 35 | 120 kWh | 42 | 69,3
+10 | Ein Pumpspeicher | 32 | 80 | 40 kWh | 32 | 38,4
+11 | Ein Lithium-Akku | 99 | 90 | 110 kWh | 99 | 108,9
+12 | Ein Speicher mit Wasserstoff aus Strom | 21 | 35 | 60 kWh | 21 | 34,65
+13 | Ein Pumpspeicher | 28 | 80 | 35 kWh | 28 | 33,6
+14 | Ein Pumpspeicher | 16 | 80 | 20 kWh | 16 | 19,2
+15 | Ein Lithium-Akku | 9 | 90 | 10 kWh | 9 | 9,9
+16 | Ein Lithium-Akku | 90 | 90 | 100 kWh | 90 | 99
+17 | Ein Speicher mit Wasserstoff aus Strom | 56 | 35 | 160 kWh | 56 | 92,4
+18 | Ein Speicher mit Wasserstoff aus Strom | 28 | 35 | 80 kWh | 28 | 46,2
+19 | Ein Lithium-Akku | 18 | 90 | 20 kWh | 18 | 19,8
+20 | Ein Pumpspeicher | 64 | 80 | 80 kWh | 64 | 76,8
+21 | Ein Lithium-Akku | 117 | 90 | 130 kWh | 117 | 128,7
+22 | Ein Speicher mit Wasserstoff aus Strom | 70 | 35 | 200 kWh | 70 | 115,5
+23 | Ein Pumpspeicher | 72 | 80 | 90 kWh | 72 | 86,4
+24 | Ein Pumpspeicher | 40 | 80 | 50 kWh | 40 | 48
+25 | Ein Pumpspeicher | 12 | 80 | 15 kWh | 12 | 14,4
+26 | Ein Pumpspeicher | 112 | 80 | 140 kWh | 112 | 134,4
+27 | Ein Lithium-Akku | 108 | 90 | 120 kWh | 108 | 118,8
+28 | Ein Pumpspeicher | 80 | 80 | 100 kWh | 80 | 96
+29 | Ein Pumpspeicher | 92 | 80 | 115 kWh | 92 | 110,4
+30 | Ein Pumpspeicher | 96 | 80 | 120 kWh | 96 | 115,2
+31 | Ein Pumpspeicher | 52 | 80 | 65 kWh | 52 | 62,4
+32 | Ein Lithium-Akku | 27 | 90 | 30 kWh | 27 | 29,7
+33 | Ein Speicher mit Wasserstoff aus Strom | 91 | 35 | 260 kWh | 91 | 150,15
+34 | Ein Speicher mit Wasserstoff aus Strom | 49 | 35 | 140 kWh | 49 | 80,85
+35 | Ein Pumpspeicher | 84 | 80 | 105 kWh | 84 | 100,8
+36 | Ein Pumpspeicher | 68 | 80 | 85 kWh | 68 | 81,6
+37 | Ein Lithium-Akku | 54 | 90 | 60 kWh | 54 | 59,4
+38 | Ein Pumpspeicher | 116 | 80 | 145 kWh | 116 | 139,2
+39 | Ein Pumpspeicher | 56 | 80 | 70 kWh | 56 | 67,2
+40 | Ein Pumpspeicher | 108 | 80 | 135 kWh | 108 | 129,6
+41 | Ein Speicher mit Wasserstoff aus Strom | 77 | 35 | 220 kWh | 77 | 127,05
+42 | Ein Speicher mit Wasserstoff aus Strom | 98 | 35 | 280 kWh | 98 | 161,7
+43 | Ein Pumpspeicher | 60 | 80 | 75 kWh | 60 | 72
+44 | Ein Speicher mit Wasserstoff aus Strom | 119 | 35 | 340 kWh | 119 | 196,35
+45 | Ein Pumpspeicher | 120 | 80 | 150 kWh | 120 | 144
+46 | Ein Lithium-Akku | 36 | 90 | 40 kWh | 36 | 39,6
+47 | Ein Pumpspeicher | 24 | 80 | 30 kWh | 24 | 28,8
+48 | Ein Pumpspeicher | 48 | 80 | 60 kWh | 48 | 57,6
+49 | Ein Pumpspeicher | 44 | 80 | 55 kWh | 44 | 52,8
+50 | Ein Pumpspeicher | 104 | 80 | 130 kWh | 104 | 124,8
+51 | Ein Lithium-Akku | 63 | 90 | 70 kWh | 63 | 69,3
+52 | Ein Speicher mit Wasserstoff aus Strom | 84 | 35 | 240 kWh | 84 | 138,6
+53 | Ein Lithium-Akku | 81 | 90 | 90 kWh | 81 | 89,1
+54 | Ein Pumpspeicher | 100 | 80 | 125 kWh | 100 | 120
+55 | Ein Speicher mit Wasserstoff aus Strom | 35 | 35 | 100 kWh | 35 | 57,75
+56 | Ein Pumpspeicher | 88 | 80 | 110 kWh | 88 | 105,6
+57 | Ein Speicher mit Wasserstoff aus Strom | 112 | 35 | 320 kWh | 112 | 184,8
+</code></pre>
+<h3>Aufgabe speicher-rest</h3>
+<ul>
+<li>Aufgabe: Der Speicher der Gemeinde gibt beim Laden 0,9 der Energie weiter und beim Entladen wieder 0,9. Er nimmt 100 MWh auf. Wie viel davon wird insgesamt zu Wärme?</li>
+<li>Antwortformat: eine Antwort wählen</li>
+<li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
+<li>✓ Etwa 19 MWh – Nach dem Laden sind 90 MWh im Speicher, nach dem Entladen kommen 81 MWh heraus. Der Rest ist Abwärme.</li>
+<li>✗ Etwa 20 MWh – Die beiden Verluste lassen sich nicht einfach addieren. Beim Entladen fehlt ein Anteil von dem, was noch im Speicher ist.</li>
+<li>✗ Etwa 10 MWh – Auch beim Laden wird ein Teil zu Wärme, nicht nur beim Entladen.</li>
+<li>✗ Gar nichts, der Speicher gibt alles zurück – Bei jedem Umwandeln entsteht Abwärme. Kein Speicher gibt alles zurück.</li>
+</ul>
+</li>
+<li>Lösung: Etwa 19 MWh</li>
+<li>Erklärung: Zwei Umwandlungen hintereinander multiplizieren ihre Anteile, 0,9 · 0,9 = 0,81. Von 100 MWh kommen 81 MWh heraus, 19 MWh werden Abwärme.</li>
 <li>Link: <a href="../?via=tutor#speicher-rest">../?via=tutor#speicher-rest</a></li>
 </ul>
 </main>

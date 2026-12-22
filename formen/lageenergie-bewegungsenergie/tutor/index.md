@@ -45,21 +45,27 @@ Erklären, wovon Lageenergie und Bewegungsenergie abhängen: an einem Wagen auf 
 
 Nach dieser Seite kannst du erklären, wovon Lageenergie und Bewegungsenergie abhängen. Du kennst die Energieformen und das Joule.
 
-Ein Wagen steht auf einer Bahn oben und rollt ohne Reibung ins Tal. Du siehst drei Dinge. An der Skala links liest du die Höhe ab. Der Balken unten zeigt, wie sich die Energie des Wagens aufteilt: in Lageenergie und Bewegungsenergie. Er zeigt nur Anteile, darum bleibt er immer gleich lang. Wie viel Energie der Wagen insgesamt hat, steht unter dem Bild in kJ. Der Tacho zeigt das Tempo in m/s mit einem Zeiger. Mit den Reglern änderst du die Starthöhe und die Masse. „Los“ lässt den Wagen in Echtzeit fahren und das Ende bleibt stehen. Sage vorher: Was ändert sich unten am Tacho, wenn du die Masse verdoppelst, und was an der Energie unter dem Bild? Probiere es dann aus.
+Stell dir vor, du sitzt in einem Achterbahnwagen ganz oben. Kein Motor zieht, und doch wird der Wagen bis unten immer schneller. Woher kommt das Tempo?
 
-Interaktiv: Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho 14 m/s. Aus 20 m Höhe wären es 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe.
+Die Bahn im Bild hat keine Reibung, nichts bremst den Wagen. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Unter dem Bild steht die Energie zusammen. Gerechnet ist mit g = 10 N/kg, siehe Lageenergie berechnen. Der Tacho zeigt das Tempo in m/s. Die Regler stellen Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
+
+Sage vorher: Was ändert sich am Tacho, wenn du die Masse verdoppelst? Und was an der Energie?
+
+Interaktiv: Ein Wagen rollt von der Höhe 10 m ohne Reibung ins Tal. Seine Masse ist 400 kg. Oben besteht seine Energie nur aus Lageenergie, unten nur aus Bewegungsenergie. Die Energie des Wagens ist 40 kJ, oben alles Lageenergie, unten alles Bewegungsenergie. Am Fuß der Bahn zeigt der Tacho etwa 14 m/s. Aus 20 m Höhe wären es 80 kJ und 20 m/s. Mit 200 kg statt 400 kg ist das Tempo unten dasselbe, die Energie aber nur halb so groß.
 
 ### Wovon die beiden Energien abhängen
 
-Oben hat der Wagen **Lageenergie**. Sie ist größer, wenn der Wagen **höher** startet und wenn er **schwerer** ist, und zwar im gleichen Verhältnis: Doppelte Masse heißt doppelte Energie, doppelte Höhe ebenfalls. Beim Rollen wird sie zu **Bewegungsenergie**. Der Balken zeigt es: Das Stück Lage schrumpft, das Stück Bewegung wächst. Zusammen bleiben sie gleich lang.
-Bewegungsenergie hängt von der **Masse** und vom **Tempo** ab. Wer schneller ist, hat viel mehr Bewegungsenergie, nicht nur ein bisschen mehr.
-Du hast es am Tacho gesehen: Das Tempo unten hängt hier **nur von der Starthöhe** ab, nicht von der Masse. Ein schwerer Wagen hat zwar mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen. Beides hebt sich auf.
+Oben hat der Wagen **Lageenergie**. Sie wächst im gleichen Verhältnis wie die **Masse** und wie die **Höhe**: Doppelte Masse oder doppelte Höhe heißt doppelte Energie. Zwei Wagen vergleichst du darum mit **Masse mal Höhe**: 200 kg in 20 m Höhe haben so viel Lageenergie wie 400 kg in 10 m.
+Beim Rollen wird sie zu **Bewegungsenergie**. Die Energie zusammen bleibt gleich, unten ist die Bewegungsenergie so groß wie oben die Lageenergie. Bewegungsenergie hängt von **Masse** und **Tempo** ab. Stelle oben im Abschnitt „Ausprobieren“ die Starthöhe von 5 m auf 20 m und vergleiche Tacho und Energie.
+Das Tempo unten hängt ohne Reibung **nur von der Starthöhe** ab. Ein schwerer Wagen hat mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen.
 
 **Merke: Merke**
 
-Lageenergie: größer mit Masse und Höhe. Bewegungsenergie: größer mit Masse und Tempo. Ohne Reibung hängt das Tempo unten nur von der Starthöhe ab.
+Lageenergie: im gleichen Verhältnis wie Masse und Höhe. Unten wird sie ohne Reibung ganz zu Bewegungsenergie. Bewegungsenergie: größer mit Masse und Tempo.
 
 ### Übung
+
+Stell dir ein Rennen vor: Drei Wagen A, B und C rollen gleichzeitig ohne Reibung los. Über jeder Bahn steht die Masse, die Starthöhe liest du an der Skala ab. Wähle für B und C, wie ihre Bewegungsenergie unten im Vergleich zu A ist. Nach „Prüfen“ fahren die Wagen in Echtzeit.
 
 - Aufgabe `wagen-vergleichen` (unten)
 
@@ -71,12 +77,12 @@ Lageenergie: größer mit Masse und Höhe. Bewegungsenergie: größer mit Masse 
 
 ### Aufgabe wagen-vergleichen
 
-- Was zu tun ist: Zwei Wagen rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Masse und Höhe stehen an den Bahnen. Das Kind wählt, wer unten schneller ist oder mehr Bewegungsenergie hat, oder „gleich“. Oder: Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an; danach fährt der Wagen in Echtzeit. Oder: Ein Wagen rollt mit Reibung ins Tal; Masse, Starthöhe und das Tempo am Fuß (Zeiger) stehen an der Bahn. Das Kind gibt die Wärme in kJ an. Oder: Ein Pendel mit Reibung; Starthöhe und der Anteil Wärme je Schwung stehen an der Zeichnung. Das Kind gibt die Höhe auf der anderen Seite in cm an.
-- Aufgabe: „Zwei Wagen rollen ohne Reibung aus der Ruhe von verschiedenen Starthöhen ins Tal. Masse und Starthöhe stehen an den Bahnen. {angaben} {frage}“
-- Antwortformat: Eine Auswahl oder eine Zahl; danach „Prüfen“, und die Bahn fährt in Echtzeit.
+- Was zu tun ist: Drei Wagen A, B und C rollen ohne Reibung aus verschiedener Höhe und mit verschiedener Masse ins Tal; Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala. Das Kind wählt für Wagen B und für Wagen C, ob er am Fuß mehr, gleich viel oder weniger Bewegungsenergie hat als Wagen A. Oder: Ein Wagen rollt ohne Reibung ins Tal; Masse und Starthöhe stehen an der Bahn. Das Kind gibt das Tempo am Fuß in m/s an. Oder: Ein Wagen rollt mit Reibung ins Tal; Masse, Starthöhe und das Tempo am Fuß (Zeiger) stehen an der Bahn. Das Kind gibt die Wärme in kJ an. Oder: Ein Pendel mit Reibung; Starthöhe und der Anteil Wärme je halbem Schwung stehen an der Zeichnung. Das Kind gibt die Höhe nach zwei oder drei halben Schwüngen in cm an.
+- Aufgabe: „Drei Wagen rollen ohne Reibung aus der Ruhe ins Tal. Die Masse steht über jeder Bahn, die Starthöhe zeigt die Skala. {angaben} {frage}“
+- Antwortformat: Eine Auswahl je Wagen oder eine Zahl; danach „Prüfen“. Beim Rennen fahren die Wagen danach in Echtzeit.
 - Was als richtig zählt: Richtig ist, was die Rechnung aus Energie.ts für die gezeigte Bahn ergibt: Lageenergie wird zu Bewegungsenergie und Wärme, die Summe bleibt gleich.
 - Typische Fehler (die Meldung der App passt zu einem davon):
-  - F1: Den schwereren Wagen gewählt: schwerer heißt schneller und mehr Energie.
+  - F1: Nur die Massen verglichen: der schwerere Wagen hat mehr Energie.
   - F2: Den Faktor ½ der Bewegungsenergie vergessen: v² = g·h statt v² = 2·g·h.
   - F3: Wärme null: als bliebe die Lageenergie vollständig als Bewegungsenergie erhalten.
   - F4: Das Pendel kommt gleich hoch zurück: als gäbe es keine Reibung.
@@ -85,44 +91,86 @@ Lageenergie: größer mit Masse und Höhe. Bewegungsenergie: größer mit Masse 
 
 ```
 Nr. | angaben | frage | Lösung | F1
-1 | Wagen A: 600 kg, Start in 20 m Höhe. Wagen B: 200 kg, Start in 20 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Beide gleich | Wagen A
-2 | Wagen A: 400 kg, Start in 5 m Höhe. Wagen B: 200 kg, Start in 20 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Wagen B | Wagen A
-3 | Wagen A: 200 kg, Start in 10 m Höhe. Wagen B: 400 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Beide gleich | Wagen B
-4 | Wagen A: 200 kg, Start in 20 m Höhe. Wagen B: 600 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | Wagen B
-5 | Wagen A: 200 kg, Start in 5 m Höhe. Wagen B: 600 kg, Start in 5 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Beide gleich | Wagen B
-6 | Wagen A: 400 kg, Start in 15 m Höhe. Wagen B: 200 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | –
-7 | Wagen A: 200 kg, Start in 15 m Höhe. Wagen B: 400 kg, Start in 5 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Wagen A | Wagen B
-8 | Wagen A: 200 kg, Start in 15 m Höhe. Wagen B: 400 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | Wagen B
-9 | Wagen A: 200 kg, Start in 10 m Höhe. Wagen B: 400 kg, Start in 10 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Beide gleich | Wagen B
-10 | Wagen A: 400 kg, Start in 20 m Höhe. Wagen B: 200 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | –
-11 | Wagen A: 200 kg, Start in 20 m Höhe. Wagen B: 600 kg, Start in 10 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Wagen A | Wagen B
-12 | Wagen A: 300 kg, Start in 20 m Höhe. Wagen B: 600 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Beide gleich | Wagen B
-13 | Wagen A: 300 kg, Start in 15 m Höhe. Wagen B: 600 kg, Start in 15 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Beide gleich | Wagen B
-14 | Wagen A: 200 kg, Start in 20 m Höhe. Wagen B: 400 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Beide gleich | Wagen B
-15 | Wagen A: 400 kg, Start in 5 m Höhe. Wagen B: 200 kg, Start in 20 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen B | Wagen A
-16 | Wagen A: 400 kg, Start in 5 m Höhe. Wagen B: 200 kg, Start in 5 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Beide gleich | Wagen A
-17 | Wagen A: 200 kg, Start in 5 m Höhe. Wagen B: 400 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen B | –
-18 | Wagen A: 400 kg, Start in 5 m Höhe. Wagen B: 200 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Beide gleich | Wagen A
-19 | Wagen A: 200 kg, Start in 20 m Höhe. Wagen B: 400 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | Wagen B
-20 | Wagen A: 300 kg, Start in 10 m Höhe. Wagen B: 200 kg, Start in 20 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Wagen B | Wagen A
-21 | Wagen A: 300 kg, Start in 20 m Höhe. Wagen B: 600 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | Wagen B
-22 | Wagen A: 600 kg, Start in 10 m Höhe. Wagen B: 200 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | –
-23 | Wagen A: 600 kg, Start in 5 m Höhe. Wagen B: 300 kg, Start in 10 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Beide gleich | Wagen A
-24 | Wagen A: 300 kg, Start in 15 m Höhe. Wagen B: 200 kg, Start in 5 m Höhe. | Welcher Wagen hat am Fuß der Bahn mehr Bewegungsenergie? | Wagen A | –
-25 | Wagen A: 600 kg, Start in 10 m Höhe. Wagen B: 200 kg, Start in 20 m Höhe. | Welcher Wagen ist am Fuß der Bahn schneller? | Wagen B | Wagen A
+1 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | B: mehr als A, C: mehr als A
+2 | Wagen A · 300 kg. Wagen B · 800 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+3 | Wagen A · 300 kg. Wagen B · 500 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+4 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: mehr als A, C: weniger als A
+5 | Wagen A · 300 kg. Wagen B · 500 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+6 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | –
+7 | Wagen A · 400 kg. Wagen B · 100 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: weniger als A, C: mehr als A
+8 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 500 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+9 | Wagen A · 300 kg. Wagen B · 400 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+10 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | –
+11 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | B: mehr als A, C: weniger als A
+12 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | –
+13 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | B: mehr als A, C: mehr als A
+14 | Wagen A · 300 kg. Wagen B · 500 kg. Wagen C · 400 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+15 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | B: mehr als A, C: mehr als A
+16 | Wagen A · 300 kg. Wagen B · 800 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+17 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+18 | Wagen A · 300 kg. Wagen B · 200 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: weniger als A, C: weniger als A
+19 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 400 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+20 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+21 | Wagen A · 300 kg. Wagen B · 200 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: weniger als A, C: weniger als A
+22 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+23 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | –
+24 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 500 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | B: mehr als A, C: mehr als A
+25 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+26 | Wagen A · 300 kg. Wagen B · 200 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | B: weniger als A, C: weniger als A
+27 | Wagen A · 300 kg. Wagen B · 400 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+28 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 400 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+29 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: weniger als A | B: weniger als A, C: weniger als A
+30 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: weniger als A, C: mehr als A
+31 | Wagen A · 300 kg. Wagen B · 800 kg. Wagen C · 100 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | –
+32 | Wagen A · 300 kg. Wagen B · 400 kg. Wagen C · 400 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | B: mehr als A, C: mehr als A
+33 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | B: weniger als A, C: mehr als A
+34 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: gleich viel wie A | B: mehr als A, C: weniger als A
+35 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: weniger als A | B: mehr als A, C: mehr als A
+36 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | –
+37 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+38 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | B: mehr als A, C: mehr als A
+39 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 300 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: weniger als A, C: weniger als A
+40 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: gleich viel wie A | B: mehr als A, C: weniger als A
+41 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 100 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | B: weniger als A, C: weniger als A
+42 | Wagen A · 300 kg. Wagen B · 200 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: gleich viel wie A | B: weniger als A, C: mehr als A
+43 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+44 | Wagen A · 400 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+45 | Wagen A · 400 kg. Wagen B · 100 kg. Wagen C · 500 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | B: weniger als A, C: mehr als A
+46 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: gleich viel wie A | B: mehr als A, C: weniger als A
+47 | Wagen A · 400 kg. Wagen B · 100 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: weniger als A, C: weniger als A
+48 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+49 | Wagen A · 400 kg. Wagen B · 600 kg. Wagen C · 300 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: gleich viel wie A | B: mehr als A, C: weniger als A
+50 | Wagen A · 400 kg. Wagen B · 600 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+51 | Wagen A · 400 kg. Wagen B · 200 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: gleich viel wie A | B: weniger als A, C: mehr als A
+52 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 300 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | B: weniger als A, C: weniger als A
+53 | Wagen A · 300 kg. Wagen B · 600 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+54 | Wagen A · 400 kg. Wagen B · 600 kg. Wagen C · 500 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | B: mehr als A, C: mehr als A
+55 | Wagen A · 300 kg. Wagen B · 400 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: gleich viel wie A | B: mehr als A, C: mehr als A
+56 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | B: weniger als A, C: mehr als A
+57 | Wagen A · 400 kg. Wagen B · 800 kg. Wagen C · 300 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: weniger als A
+58 | Wagen A · 400 kg. Wagen B · 600 kg. Wagen C · 300 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | B: mehr als A, C: weniger als A
+59 | Wagen A · 400 kg. Wagen B · 300 kg. Wagen C · 100 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: weniger als A | B: weniger als A, C: weniger als A
+60 | Wagen A · 300 kg. Wagen B · 200 kg. Wagen C · 100 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: weniger als A | B: weniger als A, C: weniger als A
+61 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 400 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: mehr als A | –
+62 | Wagen A · 300 kg. Wagen B · 800 kg. Wagen C · 400 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | B: mehr als A, C: mehr als A
+63 | Wagen A · 300 kg. Wagen B · 400 kg. Wagen C · 600 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: gleich viel wie A, C: mehr als A | B: mehr als A, C: mehr als A
+64 | Wagen A · 400 kg. Wagen B · 500 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: mehr als A, C: mehr als A | –
+65 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 200 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | –
+66 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 800 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | B: weniger als A, C: mehr als A
+67 | Wagen A · 300 kg. Wagen B · 100 kg. Wagen C · 100 kg. | Wie viel Bewegungsenergie hat Wagen B am Fuß der Bahn, und wie viel Wagen C, jeweils verglichen mit Wagen A? | B: weniger als A, C: weniger als A | –
 ```
 
 ### Aufgabe lageenergie-abhaengig
 
-- Aufgabe: Von welchen Größen hängt die Lageenergie eines Körpers ab?
+- Aufgabe: Ein Kran hebt eine Kiste von 500 kg auf 4 m Höhe. Ein zweiter Kran hebt eine Kiste von 300 kg auf 7 m Höhe. Welche Kiste hat dann mehr Lageenergie?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Von seiner Masse und seiner Höhe. – Je schwerer und je höher ein Körper liegt, desto mehr Lageenergie hat er.
-  - ✗ Von seiner Masse und seinem Tempo. – Das gilt für die Bewegungsenergie. Die Lageenergie hängt vom Ort ab, nicht vom Tempo.
-  - ✗ Nur von seiner Höhe, die Masse spielt keine Rolle. – Ein schwerer Körper in gleicher Höhe hat mehr Lageenergie als ein leichter.
-  - ✗ Von seiner Temperatur und seiner Farbe. – Temperatur gehört zur thermischen Energie. Die Farbe hat mit Energie nichts zu tun.
-- Lösung: Von seiner Masse und seiner Höhe.
-- Erklärung: Lageenergie wächst mit Masse und Höhe.
+  - ✓ Die Kiste mit 300 kg. – Masse mal Höhe ist bei ihr 2100, bei der schwereren Kiste 2000. Die größere Höhe wiegt die kleinere Masse mehr als auf.
+  - ✗ Die Kiste mit 500 kg. – Die Masse zählt, aber nicht allein. Vergleiche Masse mal Höhe.
+  - ✗ Beide Kisten gleich viel. – Die eine ist schwerer, die andere hängt höher. Ob sich das genau ausgleicht, zeigt erst Masse mal Höhe.
+  - ✗ Keine, die Kisten hängen still. – Lageenergie hat ein Körper wegen seiner Höhe, auch wenn er sich nicht bewegt. Ohne Bewegung fehlt nur die Bewegungsenergie.
+- Lösung: Die Kiste mit 300 kg.
+- Erklärung: Lageenergie wächst im gleichen Verhältnis wie Masse und Höhe. Darum vergleicht man Masse mal Höhe.
 - Link: [../?via=tutor#lageenergie-abhaengig](../?via=tutor#lageenergie-abhaengig)
 
 ### Aufgabe beim-rollen
@@ -130,18 +178,22 @@ Nr. | angaben | frage | Lösung | F1
 - Aufgabe: Ein Wagen rollt ohne Reibung von oben nach unten. Was stimmt?
 - Antwortformat: alle richtigen Antworten wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Die Lageenergie nimmt ab und die Bewegungsenergie nimmt zu. – Die Energie wechselt die Form. Der Balken zeigt, wie sich das Stück Lage in das Stück Bewegung verwandelt.
+  - ✓ Die Lageenergie nimmt ab und die Bewegungsenergie nimmt zu. – Die Energie wechselt die Form: Aus Lageenergie wird beim Rollen Bewegungsenergie.
   - ✓ Die Summe aus Lage- und Bewegungsenergie bleibt gleich. – Ohne Reibung geht keine Energie in Wärme. Der Balken bleibt gleich lang.
   - ✗ Ein schwererer Wagen ist unten schneller. – Ein schwererer Wagen hat mehr Lageenergie, muss aber mehr Masse beschleunigen. Das Tempo unten ist gleich.
-  - ✗ Die Bewegungsenergie ist unten null, weil der Wagen unten ankommt. – Unten ist der Wagen am schnellsten, seine Bewegungsenergie ist am größten.
+  - ✗ Unterwegs wird Energie verbraucht, unten hat der Wagen weniger als oben. – Ohne Reibung wird keine Energie zu Wärme. Die Energie zusammen bleibt während der ganzen Fahrt gleich.
 - Lösung: Die Lageenergie nimmt ab und die Bewegungsenergie nimmt zu.; Die Summe aus Lage- und Bewegungsenergie bleibt gleich.
 - Erklärung: Lage wird zu Bewegung, die Summe bleibt gleich, und das Tempo unten hängt nicht von der Masse ab.
 - Link: [../?via=tutor#beim-rollen](../?via=tutor#beim-rollen)
 
 ### Aufgabe doppelt-so-schnell
 
-- Aufgabe: Ein Wagen, der doppelt so schnell fährt, hat genau doppelt so viel Bewegungsenergie.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Bewegungsenergie wächst stärker als das Tempo. Bei doppeltem Tempo hat der Wagen mehr als doppelt so viel Bewegungsenergie. Wie viel mehr, rechnest du in Kapitel 4.
+- Aufgabe: Derselbe Wagen rollt ohne Reibung einmal aus 5 m und einmal aus 20 m Höhe ins Tal. Unten zeigt der Tacho beim ersten Mal 10 m/s, beim zweiten Mal 20 m/s. Wievielmal so groß ist seine Bewegungsenergie unten beim zweiten Mal?
+- Antwortformat: eine Zahl eintippen
+- Lösung: 4
+- Erklärung: Unten ist die Bewegungsenergie so groß wie oben die Lageenergie, und die wächst im gleichen Verhältnis wie die Höhe. Viermal so hoch heißt viermal so viel Energie, obwohl das Tempo nur doppelt so groß ist.
+- Tipp der App: Unten ist die Bewegungsenergie so groß wie oben die Lageenergie.
+- Typische Fehler und was die App sagt:
+  - 2: Das Tempo ist doppelt so groß, aber die Bewegungsenergie wächst stärker als das Tempo. Überlege, woher die Bewegungsenergie unten kommt.
+  - 1: Es ist derselbe Wagen, aber er startet höher. Wie hängt die Energie oben von der Höhe ab?
 - Link: [../?via=tutor#doppelt-so-schnell](../?via=tutor#doppelt-so-schnell)

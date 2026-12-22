@@ -178,24 +178,29 @@ Nr. | P | t | Lösung | F1 | F2
 
 ### Aufgabe watt-zuordnen
 
-- Aufgabe: Ordne jedem Gerät seine ungefähre Leistung zu.
+- Aufgabe: Ordne jedem Gerät seine Leistung zu. Rechne dazu in Joule und Sekunden.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Eine LED-Taschenlampe – 1 W; Eine Glühlampe – 60 W; Ein Föhn – 1800 W; Ein Kraftwerksblock – 800 MW
-- Erklärung: Kleine Lichter haben wenige Watt, Heizgeräte tausende, ein Kraftwerk Millionen.
+- Lösung: Wandelt 120 J in 2 s um – 60 W; Wandelt 1,2 kJ in 2 min um – 10 W; Wandelt 18 kJ in 10 s um – 1800 W; Wandelt 36 kJ in 1 min um – 600 W
+- Erklärung: Leistung ist Energie durch Zeit, mit J und s. 1,2 kJ sind 1200 J, 2 min sind 120 s, also 10 W. 36 kJ in 60 s sind 600 W.
 - Link: [../?via=tutor#watt-zuordnen](../?via=tutor#watt-zuordnen)
 
 ### Aufgabe leistungen-ordnen
 
-- Aufgabe: Ordne nach der Energie, die in 10 Sekunden umgewandelt wird, von der kleinsten zur größten.
+- Aufgabe: Ordne nach der Energie, die das Gerät insgesamt umwandelt, von der kleinsten zur größten.
 - Antwortformat: die Einträge in die richtige Reihenfolge bringen (die App zeigt sie gemischt)
-- Lösung: 1. Eine LED-Taschenlampe mit 1 W, 2. Eine Glühlampe mit 60 W, 3. Ein Staubsauger mit 700 W, 4. Ein Föhn mit 1800 W
-- Erklärung: In 10 s sind es 10 J, 600 J, 7000 J und 18 000 J. Bei gleicher Zeit gewinnt die größte Leistung.
+- Lösung: 1. Eine LED-Lampe mit 5 W, eine Stunde lang, 2. Eine Glühlampe mit 60 W, zehn Minuten lang, 3. Ein Handy-Ladegerät mit 10 W, zwei Stunden lang, 4. Ein Föhn mit 1800 W, zwei Minuten lang, 5. Ein Wasserkocher mit 2000 W, drei Minuten lang
+- Erklärung: Energie ist Leistung mal Zeit: 18 kJ, 36 kJ, 72 kJ, 216 kJ und 360 kJ. Die Glühlampe hat mehr Watt als das Ladegerät, läuft aber viel kürzer.
 - Link: [../?via=tutor#leistungen-ordnen](../?via=tutor#leistungen-ordnen)
 
 ### Aufgabe watt-insgesamt
 
-- Aufgabe: Ein Gerät mit mehr Watt hat nach einer Stunde immer mehr Energie umgewandelt als ein Gerät mit weniger Watt, das drei Stunden lief.
-- Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt nicht.
-- Erklärung: Die Energie ist Leistung mal Zeit. Wer weniger Watt hat, aber länger läuft, kann insgesamt mehr umwandeln.
+- Aufgabe: Ein Heizlüfter mit 2000 W läuft 6 Minuten. Ein Fernseher mit 100 W läuft 2 Stunden. Welches Gerät wandelt mehr Energie um?
+- Antwortformat: eine Antwort wählen
+- Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
+  - ✓ Beide wandeln gleich viel Energie um. – Heizlüfter 2000 W · 360 s = 720 000 J, Fernseher 100 W · 7200 s = 720 000 J.
+  - ✗ Der Heizlüfter, weil er mehr Watt hat. – Watt sagen, wie schnell umgewandelt wird. Wie viel insgesamt, hängt auch von der Zeit ab.
+  - ✗ Der Fernseher, weil er länger läuft. – Die Zeit zählt, aber die Leistung ebenso. Rechne Leistung mal Zeit, mit der Zeit in Sekunden.
+  - ✗ Das lässt sich ohne Strommessgerät nicht sagen. – Aus Leistung und Zeit kannst du die Energie ausrechnen, E = P · t.
+- Lösung: Beide wandeln gleich viel Energie um.
+- Erklärung: Die Energie ist Leistung mal Zeit. Mehr Watt bei kürzerer Zeit kann genauso viel ergeben wie wenig Watt bei langer Zeit.
 - Link: [../?via=tutor#watt-insgesamt](../?via=tutor#watt-insgesamt)

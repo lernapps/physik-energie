@@ -48,11 +48,12 @@
 <p>Regenerative und erschöpfbare Energiequellen unterscheiden und Beispiele nennen.</p>
 <h3>Ausprobieren</h3>
 <p>Nach dieser Seite kannst du regenerative und erschöpfbare Energiequellen unterscheiden und weißt, was „regenerativ“ nicht heißt. Du kennst die Energieformen.</p>
-<p>Eine Gemeinde bekommt Strom aus Wind und Sonne. Das Bild zeigt einen gewürfelten Tag: Die Säulen sind die Leistung von Windrädern und Solaranlagen, die Linie ist der Bedarf der Gemeinde. Stelle die Regler ein und sieh nach, wann Wind und Sonne den Bedarf decken und wann nicht. „Anderen Tag würfeln“ zeigt andere Wetterlagen. Sage vorher: Reicht Sonne allein in der Nacht?</p>
-<p>Interaktiv: Ein Balkenbild mit 24 Stunden. Die Säulen zeigen, wie viel Strom Windräder und Solaranlagen liefern, eine Linie zeigt den Bedarf der Gemeinde. Nachts liefert die Sonne nichts, bei Windstille liefert auch der Wind wenig. Ein Regler stellt die Zahl der Windräder und die Größe der Solaranlage ein. Ein Knopf würfelt einen anderen Tag.</p>
+<p>Stell dir vor, deine Gemeinde will ihren Strom selbst machen, nur mit Windrädern und Solaranlagen auf den Dächern. Reicht das, Tag und Nacht?</p>
+<p>Das Bild zeigt einen Tag der Gemeinde, Stunde für Stunde. Die Säulen sind die Leistung von Windrädern und Solaranlagen in MW, die Linie ist der Bedarf der Gemeinde. Was fehlt, muss sie aus dem Netz zukaufen: Das zeigen die Säulen „Zukauf aus dem Netz“. Mit den Reglern stellst du die Zahl der Windräder und die Größe der Solaranlagen ein. „Anderen Tag würfeln“ zeigt anderes Wetter. Sage vorher: Reicht Sonne allein in der Nacht?</p>
+<p>Interaktiv: Ein Balkenbild mit 24 Stunden. Die Säulen zeigen, wie viel Strom Windräder und Solaranlagen liefern, eine Linie zeigt den Bedarf der Gemeinde. Nachts liefert die Sonne nichts, bei Windstille liefert auch der Wind wenig. Was fehlt, kauft die Gemeinde aus dem Netz zu. Zwei Regler stellen die Zahl der Windräder und die Größe der Solaranlage ein. Ein Knopf würfelt einen anderen Tag.</p>
 <h3>Regenerativ und erschöpfbar</h3>
-<p><strong>Regenerative</strong> (erneuerbare) Energiequellen werden von der Natur dauernd neu geliefert oder wachsen in Menschenzeit nach: Sonne, Wind, Wasserkraft, Biomasse wie Holz und Wärme aus der Erde. <strong>Erschöpfbare</strong> Quellen lagern als Vorrat in der Erde, und ist der Vorrat leer, ist er nicht wieder da: Kohle, Erdöl und Erdgas sind in Millionen Jahren entstanden, Uran lagert seit der Entstehung der Erde im Boden. Der Vorrat wird aufgebraucht, die Energie selbst geht dabei nicht verloren.
-Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der Wind weht nicht immer. Wann sie liefern, bestimmt das Wetter, nicht der Bedarf. Das nennt man <strong>Verfügbarkeit</strong>. Darum braucht man Speicher oder andere Kraftwerke, die einspringen. Ein Akku oder ein Pumpspeicher ist keine Quelle, sondern ein Speicher: Er gibt nur Energie wieder ab, die vorher hineinkam.</p>
+<p><strong>Regenerative</strong> (erneuerbare) Energiequellen werden von der Natur dauernd neu geliefert oder wachsen in Menschenzeit nach: Sonne, Wind, Wasserkraft, auch Ebbe und Flut, Biomasse wie Holz und Wärme aus der Erde. <strong>Erschöpfbare</strong> Quellen lagern als Vorrat in der Erde, und ist der Vorrat leer, ist er nicht wieder da: Kohle, Erdöl und Erdgas sind in Millionen Jahren entstanden. Auch Torf wächst im Moor nach, aber nur etwa einen Millimeter im Jahr: In Menschenzeit ist er erschöpfbar. Uran lagert seit der Entstehung der Erde im Boden. Der Vorrat wird aufgebraucht, die Energie selbst geht dabei nicht verloren.
+Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der Wind weht nicht immer. Wann sie liefern, bestimmt das Wetter, nicht der Bedarf. Das nennt man <strong>Verfügbarkeit</strong>. Die Angabe in MW an einer Anlage ist ihre <strong>Höchstleistung</strong>: So viel liefert sie nur bei voller Sonne oder starkem Wind, im Mittel über Tag und Nacht viel weniger. Darum braucht man Speicher oder andere Kraftwerke, die einspringen. Ein Akku, ein Pumpspeicher oder Wasserstoff aus Strom ist keine Quelle, sondern ein Speicher: Er gibt nur Energie wieder ab, die vorher hineinkam.</p>
 <p>Energiequellen, gerundet und beispielhaft (Umweltbundesamt):</p>
 <ul>
 <li>Quelle | Art und Verfügbarkeit</li>
@@ -76,50 +77,100 @@ Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der
 </ul>
 <h3>Aufgabe quelle-einordnen</h3>
 <ul>
-<li>Aufgabe: „Wie ordnest du {q.name} ein?“</li>
-<li>Antwortformat: eine Antwort wählen</li>
+<li>Aufgabe: „Ordne jede Quelle ein: regenerativ, erschöpfbar oder Speicher.“</li>
+<li>Antwortformat: jedem Eintrag links den passenden rechts zuordnen</li>
 <li>Tipp der App: „Wird die Energie dauernd neu geliefert, lagert sie als Vorrat, oder wurde sie vorher selbst hineingesteckt?“</li>
 <li>Lösungsweg:<ul>
-<li>{q.name} gehört zu den Quellen der Art „{q.art}“.</li>
+<li>{a.name}: {a.art}.</li>
+<li>{b.name}: {b.art}.</li>
+<li>{c.name}: {c.art}.</li>
 </ul>
 </li>
 <li>Link zu Nummer n: <code>../?quelle-einordnen=n&amp;via=tutor#quelle-einordnen</code></li>
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.</li>
 </ul>
-<pre><code>Nr. | q.name | q.art | Zur Wahl | Lösung
-1 | das Erdöl | erschöpfbar | regenerativ; erschöpfbar; Speicher | erschöpfbar
-2 | das Uran | erschöpfbar | regenerativ; erschöpfbar; Speicher | erschöpfbar
-3 | Holz aus nachwachsenden Wäldern | regenerativ | regenerativ; erschöpfbar; Speicher | regenerativ
-4 | das Flüssiggas aus der Erdölförderung | erschöpfbar | regenerativ; erschöpfbar; Speicher | erschöpfbar
-5 | die Steinkohle | erschöpfbar | regenerativ; erschöpfbar; Speicher | erschöpfbar
-6 | das fließende Wasser eines Flusses | regenerativ | regenerativ; erschöpfbar; Speicher | regenerativ
-7 | das Erdgas | erschöpfbar | regenerativ; erschöpfbar; Speicher | erschöpfbar
-8 | die Braunkohle | erschöpfbar | regenerativ; erschöpfbar; Speicher | erschöpfbar
-9 | ein Druckluftspeicher | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-10 | ein Schwungrad im Rechenzentrum | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-11 | ein Akku | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-12 | die Wärme aus dem Erdinneren | regenerativ | regenerativ; erschöpfbar; Speicher | regenerativ
-13 | ein Tank mit Wasserstoff aus Strom | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-14 | die Sonnenstrahlung | regenerativ | regenerativ; erschöpfbar; Speicher | regenerativ
-15 | der Wind | regenerativ | regenerativ; erschöpfbar; Speicher | regenerativ
-16 | ein Latentwärmespeicher mit Salz | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-17 | ein Warmwasserspeicher im Keller | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-18 | ein Pumpspeicher-Becken auf dem Berg | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
-19 | die Batterie im Rauchmelder | Speicher | regenerativ; erschöpfbar; Speicher | Speicher
+<pre><code>Nr. | a.name | a.art | b.name | b.art | c.name | c.art | Lösung
+1 | der Wind | regenerativ | das Uran | erschöpfbar | ein Schwungrad im Rechenzentrum | Speicher | der Wind – regenerativ; das Uran – erschöpfbar; ein Schwungrad im Rechenzentrum – Speicher
+2 | ein Latentwärmespeicher mit Salz | Speicher | das Erdgas | erschöpfbar | Ebbe und Flut an der Küste | regenerativ | ein Latentwärmespeicher mit Salz – Speicher; das Erdgas – erschöpfbar; Ebbe und Flut an der Küste – regenerativ
+3 | die Sonnenstrahlung | regenerativ | das Uran | erschöpfbar | ein Latentwärmespeicher mit Salz | Speicher | die Sonnenstrahlung – regenerativ; das Uran – erschöpfbar; ein Latentwärmespeicher mit Salz – Speicher
+4 | Biogas aus Gülle und Pflanzenresten | regenerativ | ein Akku | Speicher | das Erdöl | erschöpfbar | Biogas aus Gülle und Pflanzenresten – regenerativ; ein Akku – Speicher; das Erdöl – erschöpfbar
+5 | ein Warmwasserspeicher im Keller | Speicher | Ebbe und Flut an der Küste | regenerativ | das Flüssiggas aus der Erdölförderung | erschöpfbar | ein Warmwasserspeicher im Keller – Speicher; Ebbe und Flut an der Küste – regenerativ; das Flüssiggas aus der Erdölförderung – erschöpfbar
+6 | das fließende Wasser eines Flusses | regenerativ | die Steinkohle | erschöpfbar | ein Druckluftspeicher | Speicher | das fließende Wasser eines Flusses – regenerativ; die Steinkohle – erschöpfbar; ein Druckluftspeicher – Speicher
+7 | Holz aus nachwachsenden Wäldern | regenerativ | Torf aus einem Moor | erschöpfbar | ein Warmwasserspeicher im Keller | Speicher | Holz aus nachwachsenden Wäldern – regenerativ; Torf aus einem Moor – erschöpfbar; ein Warmwasserspeicher im Keller – Speicher
+8 | die Braunkohle | erschöpfbar | Ebbe und Flut an der Küste | regenerativ | ein Schwungrad im Rechenzentrum | Speicher | die Braunkohle – erschöpfbar; Ebbe und Flut an der Küste – regenerativ; ein Schwungrad im Rechenzentrum – Speicher
+9 | die Steinkohle | erschöpfbar | die Wärme aus dem Erdinneren | regenerativ | der Akku einer Bohrmaschine | Speicher | die Steinkohle – erschöpfbar; die Wärme aus dem Erdinneren – regenerativ; der Akku einer Bohrmaschine – Speicher
+10 | ein Druckluftspeicher | Speicher | Torf aus einem Moor | erschöpfbar | Biogas aus Gülle und Pflanzenresten | regenerativ | ein Druckluftspeicher – Speicher; Torf aus einem Moor – erschöpfbar; Biogas aus Gülle und Pflanzenresten – regenerativ
+11 | ein Druckluftspeicher | Speicher | Torf aus einem Moor | erschöpfbar | Holz aus nachwachsenden Wäldern | regenerativ | ein Druckluftspeicher – Speicher; Torf aus einem Moor – erschöpfbar; Holz aus nachwachsenden Wäldern – regenerativ
+12 | ein Warmwasserspeicher im Keller | Speicher | die Steinkohle | erschöpfbar | Holz aus nachwachsenden Wäldern | regenerativ | ein Warmwasserspeicher im Keller – Speicher; die Steinkohle – erschöpfbar; Holz aus nachwachsenden Wäldern – regenerativ
+13 | Biogas aus Gülle und Pflanzenresten | regenerativ | die Braunkohle | erschöpfbar | ein Schwungrad im Rechenzentrum | Speicher | Biogas aus Gülle und Pflanzenresten – regenerativ; die Braunkohle – erschöpfbar; ein Schwungrad im Rechenzentrum – Speicher
+14 | die Braunkohle | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Schwungrad im Rechenzentrum | Speicher | die Braunkohle – erschöpfbar; die Sonnenstrahlung – regenerativ; ein Schwungrad im Rechenzentrum – Speicher
+15 | Holz aus nachwachsenden Wäldern | regenerativ | ein Druckluftspeicher | Speicher | die Steinkohle | erschöpfbar | Holz aus nachwachsenden Wäldern – regenerativ; ein Druckluftspeicher – Speicher; die Steinkohle – erschöpfbar
+16 | das Erdöl | erschöpfbar | Holz aus nachwachsenden Wäldern | regenerativ | ein Pumpspeicher-Becken auf dem Berg | Speicher | das Erdöl – erschöpfbar; Holz aus nachwachsenden Wäldern – regenerativ; ein Pumpspeicher-Becken auf dem Berg – Speicher
+17 | Torf aus einem Moor | erschöpfbar | das fließende Wasser eines Flusses | regenerativ | der Akku einer Bohrmaschine | Speicher | Torf aus einem Moor – erschöpfbar; das fließende Wasser eines Flusses – regenerativ; der Akku einer Bohrmaschine – Speicher
+18 | das fließende Wasser eines Flusses | regenerativ | ein Warmwasserspeicher im Keller | Speicher | das Erdgas | erschöpfbar | das fließende Wasser eines Flusses – regenerativ; ein Warmwasserspeicher im Keller – Speicher; das Erdgas – erschöpfbar
+19 | Holz aus nachwachsenden Wäldern | regenerativ | ein Latentwärmespeicher mit Salz | Speicher | das Flüssiggas aus der Erdölförderung | erschöpfbar | Holz aus nachwachsenden Wäldern – regenerativ; ein Latentwärmespeicher mit Salz – Speicher; das Flüssiggas aus der Erdölförderung – erschöpfbar
+20 | die Steinkohle | erschöpfbar | ein Schwungrad im Rechenzentrum | Speicher | Biogas aus Gülle und Pflanzenresten | regenerativ | die Steinkohle – erschöpfbar; ein Schwungrad im Rechenzentrum – Speicher; Biogas aus Gülle und Pflanzenresten – regenerativ
+21 | Torf aus einem Moor | erschöpfbar | ein Druckluftspeicher | Speicher | die Sonnenstrahlung | regenerativ | Torf aus einem Moor – erschöpfbar; ein Druckluftspeicher – Speicher; die Sonnenstrahlung – regenerativ
+22 | der Wind | regenerativ | ein Tank mit Wasserstoff aus Strom | Speicher | das Uran | erschöpfbar | der Wind – regenerativ; ein Tank mit Wasserstoff aus Strom – Speicher; das Uran – erschöpfbar
+23 | die Sonnenstrahlung | regenerativ | der Akku einer Bohrmaschine | Speicher | das Flüssiggas aus der Erdölförderung | erschöpfbar | die Sonnenstrahlung – regenerativ; der Akku einer Bohrmaschine – Speicher; das Flüssiggas aus der Erdölförderung – erschöpfbar
+24 | der Akku einer Bohrmaschine | Speicher | das Uran | erschöpfbar | Holz aus nachwachsenden Wäldern | regenerativ | der Akku einer Bohrmaschine – Speicher; das Uran – erschöpfbar; Holz aus nachwachsenden Wäldern – regenerativ
+25 | das Erdöl | erschöpfbar | ein Tank mit Wasserstoff aus Strom | Speicher | Biogas aus Gülle und Pflanzenresten | regenerativ | das Erdöl – erschöpfbar; ein Tank mit Wasserstoff aus Strom – Speicher; Biogas aus Gülle und Pflanzenresten – regenerativ
+26 | das Erdgas | erschöpfbar | die Wärme aus dem Erdinneren | regenerativ | der Akku einer Bohrmaschine | Speicher | das Erdgas – erschöpfbar; die Wärme aus dem Erdinneren – regenerativ; der Akku einer Bohrmaschine – Speicher
+27 | das Erdöl | erschöpfbar | Ebbe und Flut an der Küste | regenerativ | ein Akku | Speicher | das Erdöl – erschöpfbar; Ebbe und Flut an der Küste – regenerativ; ein Akku – Speicher
+28 | Biogas aus Gülle und Pflanzenresten | regenerativ | ein Warmwasserspeicher im Keller | Speicher | das Flüssiggas aus der Erdölförderung | erschöpfbar | Biogas aus Gülle und Pflanzenresten – regenerativ; ein Warmwasserspeicher im Keller – Speicher; das Flüssiggas aus der Erdölförderung – erschöpfbar
+29 | die Steinkohle | erschöpfbar | ein Warmwasserspeicher im Keller | Speicher | Biogas aus Gülle und Pflanzenresten | regenerativ | die Steinkohle – erschöpfbar; ein Warmwasserspeicher im Keller – Speicher; Biogas aus Gülle und Pflanzenresten – regenerativ
+30 | das Flüssiggas aus der Erdölförderung | erschöpfbar | ein Druckluftspeicher | Speicher | die Sonnenstrahlung | regenerativ | das Flüssiggas aus der Erdölförderung – erschöpfbar; ein Druckluftspeicher – Speicher; die Sonnenstrahlung – regenerativ
+31 | ein Warmwasserspeicher im Keller | Speicher | das Erdgas | erschöpfbar | das fließende Wasser eines Flusses | regenerativ | ein Warmwasserspeicher im Keller – Speicher; das Erdgas – erschöpfbar; das fließende Wasser eines Flusses – regenerativ
+32 | Ebbe und Flut an der Küste | regenerativ | die Steinkohle | erschöpfbar | der Akku einer Bohrmaschine | Speicher | Ebbe und Flut an der Küste – regenerativ; die Steinkohle – erschöpfbar; der Akku einer Bohrmaschine – Speicher
+33 | das Uran | erschöpfbar | ein Akku | Speicher | Biogas aus Gülle und Pflanzenresten | regenerativ | das Uran – erschöpfbar; ein Akku – Speicher; Biogas aus Gülle und Pflanzenresten – regenerativ
+34 | Biogas aus Gülle und Pflanzenresten | regenerativ | das Erdgas | erschöpfbar | ein Latentwärmespeicher mit Salz | Speicher | Biogas aus Gülle und Pflanzenresten – regenerativ; das Erdgas – erschöpfbar; ein Latentwärmespeicher mit Salz – Speicher
+35 | Ebbe und Flut an der Küste | regenerativ | ein Latentwärmespeicher mit Salz | Speicher | das Uran | erschöpfbar | Ebbe und Flut an der Küste – regenerativ; ein Latentwärmespeicher mit Salz – Speicher; das Uran – erschöpfbar
+36 | ein Warmwasserspeicher im Keller | Speicher | das Flüssiggas aus der Erdölförderung | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Warmwasserspeicher im Keller – Speicher; das Flüssiggas aus der Erdölförderung – erschöpfbar; die Sonnenstrahlung – regenerativ
+37 | Biogas aus Gülle und Pflanzenresten | regenerativ | ein Pumpspeicher-Becken auf dem Berg | Speicher | das Erdöl | erschöpfbar | Biogas aus Gülle und Pflanzenresten – regenerativ; ein Pumpspeicher-Becken auf dem Berg – Speicher; das Erdöl – erschöpfbar
+38 | die Sonnenstrahlung | regenerativ | ein Akku | Speicher | Torf aus einem Moor | erschöpfbar | die Sonnenstrahlung – regenerativ; ein Akku – Speicher; Torf aus einem Moor – erschöpfbar
+39 | ein Druckluftspeicher | Speicher | der Wind | regenerativ | die Steinkohle | erschöpfbar | ein Druckluftspeicher – Speicher; der Wind – regenerativ; die Steinkohle – erschöpfbar
+40 | die Wärme aus dem Erdinneren | regenerativ | das Erdgas | erschöpfbar | ein Warmwasserspeicher im Keller | Speicher | die Wärme aus dem Erdinneren – regenerativ; das Erdgas – erschöpfbar; ein Warmwasserspeicher im Keller – Speicher
+41 | ein Tank mit Wasserstoff aus Strom | Speicher | das Erdöl | erschöpfbar | der Wind | regenerativ | ein Tank mit Wasserstoff aus Strom – Speicher; das Erdöl – erschöpfbar; der Wind – regenerativ
+42 | Ebbe und Flut an der Küste | regenerativ | ein Akku | Speicher | das Erdöl | erschöpfbar | Ebbe und Flut an der Küste – regenerativ; ein Akku – Speicher; das Erdöl – erschöpfbar
+43 | ein Latentwärmespeicher mit Salz | Speicher | das Erdgas | erschöpfbar | Holz aus nachwachsenden Wäldern | regenerativ | ein Latentwärmespeicher mit Salz – Speicher; das Erdgas – erschöpfbar; Holz aus nachwachsenden Wäldern – regenerativ
+44 | ein Latentwärmespeicher mit Salz | Speicher | das Erdgas | erschöpfbar | der Wind | regenerativ | ein Latentwärmespeicher mit Salz – Speicher; das Erdgas – erschöpfbar; der Wind – regenerativ
+45 | Ebbe und Flut an der Küste | regenerativ | der Akku einer Bohrmaschine | Speicher | das Uran | erschöpfbar | Ebbe und Flut an der Küste – regenerativ; der Akku einer Bohrmaschine – Speicher; das Uran – erschöpfbar
+46 | die Sonnenstrahlung | regenerativ | ein Schwungrad im Rechenzentrum | Speicher | das Uran | erschöpfbar | die Sonnenstrahlung – regenerativ; ein Schwungrad im Rechenzentrum – Speicher; das Uran – erschöpfbar
+47 | die Wärme aus dem Erdinneren | regenerativ | ein Pumpspeicher-Becken auf dem Berg | Speicher | Torf aus einem Moor | erschöpfbar | die Wärme aus dem Erdinneren – regenerativ; ein Pumpspeicher-Becken auf dem Berg – Speicher; Torf aus einem Moor – erschöpfbar
+48 | Ebbe und Flut an der Küste | regenerativ | das Erdgas | erschöpfbar | ein Akku | Speicher | Ebbe und Flut an der Küste – regenerativ; das Erdgas – erschöpfbar; ein Akku – Speicher
+49 | das Erdöl | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Pumpspeicher-Becken auf dem Berg | Speicher | das Erdöl – erschöpfbar; die Sonnenstrahlung – regenerativ; ein Pumpspeicher-Becken auf dem Berg – Speicher
+50 | das Erdgas | erschöpfbar | ein Schwungrad im Rechenzentrum | Speicher | Ebbe und Flut an der Küste | regenerativ | das Erdgas – erschöpfbar; ein Schwungrad im Rechenzentrum – Speicher; Ebbe und Flut an der Küste – regenerativ
+51 | das Erdöl | erschöpfbar | ein Latentwärmespeicher mit Salz | Speicher | die Wärme aus dem Erdinneren | regenerativ | das Erdöl – erschöpfbar; ein Latentwärmespeicher mit Salz – Speicher; die Wärme aus dem Erdinneren – regenerativ
+52 | Torf aus einem Moor | erschöpfbar | der Wind | regenerativ | der Akku einer Bohrmaschine | Speicher | Torf aus einem Moor – erschöpfbar; der Wind – regenerativ; der Akku einer Bohrmaschine – Speicher
+53 | ein Tank mit Wasserstoff aus Strom | Speicher | das fließende Wasser eines Flusses | regenerativ | Torf aus einem Moor | erschöpfbar | ein Tank mit Wasserstoff aus Strom – Speicher; das fließende Wasser eines Flusses – regenerativ; Torf aus einem Moor – erschöpfbar
+54 | die Steinkohle | erschöpfbar | das fließende Wasser eines Flusses | regenerativ | ein Schwungrad im Rechenzentrum | Speicher | die Steinkohle – erschöpfbar; das fließende Wasser eines Flusses – regenerativ; ein Schwungrad im Rechenzentrum – Speicher
+55 | Torf aus einem Moor | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Akku | Speicher | Torf aus einem Moor – erschöpfbar; die Sonnenstrahlung – regenerativ; ein Akku – Speicher
+56 | ein Warmwasserspeicher im Keller | Speicher | Biogas aus Gülle und Pflanzenresten | regenerativ | das Erdöl | erschöpfbar | ein Warmwasserspeicher im Keller – Speicher; Biogas aus Gülle und Pflanzenresten – regenerativ; das Erdöl – erschöpfbar
+57 | Ebbe und Flut an der Küste | regenerativ | die Steinkohle | erschöpfbar | ein Akku | Speicher | Ebbe und Flut an der Küste – regenerativ; die Steinkohle – erschöpfbar; ein Akku – Speicher
+58 | die Braunkohle | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Pumpspeicher-Becken auf dem Berg | Speicher | die Braunkohle – erschöpfbar; die Sonnenstrahlung – regenerativ; ein Pumpspeicher-Becken auf dem Berg – Speicher
+59 | das fließende Wasser eines Flusses | regenerativ | ein Tank mit Wasserstoff aus Strom | Speicher | das Uran | erschöpfbar | das fließende Wasser eines Flusses – regenerativ; ein Tank mit Wasserstoff aus Strom – Speicher; das Uran – erschöpfbar
+60 | Torf aus einem Moor | erschöpfbar | ein Warmwasserspeicher im Keller | Speicher | Biogas aus Gülle und Pflanzenresten | regenerativ | Torf aus einem Moor – erschöpfbar; ein Warmwasserspeicher im Keller – Speicher; Biogas aus Gülle und Pflanzenresten – regenerativ
+61 | ein Warmwasserspeicher im Keller | Speicher | die Braunkohle | erschöpfbar | die Wärme aus dem Erdinneren | regenerativ | ein Warmwasserspeicher im Keller – Speicher; die Braunkohle – erschöpfbar; die Wärme aus dem Erdinneren – regenerativ
+62 | Biogas aus Gülle und Pflanzenresten | regenerativ | ein Schwungrad im Rechenzentrum | Speicher | die Braunkohle | erschöpfbar | Biogas aus Gülle und Pflanzenresten – regenerativ; ein Schwungrad im Rechenzentrum – Speicher; die Braunkohle – erschöpfbar
+63 | Biogas aus Gülle und Pflanzenresten | regenerativ | der Akku einer Bohrmaschine | Speicher | das Uran | erschöpfbar | Biogas aus Gülle und Pflanzenresten – regenerativ; der Akku einer Bohrmaschine – Speicher; das Uran – erschöpfbar
+64 | die Braunkohle | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Latentwärmespeicher mit Salz | Speicher | die Braunkohle – erschöpfbar; die Sonnenstrahlung – regenerativ; ein Latentwärmespeicher mit Salz – Speicher
+65 | ein Akku | Speicher | das Erdgas | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Akku – Speicher; das Erdgas – erschöpfbar; die Sonnenstrahlung – regenerativ
+66 | ein Druckluftspeicher | Speicher | Torf aus einem Moor | erschöpfbar | die Sonnenstrahlung | regenerativ | ein Druckluftspeicher – Speicher; Torf aus einem Moor – erschöpfbar; die Sonnenstrahlung – regenerativ
+67 | ein Warmwasserspeicher im Keller | Speicher | die Braunkohle | erschöpfbar | Ebbe und Flut an der Küste | regenerativ | ein Warmwasserspeicher im Keller – Speicher; die Braunkohle – erschöpfbar; Ebbe und Flut an der Küste – regenerativ
 </code></pre>
 <h3>Aufgabe regenerativ-immer</h3>
 <ul>
-<li>Aufgabe: Eine Gemeinde baut nur Solaranlagen, denn Sonne ist regenerativ. Welche Aussage über ihre Versorgung stimmt?</li>
+<li>Aufgabe: Eine Gemeinde braucht im Mittel 20 MW. Sie baut Solaranlagen mit zusammen 30 MW. Was stimmt über ihre Versorgung?</li>
 <li>Antwortformat: eine Antwort wählen</li>
 <li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
-<li>✓ Nachts liefert die Anlage nichts, die Gemeinde braucht Speicher oder anderen Strom. – Regenerativ heißt nicht immer verfügbar. Die Sonne liefert nur am Tag, und an bedeckten Tagen wenig.</li>
-<li>✗ Regenerativ heißt immer verfügbar, die Versorgung ist rund um die Uhr gesichert. – Erneuerbare Quellen liefern, wann das Wetter es erlaubt, nicht wann Strom gebraucht wird.</li>
-<li>✗ Solaranlagen sind ein Speicher und geben nachts die Energie des Tages ab. – Eine Solarzelle wandelt Strahlung sofort in Strom um. Speichern kann sie nichts.</li>
-<li>✗ Nachts reicht es, mehr Solaranlagen zu bauen. – Auch viele Anlagen liefern bei Dunkelheit nichts. Sie machen nur den Tag ergiebiger.</li>
+<li>✓ Sie muss trotzdem Strom zukaufen, nachts und an trüben Tagen. – 30 MW liefern die Anlagen nur bei voller Sonne. Nachts liefern sie nichts, an trüben Tagen wenig.</li>
+<li>✗ Sie hat mehr als genug, denn 30 MW sind mehr als 20 MW. – Die 30 MW sind die Höchstleistung bei voller Sonne. Wann die Sonne scheint, bestimmt das Wetter, nicht der Bedarf.</li>
+<li>✗ Sie hat genug, solange die Anlagen nicht kaputtgehen. – Auch heile Solaranlagen liefern nachts nichts. Regenerativ heißt nicht immer verfügbar.</li>
+<li>✗ Sie hat genau genug, wenn sie die Anlagen auf 20 MW drosselt. – Drosseln senkt die Leistung am Mittag, liefert aber nachts nichts dazu.</li>
 </ul>
 </li>
-<li>Lösung: Nachts liefert die Anlage nichts, die Gemeinde braucht Speicher oder anderen Strom.</li>
-<li>Erklärung: Wie viel eine regenerative Quelle liefert, hängt vom Wetter ab. Den Bedarf in der Nacht deckt sie nur mit Speicher oder anderen Quellen.</li>
+<li>Lösung: Sie muss trotzdem Strom zukaufen, nachts und an trüben Tagen.</li>
+<li>Erklärung: Die MW-Angabe einer Anlage ist ihre Höchstleistung. Ob sie den Bedarf deckt, hängt davon ab, wann sie liefert.</li>
 <li>Link: <a href="../?via=tutor#regenerativ-immer">../?via=tutor#regenerativ-immer</a></li>
 </ul>
 <h3>Aufgabe regenerativ-auswahl</h3>
@@ -127,14 +178,14 @@ Regenerativ heißt nicht „immer da“. Die Sonne scheint nicht nachts, und der
 <li>Aufgabe: Welche dieser Energiequellen sind regenerativ?</li>
 <li>Antwortformat: alle richtigen Antworten wählen</li>
 <li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
-<li>✓ Wasserkraft eines Flusses – Der Wasserkreislauf wird von der Sonne angetrieben und liefert dauernd neues Wasser.</li>
-<li>✓ Biomasse aus nachwachsendem Holz – Das Holz wächst nach, solange man nicht mehr schlägt, als nachwächst.</li>
-<li>✗ Erdgas aus einer Bohrung – Erdgas ist ein Vorrat in der Erde. Wenn er leer ist, ist er in Menschenzeit nicht wieder da.</li>
-<li>✗ Uran für ein Kernkraftwerk – Uran ist ein Vorrat in der Erde und damit erschöpfbar, auch wenn es kein CO2 im Betrieb gibt.</li>
+<li>✓ Ebbe und Flut an der Küste – Der Mond bewegt das Meer jeden Tag neu. Die Quelle wird dauernd neu geliefert.</li>
+<li>✓ Wärme aus dem Erdinneren – Das Erdinnere ist so heiß und groß, dass diese Wärme in Menschenzeit nicht ausgeht.</li>
+<li>✗ Torf aus einem Moor – Torf wächst nach, aber nur etwa einen Millimeter im Jahr. In Menschenzeit ist er erschöpfbar.</li>
+<li>✗ Wasserstoff aus Strom – Wasserstoff aus Strom ist ein Speicher. Er gibt nur Energie ab, die vorher als Strom hineinkam.</li>
 </ul>
 </li>
-<li>Lösung: Wasserkraft eines Flusses; Biomasse aus nachwachsendem Holz</li>
-<li>Erklärung: Regenerativ sind Quellen, die in Menschenzeit neu geliefert werden. Vorräte in der Erde sind erschöpfbar.</li>
+<li>Lösung: Ebbe und Flut an der Küste; Wärme aus dem Erdinneren</li>
+<li>Erklärung: Regenerativ sind Quellen, die in Menschenzeit neu geliefert werden. Was nur sehr langsam nachwächst, ist erschöpfbar; ein Speicher ist keine Quelle.</li>
 <li>Link: <a href="../?via=tutor#regenerativ-auswahl">../?via=tutor#regenerativ-auswahl</a></li>
 </ul>
 <h3>Aufgabe uran-regenerativ</h3>
