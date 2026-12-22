@@ -13,7 +13,7 @@ blocks:
 
           Stell dir vor, du sitzt in einem Achterbahnwagen ganz oben. Kein Motor zieht, und doch wird der Wagen bis unten immer schneller. Woher kommt das Tempo?
 
-          Das Bild zeigt so einen Wagen ohne Reibung. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Darunter steht die Energie zusammen. Der Tacho zeigt das Tempo in m/s. Mit den Reglern stellst du Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
+          Das Bild zeigt so einen Wagen. Die Bahn hat keine Reibung, nichts bremst ihn. Die Skala links zeigt die Höhe über dem tiefsten Punkt. Der Balken zeigt, wie sich die Energie aufteilt: in Lage- und Bewegungsenergie, mit Werten in kJ. Unter dem Bild steht die Energie zusammen. Der Tacho zeigt das Tempo in m/s. Mit den Reglern stellst du Starthöhe und Masse ein. „Los“ lässt den Wagen in Echtzeit fahren. Am Ende der Strecke hält das Bild an, der Zeiger zeigt das Tempo unten.
 
           Sage vorher: Was ändert sich am Tacho, wenn du die Masse verdoppelst? Und was an der Energie?
       - type: vue-component
@@ -40,7 +40,7 @@ blocks:
       - type: text
         text: |
           Oben hat der Wagen **Lageenergie**. Sie wächst im gleichen Verhältnis wie die **Masse** und wie die **Höhe**: Doppelte Masse oder doppelte Höhe heißt doppelte Energie. Zwei Wagen vergleichst du darum mit **Masse mal Höhe**: 200 kg in 20 m Höhe haben so viel Lageenergie wie 400 kg in 10 m.
-          Beim Rollen wird sie zu **Bewegungsenergie**. Die Energie zusammen bleibt gleich, unten ist die Bewegungsenergie so groß wie oben die Lageenergie. Bewegungsenergie hängt von **Masse** und **Tempo** ab. Stelle die Starthöhe von 5 m auf 20 m und vergleiche Tacho und Energie.
+          Beim Rollen wird sie zu **Bewegungsenergie**. Die Energie zusammen bleibt gleich, unten ist die Bewegungsenergie so groß wie oben die Lageenergie. Bewegungsenergie hängt von **Masse** und **Tempo** ab. Stelle oben im Abschnitt „Ausprobieren“ die Starthöhe von 5 m auf 20 m und vergleiche Tacho und Energie.
           Das Tempo unten hängt ohne Reibung **nur von der Starthöhe** ab. Ein schwerer Wagen hat mehr Lageenergie, muss aber auch mehr Masse in Bewegung bringen.
       - type: note
         title: Merke
@@ -74,13 +74,13 @@ blocks:
         options:
           - text: Beide Kisten haben gleich viel Lageenergie.
             correct: true
-            info: Masse mal Höhe ist bei beiden 2000 kg · m. Die halbe Masse wird durch die doppelte Höhe ausgeglichen.
+            info: Rechne für beide Kisten Masse mal Höhe. Beide Male kommt 2000 heraus.
           - text: Die Kiste mit 500 kg, weil sie schwerer ist.
             correct: false
-            info: Die Masse zählt, aber die Höhe ebenso. Die leichtere Kiste hängt doppelt so hoch.
+            info: Die Masse zählt, aber nicht allein. Vergleiche Masse mal Höhe.
           - text: Die Kiste mit 250 kg, weil sie höher hängt.
             correct: false
-            info: Die Höhe zählt, aber die Masse ebenso. Die tiefere Kiste ist doppelt so schwer.
+            info: Die Höhe zählt, aber nicht allein. Vergleiche Masse mal Höhe.
           - text: Keine der beiden, weil die Kisten still hängen.
             correct: false
             info: Lageenergie hat ein Körper wegen seiner Höhe, auch wenn er sich nicht bewegt. Ohne Bewegung fehlt nur die Bewegungsenergie.
@@ -91,7 +91,7 @@ blocks:
         options:
           - text: Die Lageenergie nimmt ab und die Bewegungsenergie nimmt zu.
             correct: true
-            info: Die Energie wechselt die Form. Der Balken zeigt, wie sich das Stück Lage in das Stück Bewegung verwandelt.
+            info: "Die Energie wechselt die Form: Aus Lageenergie wird beim Rollen Bewegungsenergie."
           - text: Die Summe aus Lage- und Bewegungsenergie bleibt gleich.
             correct: true
             info: Ohne Reibung geht keine Energie in Wärme. Der Balken bleibt gleich lang.
@@ -100,7 +100,7 @@ blocks:
             info: Ein schwererer Wagen hat mehr Lageenergie, muss aber mehr Masse beschleunigen. Das Tempo unten ist gleich.
           - text: Unterwegs wird Energie verbraucht, unten hat der Wagen weniger als oben.
             correct: false
-            info: Ohne Reibung wird keine Energie zu Wärme. Die Zahl unter dem Bild bleibt während der Fahrt gleich.
+            info: Ohne Reibung wird keine Energie zu Wärme. Die Energie zusammen bleibt während der ganzen Fahrt gleich.
         explanation: Lage wird zu Bewegung, die Summe bleibt gleich, und das Tempo unten hängt nicht von der Masse ab.
       - type: number
         id: doppelt-so-schnell

@@ -202,7 +202,7 @@ const tachoMarken = computed(() => {
   }
   return liste;
 });
-const hoeheSVG = computed(() => (zg("tacho") ? tachoY.value + 20 : werte.value ? 262 : 244));
+const hoeheSVG = computed(() => (zg("tacho") ? tachoY.value + 20 : werte.value ? 262 : zg("balken") ? 244 : 186));
 const kJ = (j: number) => `${zahl(j / 1000, 1)} kJ`;
 
 const beschreibung = computed(
@@ -305,9 +305,7 @@ const regR = (e: Event) => (mu.value = Number((e.target as HTMLInputElement).val
     <figcaption v-if="zg('angaben')" class="angaben">
       Masse {{ zahl(masse, 0) }} kg · Start in {{ zahl(hoehe * faktorH, 0) }} {{ einheitH }} Höhe{{
         mu > 0 ? " · mit Reibung" : " · ohne Reibung"
-      }}<template v-if="energieZeigen">
-        · Energie des Wagens zusammen: {{ zahl(fahrt.gesamt / 1000, 1) }} kJ (gerechnet mit g = 10 N/kg)</template
-      >
+      }}<template v-if="energieZeigen"> · Energie des Wagens zusammen: {{ zahl(fahrt.gesamt / 1000, 1) }} kJ </template>
     </figcaption>
 
     <div v-if="stellbar && stellbar.length > 0" class="regler">

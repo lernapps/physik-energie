@@ -73,3 +73,11 @@ Behoben:
 - Text: Geschichte zur Einführung, Höhe über dem tiefsten Punkt, Ende der Fahrt erklärt, „Masse mal Höhe“ mit Beispiel, Verweis auf Kapitel 4 entfernt.
 - `wagen-vergleichen`: drei Wagen, für B und C je „mehr / gleich viel / weniger als A“ (Bewegungsenergie unten). Wagen B und C haben nie zugleich mehr Masse und mehr Höhe; zwei naive Löser („schwerer gewinnt“, „höher gewinnt“) liegen je auf mindestens 70 % der Seeds falsch, keine Antwort trifft bei mehr als 30 %.
 - `lageenergie-abhaengig`: Kran-Vergleich (500 kg auf 4 m gegen 250 kg auf 8 m) statt Abfrage; `beim-rollen`: Distraktor „Energie wird verbraucht“; `doppelt-so-schnell`: Zahl (Wievielmal so viel Bewegungsenergie aus 20 m wie aus 5 m?) statt richtig/falsch.
+
+## Musterseite, zweiter Durchgang (frischer Laie)
+
+Ohne die Seite: alle acht Antworten falsch (Rennen Nr. 1 bis 5, Kran, Wagen rollt, 5 m gegen 20 m). Ohne die Seite lösbar bleiben einzelne Zeilen des Rennens, wenn Masse oder Höhe gleich sind („schwerer, gleiche Höhe: mehr“); das ist gewollt, die Zeile „gleich viel“ und die Gegenläufer brauchen Masse mal Höhe, und die Aufgabe zählt nur mit beiden Zeilen. Kran: aus dem Zahlenmuster (halb und doppelt) erratbar; er bleibt als Übung zum Satz „Masse mal Höhe“ der Seite (Begründung: Baustein „erklären, wovon Lageenergie abhängt“, die Distraktoren sind die Fehlvorstellungen „nur die Masse“, „nur die Höhe“, „ruhend keine Energie“). „Wagen rollt“: Option 1 und 2 sind Alltag bzw. frühere Energieerhaltung; die Übung prüft die Fehlvorstellungen „schwerer ist schneller“ und „Energie wird verbraucht“ (der Laie wählte die erste).
+
+Behoben: Rennbahnen ohne Balken sind niedriger (kein leerer Raum); Rückmeldungen beim Kran nennen nicht mehr „halb“ und „doppelt“ und keine Einheit „kg · m“; Rückmeldungen verweisen nicht mehr auf ein Bild außerhalb der Übung; „Unter dem Bild steht die Energie zusammen“; „ohne Reibung, nichts bremst ihn“; „g = 10 N/kg“ aus der Bildunterschrift entfernt (auf dieser Seite nicht gebraucht); Verweis auf den Abschnitt „Ausprobieren“ mit seinem Titel.
+
+Bewusst gelassen: „Prüfen“ ist nach dem Prüfen grau, bis man die Antwort ändert (Laufzeit des Explainers). Die Lösung des Rennens nennt die Vergleiche ohne Zahlen; „Lösung zeigen“ kommt vom Explainer.
