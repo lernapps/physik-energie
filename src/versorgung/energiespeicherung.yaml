@@ -11,7 +11,7 @@ blocks:
         text: |
           Nach dieser Seite kannst du erklären, wie ein Speicher Energie aufbewahrt, und zwei Speicher vergleichen. Du kennst Energieformen und Umwandlungen.
 
-          Die Gemeinde hat 2 Windräder und 14 MW Solaranlagen. Mit dem Regler stellst du einen Speicher ein. Am Tag liefern die Anlagen mehr, als gebraucht wird: Das Überschüssige lädt den Speicher. Abends fehlt Strom: Der Speicher gibt ab. Die gepunkteten Säulen zeigen, was der Speicher liefert, die gestrichelten, was zugekauft werden muss. Sage vorher: Wie groß muss der Speicher sein, damit die gestrichelten Säulen verschwinden?
+          Die Gemeinde aus dem Kapitel hat jetzt 2 Windräder und 14 MW Solaranlagen. Mittags liefern sie mehr, als gebraucht wird, abends zu wenig. Neu ist der Regler „Speicher“: Das Überschüssige lädt den Speicher, abends gibt er ab. In der Legende heißen diese Säulen „Speicher“, das Fehlende heißt wie vorher „Zukauf aus dem Netz“. Sage vorher: Wie groß muss der Speicher sein, damit kein Zukauf mehr nötig ist?
       - type: vue-component
         id: speicher-ausprobieren
         component: GemeindeMix
@@ -50,6 +50,9 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Stell dir vor, du planst für die Gemeinde den Speicher. Wind und Sonne sind gebaut, nur die Größe des Speichers stellst du mit dem Regler ein. Jede Aufgabe hat einen anderen Tag. Drücke „Prüfen“, wenn du meinst, dass die Gemeinde nichts mehr zukaufen muss.
       - type: vue-component
         id: speicher-groesse
         component: MixAufgabe
@@ -80,33 +83,37 @@ blocks:
         hint: "Erst das Laden, dann vom Gespeicherten das Entladen."
         steps:
           - "Nach dem Laden sind {{E}} · {{laden}} : 100 kWh im Speicher. Davon kommen {{entladen}} % heraus: {{answer}} kWh."
-      - type: matching
+      - type: generated
         id: speicher-form
-        text: Ordne jedem Speicher die Energieform zu, in der er die Energie aufbewahrt.
-        pairs:
-          - left: Pumpspeicher mit gefülltem Becken
-            right: Lageenergie
-          - left: Akku eines Elektroautos
-            right: chemische Energie
-          - left: Warmwasserspeicher
-            right: thermische Energie
-          - left: Schwungrad
-            right: Bewegungsenergie
-        explanation: Jeder Speicher wandelt die Energie in eine Form um, die sich halten lässt. Beim Entladen wird sie zurückgewandelt.
+        given:
+          sp: { pick: 1, from: { data: speicher } }
+          E: { int: [9, 120] }
+        where: ["decimals(E * 100 / sp.rueck) == 0"]
+        task:
+          text: "{{sp.name}} soll abends {{E}} kWh abgeben. Wie viel Energie muss tagsüber hineingehen, in kWh? Die Rückgabe steht in der Tabelle der Seite."
+        answer: { value: "E * 100 / sp.rueck", compare: { number: { decimals: 0, unit: "kWh" } } }
+        mistakes:
+          - value: "E"
+            message: Ein Speicher gibt weniger ab, als hineinging. Sieh in der Tabelle nach, welchen Anteil er zurückgibt.
+          - value: "E * (200 - sp.rueck) / 100"
+            message: Du hast den Rest auf die Abgabe aufgeschlagen. Die Rückgabe ist ein Anteil von dem, was hineinging, nicht von dem, was herauskommt.
+        hint: "Herauskommen = Rückgabe mal Hineingehen. Löse nach dem auf, was hineingeht."
+        steps:
+          - "{{sp.name}} gibt {{sp.rueck}} % zurück. Hinein müssen {{E}} kWh geteilt durch {{sp.rueck}} %, also {{answer}} kWh."
       - type: single-choice
         id: speicher-rest
-        text: Ein Pumpspeicher nimmt 100 kWh Strom auf und gibt 80 kWh wieder ab. Was ist mit den übrigen 20 kWh geschehen?
+        text: Der Speicher der Gemeinde gibt beim Laden 0,9 der Energie weiter und beim Entladen wieder 0,9. Er nimmt 100 MWh auf. Wie viel davon wird insgesamt zu Wärme?
         options:
-          - text: Sie sind als Wärme in Pumpen, Turbinen und Wasser gelandet.
+          - text: Etwa 19 MWh
             correct: true
-            info: Beim Pumpen und beim Turbinenlauf wird ein Teil der Energie zu Wärme. Die Summe bleibt gleich, der Teil ist entwertet.
-          - text: Sie sind verschwunden, weil jeder Speicher Energie verbraucht.
+            info: Nach dem Laden sind 90 MWh im Speicher, nach dem Entladen kommen 81 MWh heraus. Der Rest ist Abwärme.
+          - text: Etwa 20 MWh
             correct: false
-            info: Energie wird nicht verbraucht. Sie ist in der Umgebung als Wärme.
-          - text: Sie bleiben im Becken und stehen beim nächsten Mal zusätzlich bereit.
+            info: Die beiden Verluste lassen sich nicht einfach addieren. Beim Entladen fehlt ein Anteil von dem, was noch im Speicher ist.
+          - text: Etwa 10 MWh
             correct: false
-            info: Das Becken speichert Lageenergie des Wassers, nicht die Wärme der Verluste.
-          - text: Sie wurden zu Strom, der nicht gemessen wurde.
+            info: Auch beim Laden wird ein Teil zu Wärme, nicht nur beim Entladen.
+          - text: Gar nichts, der Speicher gibt alles zurück
             correct: false
-            info: Dann wäre er im Netz zu finden. Er steckt als Wärme in der Anlage und der Umgebung.
-        explanation: Die Differenz ist Abwärme aus den Umwandlungen. Sie ist nicht verloren, aber kaum noch nutzbar.
+            info: Bei jedem Umwandeln entsteht Abwärme. Kein Speicher gibt alles zurück.
+        explanation: Zwei Umwandlungen hintereinander multiplizieren ihre Anteile, 0,9 · 0,9 = 0,81. Von 100 MWh kommen 81 MWh heraus, 19 MWh werden Abwärme.

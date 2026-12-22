@@ -30,20 +30,22 @@ const props = defineProps<{
   verdeckt?: boolean;
   /** Wind und Sonne sind vorgegeben, nur der Speicher ist einstellbar. */
   festWindSolar?: boolean;
+  /** Die Seite kennt noch keinen Speicher: kein Speicher-Regler, keine Legende „Speicher“ (der Speicher bleibt leer). */
+  ohneSpeicher?: boolean;
 }>();
 const emit = defineEmits<{ aendern: [{ wind: number; solar: number; speicher: number }] }>();
 
 const nummer = ref(props.tag);
 const w = ref(props.wind);
 const s = ref(props.solar);
-const sp = ref(props.speicher);
+const sp = ref(props.ohneSpeicher ? 0 : props.speicher);
 watch(
   () => [props.tag, props.wind, props.solar, props.speicher],
   () => {
     nummer.value = props.tag;
     w.value = props.wind;
     s.value = props.solar;
-    sp.value = props.speicher;
+    sp.value = props.ohneSpeicher ? 0 : props.speicher;
   },
 );
 const tagDaten = computed(() => wuerfleTag(nummer.value));
@@ -151,8 +153,8 @@ const z = (v: number, n = 0) => zahl(v, n);
         <text x="13" y="9" class="beschr">Wind</text>
         <rect x="62" width="9" height="9" class="sonne" />
         <text x="75" y="9" class="beschr">Sonne</text>
-        <rect v-if="!verdeckt" x="132" width="9" height="9" fill="url(#mix-punkte)" class="bw" />
-        <text v-if="!verdeckt" x="145" y="9" class="beschr">Speicher</text>
+        <rect v-if="!verdeckt && !ohneSpeicher" x="132" width="9" height="9" fill="url(#mix-punkte)" class="bw" />
+        <text v-if="!verdeckt && !ohneSpeicher" x="145" y="9" class="beschr">Speicher</text>
         <rect v-if="!verdeckt" x="16" y="18" width="9" height="9" class="kauf" />
         <text v-if="!verdeckt" x="29" y="27" class="beschr">Zukauf aus dem Netz</text>
         <line x1="170" x2="184" y1="23" y2="23" class="bedarf" />
@@ -183,7 +185,7 @@ const z = (v: number, n = 0) => zahl(v, n);
           @input="regS"
         />
       </label>
-      <label>
+      <label v-if="!ohneSpeicher">
         <span>Speicher: {{ sp }} MWh</span>
         <input
           type="range"
