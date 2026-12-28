@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "strand": "physik/energie",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "formen/energieformen/",
+      "title": "Energieformen",
+      "competencies": [
+        "energieformen"
+      ]
+    },
+    {
+      "path": "formen/energie-und-joule/",
+      "title": "Energie und Joule",
+      "competencies": [
+        "energie-und-joule"
+      ]
+    },
+    {
+      "path": "formen/lageenergie-bewegungsenergie/",
+      "title": "Lage- und Bewegungsenergie",
+      "competencies": [
+        "lageenergie-bewegungsenergie"
+      ]
+    },
+    {
+      "path": "wandlung/energieumwandlung/",
+      "title": "Energieumwandlung",
+      "competencies": [
+        "energieumwandlung"
+      ]
+    },
+    {
+      "path": "wandlung/energieuebertragung/",
+      "title": "Energieübertragung",
+      "competencies": [
+        "energieuebertragung"
+      ]
+    },
+    {
+      "path": "wandlung/energieerhaltung/",
+      "title": "Energieerhaltung",
+      "competencies": [
+        "energieerhaltung"
+      ]
+    },
+    {
+      "path": "waerme/temperatur/",
+      "title": "Temperatur messen",
+      "competencies": [
+        "temperatur"
+      ]
+    },
+    {
+      "path": "waerme/thermische-energie/",
+      "title": "Thermische Energie und Temperatur",
+      "competencies": [
+        "thermische-energie"
+      ]
+    },
+    {
+      "path": "waerme/waermetransport/",
+      "title": "Wärmetransport",
+      "competencies": [
+        "waermetransport"
+      ]
+    },
+    {
+      "path": "waerme/energieentwertung/",
+      "title": "Energieentwertung",
+      "competencies": [
+        "energieentwertung"
+      ]
+    },
+    {
+      "path": "bilanz/wiederholung/",
+      "title": "Das brauchst du hier",
+      "recap": [
+        "physik/gewichtskraft-berechnen",
+        "physik/geschwindigkeit-berechnen"
+      ]
+    },
+    {
+      "path": "bilanz/lageenergie-berechnen/",
+      "title": "Lageenergie berechnen",
+      "competencies": [
+        "lageenergie-berechnen"
+      ]
+    },
+    {
+      "path": "bilanz/bewegungsenergie-berechnen/",
+      "title": "Bewegungsenergie berechnen",
+      "competencies": [
+        "bewegungsenergie-berechnen"
+      ]
+    },
+    {
+      "path": "bilanz/energiebilanz/",
+      "title": "Energiebilanz",
+      "competencies": [
+        "energiebilanz"
+      ]
+    },
+    {
+      "path": "leistung/leistung/",
+      "title": "Leistung",
+      "competencies": [
+        "leistung"
+      ]
+    },
+    {
+      "path": "leistung/leistung-berechnen/",
+      "title": "Leistung berechnen",
+      "competencies": [
+        "leistung-berechnen"
+      ]
+    },
+    {
+      "path": "leistung/wirkungsgrad/",
+      "title": "Wirkungsgrad",
+      "competencies": [
+        "wirkungsgrad"
+      ]
+    },
+    {
+      "path": "versorgung/energiequellen/",
+      "title": "Energiequellen",
+      "competencies": [
+        "energiequellen"
+      ]
+    },
+    {
+      "path": "versorgung/energiespeicherung/",
+      "title": "Energiespeicherung",
+      "competencies": [
+        "energiespeicherung"
+      ]
+    },
+    {
+      "path": "versorgung/kraftwerksarten/",
+      "title": "Kraftwerksarten",
+      "competencies": [
+        "kraftwerksarten"
+      ]
+    },
+    {
+      "path": "versorgung/nachhaltige-energieversorgung/",
+      "title": "Nachhaltige Energieversorgung",
+      "competencies": [
+        "nachhaltige-energieversorgung"
+      ]
+    }
+  ]
+}
